@@ -35,7 +35,7 @@
       v-model="exportDialogVisible"
       :show-answer-option="true"
       :default-with-answer="showAnswer"
-      :paper-has-rubric="paper?.gradingRubric != null"
+      :paper-has-rubric="Boolean(paper?.gradingRubric)"
       @confirm="onExportConfirm"
     />
   </div>

@@ -413,6 +413,9 @@ public class ExamPaperService {
     /** 导出试卷为 PDF/DOCX 文档或 ZIP 包 */
     @Transactional(readOnly = true)
     public ExportResult exportPaper(Long id, boolean withAnswer, List<String> types, String answerSheetType, boolean withRubric) throws IOException {
+        if (!withAnswer) {
+            withRubric = false;
+        }
         PaperDTO paper = findById(id);
         Set<String> projectPaths = new HashSet<>();
         Set<String> answerProjectPaths = new HashSet<>();
