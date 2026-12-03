@@ -17,7 +17,7 @@ set "BACKEND_LOG=%BASE_DIR%backend.log"
 set "FRONTEND_LOG=%BASE_DIR%frontend.log"
 
 set "BACKEND_PORT=18080"
-set "FRONTEND_PORT=9527"
+set "FRONTEND_PORT=3001"
 
 if "%1"=="" goto usage
 if /i "%1"=="start" goto start
@@ -119,7 +119,7 @@ if not exist "node_modules\" (
     echo [INFO] 首次启动，正在安装前端依赖...
     call npm install >> "%FRONTEND_LOG%" 2>&1
 )
-start "ExamSystem-Frontend" /MIN cmd /c "npm run dev -- --host 0.0.0.0 > "%FRONTEND_LOG%" 2>&1"
+start "ExamSystem-Frontend" /MIN cmd /c "npm run dev -- --host 0.0.0.0 --port %FRONTEND_PORT% > "%FRONTEND_LOG%" 2>&1"
 
 :: 等待启动
 set count=0

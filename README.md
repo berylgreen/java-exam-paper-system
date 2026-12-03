@@ -14,7 +14,31 @@
 
 ### 一键脚本（推荐）
 
+#### Windows (PowerShell / CMD)
+
+```powershell
+# 启动后端和前端（PowerShell 环境需加 .\ 前缀）
+.\server.bat start
+
+# 停止所有服务
+.\server.bat stop
+
+# 重启所有服务
+.\server.bat restart
+
+# 查看服务状态
+.\server.bat status
+```
+
+> **说明**：
+> - **PowerShell**：必须带 `.\` 前缀（如 `.\server.bat start`）。
+> - **CMD (命令提示符)**：可直接运行 `server.bat start`。
+> - 脚本会自动检测 JDK (17+)、Maven 及 Node.js/npm 环境。
+
+#### Linux / macOS
+
 ```bash
+chmod +x server.sh
 ./server.sh start     # 启动后端和前端
 ./server.sh stop      # 停止所有服务
 ./server.sh restart   # 重启所有服务
@@ -26,16 +50,16 @@
 ### 手动启动
 
 ```bash
-# 1. 启动后端 (首次会自动下载Maven依赖)
+# 1. 启动后端 (首次会自动下载 Maven 依赖)
 cd backend
 mvn spring-boot:run
-# 后端运行在 http://localhost:8080
+# 后端运行在 http://localhost:18080
 
-# 2. 启动前端
+# 2. 启动前端 (新开终端窗口)
 cd frontend
-npm install   # 首次需要
+npm install   # 首次需要安装依赖
 npm run dev
-# 前端运行在 http://localhost:5173
+# 前端运行在 http://localhost:9527 (或 Vite 提示端口)
 ```
 
 ## 项目结构
