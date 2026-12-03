@@ -67,7 +67,7 @@
     <ExportDialog
       v-model="exportDialogVisible"
       :show-answer-option="true"
-      :paper-has-rubric="currentExportPaper?.gradingRubric != null"
+      :paper-has-rubric="Boolean(currentExportPaper?.gradingRubric)"
       @confirm="onExportConfirm"
     />
 

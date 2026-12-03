@@ -298,6 +298,87 @@ public class ExamPaperService {
         return toFullDTO(paper);
     }
 
+    /** 调整试卷中某个题型的数量（自动增加或减少） */
+    @Transactional
+    public PaperDTO adjustQuestionCount(Long paperId, QuestionType type, int countDiff) {
+        ExamPaper paper = paperRepository.findById(paperId)
+                .orElseThrow(() -> new RuntimeException("试卷不存在: " + paperId));
+        
+        List<PaperQuestion> pqs = paper.getPaperQuestions();
+        
+        if (countDiff > 0) {
+            // 需要增加题目
+            List<Long> existingIds = pqs.stream().map(pq -> pq.getQuestion().getId()).collect(Collectors.toList());
+            List<Question> candidates = questionRepository.findByType(type).stream()
+                    .filter(q -> !existingIds.contains(q.getId()))
+                    .collect(Collectors.toList());
+            
+            if (candidates.size() < countDiff) {
+                throw new RuntimeException("题库中该题型的剩余可用题目不足以添加 " + countDiff + " 题");
+            }
+            
+            Collections.shuffle(candidates);
+            int maxOrder = pqs.stream().mapToInt(PaperQuestion::getQuestionOrder).max().orElse(0);
+            
+            // 尝试获取该题型当前的分数，如果找不到则使用题目的默认分数
+            Integer scoreToUse = pqs.stream()
+                    .filter(pq -> pq.getQuestion().getType() == type)
+                    .map(PaperQuestion::getScore)
+                    .findFirst()
+                    .orElse(null);
+            
+            for (int i = 0; i < countDiff; i++) {
+                Question q = candidates.get(i);
+                int score = scoreToUse != null ? scoreToUse : (q.getDefaultScore() != null ? q.getDefaultScore() : 2);
+                PaperQuestion newPq = PaperQuestion.builder()
+                        .paper(paper)
+                        .question(q)
+                        .questionOrder(++maxOrder)
+                        .score(score)
+                        .build();
+                paperQuestionRepository.save(newPq);
+                pqs.add(newPq);
+            }
+        } else if (countDiff < 0) {
+            // 需要减少题目 (从最后面开始删)
+            int removeCount = -countDiff;
+            List<PaperQuestion> typePqs = pqs.stream()
+                    .filter(pq -> pq.getQuestion().getType() == type)
+                    .sorted(Comparator.comparing(PaperQuestion::getQuestionOrder).reversed())
+                    .collect(Collectors.toList());
+            
+            if (typePqs.size() < removeCount) {
+                throw new RuntimeException("该题型题目不足以删除 " + removeCount + " 题");
+            }
+            
+            for (int i = 0; i < removeCount; i++) {
+                PaperQuestion pqToRemove = typePqs.get(i);
+                paperQuestionRepository.delete(pqToRemove);
+                pqs.remove(pqToRemove);
+            }
+        }
+        
+        recalculateTotalScore(paper);
+        paperRepository.save(paper);
+        return toFullDTO(paper);
+    }
+    
+    /** 从试卷中删除指定题目 */
+    @Transactional
+    public PaperDTO removeSpecificQuestion(Long paperId, Long questionId) {
+        ExamPaper paper = paperRepository.findById(paperId)
+                .orElseThrow(() -> new RuntimeException("试卷不存在: " + paperId));
+        PaperQuestion pqToRemove = paperQuestionRepository.findByPaperIdAndQuestionId(paperId, questionId)
+                .orElseThrow(() -> new RuntimeException("试卷中没有这道题"));
+                
+        paperQuestionRepository.delete(pqToRemove);
+        paper.getPaperQuestions().remove(pqToRemove);
+        
+        recalculateTotalScore(paper);
+        paperRepository.save(paper);
+        return toFullDTO(paper);
+    }
+
     /** 更新试卷名称 */
     @Transactional
     public PaperDTO updateTitle(Long paperId, String newTitle) {
@@ -332,6 +413,9 @@ public class ExamPaperService {
     /** 导出试卷为 PDF/DOCX 文档或 ZIP 包 */
     @Transactional(readOnly = true)
     public ExportResult exportPaper(Long id, boolean withAnswer, List<String> types, String answerSheetType, boolean withRubric) throws IOException {
+        if (!withAnswer) {
+            withRubric = false;
+        }
         PaperDTO paper = findById(id);
         Set<String> projectPaths = new HashSet<>();
         Set<String> answerProjectPaths = new HashSet<>();
@@ -521,16 +605,63 @@ public class ExamPaperService {
             try (java.io.InputStream is = resource.getInputStream();
                  XWPFDocument doc = new XWPFDocument(is)) {
 
-                // 1. 尝试将模板中的标题替换为试卷的标题
+                // 1. 提取题目中的学年和年级信息并替换模板中的占位内容，以及替换答题纸主标题
+                String yearRegex = "\\d{4}[-—－]\\d{4}\\s*学年第[一二]学期";
+                String gradeRegex = "\\d{4}\\s*级";
+                String targetYear = null;
+                java.util.regex.Matcher yearMatcher = java.util.regex.Pattern.compile(yearRegex).matcher(paper.getTitle());
+                if (yearMatcher.find()) {
+                    targetYear = yearMatcher.group();
+                }
+                String targetGrade = null;
+                java.util.regex.Matcher gradeMatcher = java.util.regex.Pattern.compile(gradeRegex).matcher(paper.getTitle());
+                if (gradeMatcher.find()) {
+                    targetGrade = gradeMatcher.group();
+                }
+
                 for (XWPFParagraph p : doc.getParagraphs()) {
                     String text = p.getText();
-                    if (text != null && text.contains("答题纸")) {
-                        for (XWPFRun run : p.getRuns()) {
-                            String runText = run.getText(0);
-                            if (runText != null && runText.contains("JAVA程序设计机考试卷答题纸（A卷）")) {
-                                run.setText(runText.replace("JAVA程序设计机考试卷答题纸（A卷）", paper.getTitle() + "答题纸"), 0);
-                            }
+                    if (text == null) continue;
+                    
+                    // 替换学年和年级
+                    if (targetYear != null) {
+                        replacePatternInParagraph(p, yearRegex, targetYear);
+                    }
+                    if (targetGrade != null) {
+                        replacePatternInParagraph(p, gradeRegex, targetGrade);
+                    }
+
+                    if (text.contains("答题纸") && (text.contains("A卷") || text.contains("卷"))) {
+                        // 提取原有格式
+                        String fontFamily = "黑体";
+                        int fontSize = 16;
+                        boolean isBold = true;
+                        if (!p.getRuns().isEmpty()) {
+                            XWPFRun firstRun = p.getRuns().get(0);
+                            if (firstRun.getFontFamily() != null) fontFamily = firstRun.getFontFamily();
+                            if (firstRun.getFontSize() > 0) fontSize = firstRun.getFontSize();
+                            isBold = firstRun.isBold();
                         }
+                        
+                        // 清空原有文本
+                        int runCount = p.getRuns().size();
+                        for (int i = runCount - 1; i >= 0; i--) {
+                            p.removeRun(i);
+                        }
+                        
+                        // 写入新标题
+                        XWPFRun newRun = p.createRun();
+                        String suffix = "（A卷）";
+                        if (paper.getTitle().contains("B") || paper.getTitle().contains("Ｂ")) {
+                            suffix = "（B卷）";
+                        } else if (paper.getTitle().contains("C") || paper.getTitle().contains("Ｃ")) {
+                            suffix = "（C卷）";
+                        }
+                        newRun.setText("答题纸" + suffix);
+                        newRun.setFontFamily(fontFamily);
+                        newRun.setFontSize(fontSize);
+                        newRun.setBold(isBold);
+                        break; // 只替换第一个匹配的大标题
                     }
                 }
 
@@ -549,6 +680,7 @@ public class ExamPaperService {
                 }
 
                 // 3. 截断模板：删除原有的全部题目区域，同时保留段落上悬浮的“密封线”和“姓名栏”
+                org.openxmlformats.schemas.wordprocessingml.x2006.main.CTTbl scoreBoxCtTbl = null;
                 if (firstSectionParaIdx != -1) {
                     int oldTableIdx = -1;
                     // 检查前一个元素是否是模板自带的"得分/评卷人"小表格
@@ -559,6 +691,7 @@ public class ExamPaperService {
                             String tblText = prevTable.getText();
                             if (tblText != null && tblText.contains("得分") && tblText.contains("评卷人")) {
                                 oldTableIdx = firstSectionParaIdx - 1;
+                                scoreBoxCtTbl = (org.openxmlformats.schemas.wordprocessingml.x2006.main.CTTbl) prevTable.getCTTbl().copy();
                             }
                         }
                     }
@@ -618,7 +751,11 @@ public class ExamPaperService {
                             ? type.getLabel() + " （需要写出分析过程）"
                             : type.getLabel();
 
-                    // -- 1. 不再生成独立悬浮得分/评卷人小表格 --
+                    // -- 1. 生成独立悬浮得分/评卷人小表格 --
+                    if (scoreBoxCtTbl != null) {
+                        XWPFTable scoreTable = doc.createTable();
+                        scoreTable.getCTTbl().set(scoreBoxCtTbl.copy());
+                    }
 
                     // -- 2. 大题标题段落 --
                     XWPFParagraph titlePara = doc.createParagraph();
@@ -640,8 +777,8 @@ public class ExamPaperService {
                     if (type == QuestionType.PROGRAMMING) {
                         String[] prompts = {
                             "测试时所需的数据可直接定义，无需使用 Scanner 进行键盘输入。",
-                            "所有代码统一以文本格式粘贴在答题卡上的源代码框格中，如有需要可自行添加表格行数",
-                            "Windows 10 截图快捷键 Win+Shift+S，选矩形截图。"
+                            "运行结果采用截图格式，源代码采用文本格式复制粘贴",
+                            "截图快捷键按 Win+Shift+S，选择矩形区域截图后，切回当前文档中，按 Ctrl+V 粘贴。"
                         };
                         for (int i = 0; i < prompts.length; i++) {
                             XWPFParagraph p = doc.createParagraph();
@@ -655,27 +792,30 @@ public class ExamPaperService {
                             bulletRun.setFontSize(10);
     
                             String prompt = prompts[i];
-                            if (i == 2) {
-                                XWPFRun run1 = p.createRun();
-                                run1.setText("Windows 10 截图快捷键 ");
-                                run1.setFontFamily("宋体");
-                                run1.setFontSize(10.5);
-                                
-                                XWPFRun run2 = p.createRun();
-                                run2.setText("Win+Shift+S");
-                                run2.setColor("FF0000");
-                                run2.setFontFamily("宋体");
-                                run2.setFontSize(10.5);
-                                
-                                XWPFRun run3 = p.createRun();
-                                run3.setText("，选矩形截图。");
-                                run3.setFontFamily("宋体");
-                                run3.setFontSize(10.5);
-                            } else {
-                                XWPFRun textRun = p.createRun();
-                                textRun.setText(prompt);
-                                textRun.setFontFamily("宋体");
-                                textRun.setFontSize(10.5);
+                            String[] redKeywords = {"Win+Shift+S", "Ctrl+V","运行结果","截图格式", "源代码","文本格式"}; // 您可以在这里自由添加更多需要标红的词
+                            String regex = String.join("|", java.util.Arrays.stream(redKeywords).map(java.util.regex.Pattern::quote).toArray(String[]::new));
+                            java.util.regex.Matcher m = java.util.regex.Pattern.compile(regex).matcher(prompt);
+                            
+                            int lastEnd = 0;
+                            while (m.find()) {
+                                if (m.start() > lastEnd) {
+                                    XWPFRun run = p.createRun();
+                                    run.setText(prompt.substring(lastEnd, m.start()));
+                                    run.setFontFamily("宋体");
+                                    run.setFontSize(10.5);
+                                }
+                                XWPFRun run = p.createRun();
+                                run.setText(m.group());
+                                run.setColor("FF0000");
+                                run.setFontFamily("宋体");
+                                run.setFontSize(10.5);
+                                lastEnd = m.end();
+                            }
+                            if (lastEnd < prompt.length()) {
+                                XWPFRun run = p.createRun();
+                                run.setText(prompt.substring(lastEnd));
+                                run.setFontFamily("宋体");
+                                run.setFontSize(10.5);
                             }
                         }
                     }
@@ -730,19 +870,22 @@ public class ExamPaperService {
 
                 // 2. 下划线空格部分 (提供打字的下划线效果)
                 XWPFRun blankRun = rowPara.createRun();
+                int targetLength = (j + 1 < 10) ? 5 : 4;
                 if (withAnswer) {
                     String ans = questions.get(j).getQuestion().getAnswer();
                     if (ans == null) ans = "";
                     ans = ans.trim();
-                    if (ans.length() < 4) {
-                        int pad = 4 - ans.length();
+                    if (ans.length() < targetLength) {
+                        int pad = targetLength - ans.length();
                         for (int k = 0; k < pad / 2; k++) ans = " " + ans;
-                        while (ans.length() < 4) ans = ans + " ";
+                        while (ans.length() < targetLength) ans = ans + " ";
                     }
                     blankRun.setText(ans);
                     blankRun.setColor("FF0000");
                 } else {
-                    blankRun.setText("    "); // 4个空格
+                    StringBuilder sb = new StringBuilder();
+                    for(int k=0; k<targetLength; k++) sb.append(" ");
+                    blankRun.setText(sb.toString());
                 }
                 blankRun.setUnderline(UnderlinePatterns.SINGLE);
                 blankRun.setFontSize(12);
@@ -827,9 +970,33 @@ public class ExamPaperService {
                         renderMarkdownBlocksToWord(doc, ansPara, ans, "FF0000");
                     }
                 } else {
-                    for (int k = 0; k < 8; k++) {
-                        doc.createParagraph();
+                    XWPFParagraph runResultPara = doc.createParagraph();
+                    XWPFRun runResultText = runResultPara.createRun();
+                    runResultText.setText("运行结果截图：");
+                    runResultText.setFontFamily("宋体");
+                    runResultText.setFontSize(10.5);
+                    
+                    XWPFTable runResultTable = doc.createTable(1, 1);
+                    runResultTable.setWidth("100%");
+                    for (int k = 0; k < 7; k++) {
+                        runResultTable.getRow(0).getCell(0).addParagraph();
                     }
+                    
+                    doc.createParagraph();
+                    
+                    XWPFParagraph sourceCodePara = doc.createParagraph();
+                    XWPFRun sourceCodeText = sourceCodePara.createRun();
+                    sourceCodeText.setText("相关源代码：");
+                    sourceCodeText.setFontFamily("宋体");
+                    sourceCodeText.setFontSize(10.5);
+                    
+                    XWPFTable sourceCodeTable = doc.createTable(1, 1);
+                    sourceCodeTable.setWidth("100%");
+                    for (int k = 0; k < 11; k++) {
+                        sourceCodeTable.getRow(0).getCell(0).addParagraph();
+                    }
+                    
+                    doc.createParagraph();
                 }
             } else {
                 if (withAnswer) {
@@ -1265,6 +1432,15 @@ public class ExamPaperService {
         return dto;
     }
 
+    private void recalculateTotalScore(ExamPaper paper) {
+        if (paper.getPaperQuestions() != null) {
+            int total = paper.getPaperQuestions().stream()
+                    .mapToInt(PaperQuestion::getScore)
+                    .sum();
+            paper.setTotalScore(total);
+        }
+    }
+
     private PaperDTO toFullDTO(ExamPaper paper) {
         PaperDTO dto = new PaperDTO();
         dto.setId(paper.getId());
@@ -1393,8 +1569,8 @@ public class ExamPaperService {
                 if (type == QuestionType.PROGRAMMING) {
                     String[] prompts = {
                         "测试时所需的数据可直接定义，无需使用 Scanner 进行键盘输入。",
-                        "所有代码统一以文本格式粘贴在答题卡上的源代码框格中，如有需要可自行添加表格行数",
-                        "Windows 10 截图快捷键 Win+Shift+S，选矩形截图。"
+                        "运行结果采用截图格式，源代码采用文本格式复制粘贴",
+                        "截图快捷键按 Win+Shift+S，选择矩形区域截图后，切回当前文档中，按 Ctrl+V 粘贴。"
                     };
                     for (int i = 0; i < prompts.length; i++) {
                         XWPFParagraph p = doc.createParagraph();
@@ -1408,27 +1584,30 @@ public class ExamPaperService {
                         bulletRun.setFontSize(10); // slightly smaller for bullet
 
                         String prompt = prompts[i];
-                        if (i == 2) {
-                            XWPFRun run1 = p.createRun();
-                            run1.setText("Windows 10 截图快捷键 ");
-                            run1.setFontFamily("宋体");
-                            run1.setFontSize(10.5);
-                            
-                            XWPFRun run2 = p.createRun();
-                            run2.setText("Win+Shift+S");
-                            run2.setColor("FF0000");
-                            run2.setFontFamily("宋体");
-                            run2.setFontSize(10.5);
-                            
-                            XWPFRun run3 = p.createRun();
-                            run3.setText("，选矩形截图。");
-                            run3.setFontFamily("宋体");
-                            run3.setFontSize(10.5);
-                        } else {
-                            XWPFRun textRun = p.createRun();
-                            textRun.setText(prompt);
-                            textRun.setFontFamily("宋体");
-                            textRun.setFontSize(10.5);
+                        String[] redKeywords = {"Win+Shift+S", "Ctrl+V", "截图"}; // 您可以在这里自由添加更多需要标红的词
+                        String regex = String.join("|", java.util.Arrays.stream(redKeywords).map(java.util.regex.Pattern::quote).toArray(String[]::new));
+                        java.util.regex.Matcher m = java.util.regex.Pattern.compile(regex).matcher(prompt);
+                        
+                        int lastEnd = 0;
+                        while (m.find()) {
+                            if (m.start() > lastEnd) {
+                                XWPFRun run = p.createRun();
+                                run.setText(prompt.substring(lastEnd, m.start()));
+                                run.setFontFamily("宋体");
+                                run.setFontSize(10.5);
+                            }
+                            XWPFRun run = p.createRun();
+                            run.setText(m.group());
+                            run.setColor("FF0000");
+                            run.setFontFamily("宋体");
+                            run.setFontSize(10.5);
+                            lastEnd = m.end();
+                        }
+                        if (lastEnd < prompt.length()) {
+                            XWPFRun run = p.createRun();
+                            run.setText(prompt.substring(lastEnd));
+                            run.setFontFamily("宋体");
+                            run.setFontSize(10.5);
                         }
                     }
                 }
@@ -1621,6 +1800,40 @@ public class ExamPaperService {
                     if (isHeading) run.setBold(true);
                     if (defaultColor != null) run.setColor(defaultColor);
                 }
+            }
+        }
+    }
+
+    private void replacePatternInParagraph(XWPFParagraph p, String regex, String replacement) {
+        if (replacement == null) return;
+        String pText = p.getText();
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile(regex).matcher(pText);
+        if (m.find()) {
+            int matchStart = m.start();
+            int matchEnd = m.end();
+            int currentIdx = 0;
+            
+            for (XWPFRun run : p.getRuns()) {
+                String rText = run.getText(0);
+                if (rText == null || rText.isEmpty()) continue;
+                
+                int rStart = currentIdx;
+                int rEnd = currentIdx + rText.length();
+                
+                if (rStart < matchEnd && rEnd > matchStart) {
+                    StringBuilder sb = new StringBuilder(rText);
+                    int localStart = Math.max(rStart, matchStart) - rStart;
+                    int localEnd = Math.min(rEnd, matchEnd) - rStart;
+                    
+                    sb.delete(localStart, localEnd);
+                    
+                    if (matchStart >= rStart && matchStart < rEnd) {
+                        sb.insert(localStart, replacement);
+                    }
+                    
+                    run.setText(sb.toString(), 0);
+                }
+                currentIdx += rText.length();
             }
         }
     }
