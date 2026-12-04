@@ -242,7 +242,7 @@ const isIndeterminate = computed(() => {
   return len > 0 && len < chapters.value.length
 })
 const handleCheckAllChange = (val) => {
-  form.chapters = val ? [...chapters.value] : []
+  form.chapters = val ? chapters.value.map(c => c.name) : []
 }
 const handleChapterChange = (val) => {
   checkAll.value = val.length === chapters.value.length
@@ -256,7 +256,13 @@ const generate = async () => {
   generating.value = true
   savedResult.value = null
   try {
-    const data = { ...form, chapters: form.chapters.length ? form.chapters : null }
+    const normalizedChapters = form.chapters.map(c => (typeof c === 'string' ? c : c?.name)).filter(Boolean)
+    const normalizedProgChapters = form.programmingQuestionChapters.map(c => (typeof c === 'string' ? c : c?.name)).filter(Boolean)
+    const data = {
+      ...form,
+      chapters: normalizedChapters.length ? normalizedChapters : null,
+      programmingQuestionChapters: normalizedProgChapters
+    }
     previewData.value = (await paperApi.previewGenerate(data)).data
     ElMessage.success('组卷完成，请预览确认后点击"保存到数据库"')
   } catch (e) {
