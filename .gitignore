@@ -46,3 +46,8 @@ Thumbs.db
 
 # H2 Database files
 # **/db/
+
+# Course materials (do not track)
+docs/cource/交互媒体应用开发/第1章  推箱子游戏/
+docs/cource/学生材料/
+
