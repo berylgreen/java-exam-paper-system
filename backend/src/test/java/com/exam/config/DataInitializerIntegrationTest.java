@@ -1,5 +1,6 @@
 package com.exam.config;
 
+import com.exam.enums.Difficulty;
 import com.exam.enums.QuestionType;
 import com.exam.repository.ChapterRepository;
 import com.exam.repository.PaperTemplateRepository;
@@ -50,7 +51,7 @@ class DataInitializerIntegrationTest {
         initializer.run();
 
         assertThat(chapterRepository.count()).isEqualTo(13);
-        assertThat(questionRepository.count()).isEqualTo(699);
+        assertThat(questionRepository.count()).isEqualTo(717);
 
         long studentMaterialCount = questionRepository.findAll().stream()
                 .filter(q -> "AI生成依据学生材料".equals(q.getSource()))
@@ -63,5 +64,11 @@ class DataInitializerIntegrationTest {
                 .distinct()
                 .count();
         assertThat(distinctTypes).isEqualTo(QuestionType.values().length);
+
+        var lab2026Questions = questionRepository.findAll().stream()
+                .filter(q -> "2026实验原题".equals(q.getSource()))
+                .toList();
+        assertThat(lab2026Questions).hasSize(18);
+        assertThat(lab2026Questions).allMatch(q -> q.getDifficulty() == Difficulty.EASY);
     }
 }
