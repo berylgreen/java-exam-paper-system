@@ -46,4 +46,13 @@ export const paperApi = {
     generateRubric: (id) => api.post(`/papers/${id}/rubric/generate`),
 }
 
+export const paperTemplateApi = {
+    list: () => api.get('/paper-templates'),
+    getById: (id) => api.get(`/paper-templates/${id}`),
+    create: (data) => api.post('/paper-templates', data),
+    update: (id, data) => api.put(`/paper-templates/${id}`, data),
+    setDefault: (id) => api.put(`/paper-templates/${id}/default`),
+    delete: (id) => api.delete(`/paper-templates/${id}`),
+}
+
 export default api

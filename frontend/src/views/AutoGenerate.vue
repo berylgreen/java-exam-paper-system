@@ -1,6 +1,55 @@
 <template>
   <div>
     <h2 class="page-title">🎲 自动组卷</h2>
+
+    <!-- 规则模板工具栏 -->
+    <div class="glass-card" style="margin-bottom:18px;padding:16px 20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-weight:700;color:var(--text-primary);font-size:15px;">📋 组卷规则模板</span>
+          <el-select
+            v-model="selectedTemplateId"
+            placeholder="选择规则模板快速应用"
+            clearable
+            style="width:260px;"
+            @change="handleTemplateSelect"
+          >
+            <el-option
+              v-for="tpl in templates"
+              :key="tpl.id"
+              :label="tpl.name"
+              :value="tpl.id"
+            >
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span>{{ tpl.name }}</span>
+                <el-tag v-if="tpl.isDefault" type="success" size="small" effect="dark">默认</el-tag>
+              </div>
+            </el-option>
+          </el-select>
+          <span v-if="activeTemplate?.description" style="font-size:12px;color:var(--text-secondary);">
+            {{ activeTemplate.description }}
+          </span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <el-button
+            v-if="selectedTemplateId"
+            type="warning"
+            plain
+            size="small"
+            :loading="templateSaving"
+            @click="updateCurrentTemplate"
+          >更新当前模板</el-button>
+          <el-button type="primary" plain size="small" @click="openSaveTemplateDialog">
+            另存为模板
+          </el-button>
+          <el-button size="small" @click="templateManagerVisible = true">
+            管理模板 ({{ templates.length }})
+          </el-button>
+        </div>
+      </div>
+    </div>
+
     <div class="glass-card">
       <el-form :model="form" label-width="100px">
         <el-form-item label="试卷标题">
@@ -149,16 +198,61 @@
       </div>
       <p style="color:var(--text-secondary);font-weight:600;font-size:15px;margin-left:8px;">试卷：{{ savedResult.title }} | 总分：{{ savedResult.totalScore }}分 | 共{{ savedResult.questions?.length }}题</p>
     </div>
+
+    <!-- 另存为模板弹窗 -->
+    <el-dialog v-model="saveTemplateDialogVisible" title="另存为组卷规则模板" width="460px">
+      <el-form :model="saveTemplateForm" label-width="90px">
+        <el-form-item label="模板名称" required>
+          <el-input v-model="saveTemplateForm.name" maxlength="100" show-word-limit placeholder="例：期中考试模板 / 随堂测验" />
+        </el-form-item>
+        <el-form-item label="模板说明">
+          <el-input v-model="saveTemplateForm.description" type="textarea" :rows="3" maxlength="500" show-word-limit placeholder="可选：记录适用专业、题量特点等" />
+        </el-form-item>
+        <el-form-item label="设为默认">
+          <el-switch v-model="saveTemplateForm.isDefault" active-text="打开自动组卷页时自动加载" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="saveTemplateDialogVisible = false">取消</el-button>
+        <el-button type="primary" :loading="templateSaving" @click="submitSaveTemplate">保存模板</el-button>
+      </template>
+    </el-dialog>
+
+    <!-- 模板管理弹窗 -->
+    <TemplateManagerDialog
+      v-model="templateManagerVisible"
+      :templates="templates"
+      :active-template-id="selectedTemplateId"
+      @apply="applyTemplate"
+      @refresh="loadTemplates"
+      @deleted="handleTemplateDeleted"
+    />
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted, watch } from 'vue'
-import { paperApi, questionApi } from '../api'
+import { ref, reactive, computed, onMounted, watch, nextTick } from 'vue'
+import { paperApi, questionApi, paperTemplateApi } from '../api'
 import { ElMessage } from 'element-plus'
 import PaperViewer from '../components/PaperViewer.vue'
+import TemplateManagerDialog from '../components/TemplateManagerDialog.vue'
 
 const chapters = ref([])
+const templates = ref([])
+const selectedTemplateId = ref(null)
+const templateManagerVisible = ref(false)
+const saveTemplateDialogVisible = ref(false)
+const templateSaving = ref(false)
+const isApplyingTemplate = ref(false)
+
+const saveTemplateForm = reactive({
+  name: '',
+  description: '',
+  isDefault: false
+})
+
+const activeTemplate = computed(() => templates.value.find(t => t.id === selectedTemplateId.value) || null)
+
 const generating = ref(false)
 const saving = ref(false)
 const previewData = ref(null)
@@ -182,6 +276,7 @@ const form = reactive({
 })
 
 watch(() => form.programmingCount, (newVal) => {
+  if (isApplyingTemplate.value) return;
   if (newVal === null || newVal === undefined) return;
   const currentLength = form.programmingQuestionChapters.length;
   if (newVal > currentLength) {
@@ -344,11 +439,182 @@ const initProgrammingChapters = () => {
   }
 }
 
+const extractConfigFromForm = () => {
+  const normalizedChapters = form.chapters.map(c => (typeof c === 'string' ? c : c?.name)).filter(Boolean)
+  const normalizedProgChapters = form.programmingQuestionChapters.map(c => (typeof c === 'string' ? c : c?.name)).filter(Boolean)
+  return {
+    durationMinutes: form.durationMinutes,
+    singleChoiceCount: form.singleChoiceCount,
+    multipleChoiceCount: form.multipleChoiceCount,
+    trueFalseCount: form.trueFalseCount,
+    fillBlankCount: form.fillBlankCount,
+    shortAnswerCount: form.shortAnswerCount,
+    codeReadingCount: form.codeReadingCount,
+    programmingCount: form.programmingCount,
+    singleChoiceScore: form.singleChoiceScore,
+    multipleChoiceScore: form.multipleChoiceScore,
+    trueFalseScore: form.trueFalseScore,
+    fillBlankScore: form.fillBlankScore,
+    shortAnswerScore: form.shortAnswerScore,
+    codeReadingScore: form.codeReadingScore,
+    programmingScore: form.programmingScore ?? null,
+    maxChapter: form.maxChapter,
+    chapters: normalizedChapters,
+    easyPercent: form.easyPercent,
+    mediumPercent: form.mediumPercent,
+    hardPercent: form.hardPercent,
+    textbookPercent: form.textbookPercent,
+    networkPercent: form.networkPercent,
+    mustIncludeProject: form.mustIncludeProject,
+    specificProgrammingChapters: form.specificProgrammingChapters,
+    programmingQuestionChapters: normalizedProgChapters
+  }
+}
+
+const applyTemplate = async (template, silent = false) => {
+  if (!template?.config) return
+  const cfg = template.config
+  isApplyingTemplate.value = true
+  try {
+    selectedTemplateId.value = template.id
+    form.durationMinutes = cfg.durationMinutes ?? 120
+    form.singleChoiceCount = cfg.singleChoiceCount ?? 0
+    form.multipleChoiceCount = cfg.multipleChoiceCount ?? 0
+    form.trueFalseCount = cfg.trueFalseCount ?? 0
+    form.fillBlankCount = cfg.fillBlankCount ?? 0
+    form.shortAnswerCount = cfg.shortAnswerCount ?? 0
+    form.codeReadingCount = cfg.codeReadingCount ?? 0
+    form.programmingCount = cfg.programmingCount ?? 0
+
+    form.singleChoiceScore = cfg.singleChoiceScore ?? 2
+    form.multipleChoiceScore = cfg.multipleChoiceScore ?? 4
+    form.trueFalseScore = cfg.trueFalseScore ?? 2
+    form.fillBlankScore = cfg.fillBlankScore ?? 2
+    form.shortAnswerScore = cfg.shortAnswerScore ?? 10
+    form.codeReadingScore = cfg.codeReadingScore ?? 5
+    form.programmingScore = cfg.programmingScore ?? undefined
+
+    form.maxChapter = cfg.maxChapter ?? 7
+    const validChapterNames = new Set(chapters.value.map(c => c.name))
+    const incomingChapters = Array.isArray(cfg.chapters) ? cfg.chapters : []
+    form.chapters = validChapterNames.size > 0
+      ? incomingChapters.filter(name => validChapterNames.has(name))
+      : [...incomingChapters]
+    handleChapterChange(form.chapters)
+
+    form.easyPercent = cfg.easyPercent ?? 30
+    form.mediumPercent = cfg.mediumPercent ?? 50
+    form.hardPercent = cfg.hardPercent ?? 20
+    form.textbookPercent = cfg.textbookPercent ?? 80
+    form.networkPercent = cfg.networkPercent ?? 20
+    form.mustIncludeProject = cfg.mustIncludeProject ?? true
+    form.specificProgrammingChapters = cfg.specificProgrammingChapters ?? false
+
+    const incomingProgChapters = Array.isArray(cfg.programmingQuestionChapters) ? [...cfg.programmingQuestionChapters] : []
+    const pCount = form.programmingCount || 0
+    while (incomingProgChapters.length < pCount) {
+      incomingProgChapters.push(chapters.value[0]?.name || '')
+    }
+    form.programmingQuestionChapters = incomingProgChapters.slice(0, pCount)
+
+    await nextTick()
+    if (!silent) {
+      ElMessage.success(`已应用模板「${template.name}」`)
+    }
+  } finally {
+    isApplyingTemplate.value = false
+  }
+}
+
+const handleTemplateSelect = (id) => {
+  if (!id) return
+  const target = templates.value.find(t => t.id === id)
+  if (target) {
+    applyTemplate(target)
+  }
+}
+
+const loadTemplates = async () => {
+  try {
+    templates.value = (await paperTemplateApi.list()).data || []
+  } catch {
+    templates.value = []
+  }
+}
+
+const openSaveTemplateDialog = () => {
+  saveTemplateForm.name = ''
+  saveTemplateForm.description = ''
+  saveTemplateForm.isDefault = false
+  saveTemplateDialogVisible.value = true
+}
+
+const submitSaveTemplate = async () => {
+  if (!saveTemplateForm.name.trim()) {
+    ElMessage.warning('请输入模板名称')
+    return
+  }
+  templateSaving.value = true
+  try {
+    const res = await paperTemplateApi.create({
+      name: saveTemplateForm.name.trim(),
+      description: saveTemplateForm.description.trim(),
+      isDefault: saveTemplateForm.isDefault,
+      config: extractConfigFromForm()
+    })
+    saveTemplateDialogVisible.value = false
+    await loadTemplates()
+    selectedTemplateId.value = res.data.id
+    ElMessage.success(`模板「${res.data.name}」已保存`)
+  } catch (e) {
+    ElMessage.error('保存模板失败: ' + (e.response?.data?.message || e.message))
+  } finally {
+    templateSaving.value = false
+  }
+}
+
+const updateCurrentTemplate = async () => {
+  const current = activeTemplate.value
+  if (!current) return
+  templateSaving.value = true
+  try {
+    await paperTemplateApi.update(current.id, {
+      name: current.name,
+      description: current.description || '',
+      isDefault: !!current.isDefault,
+      config: extractConfigFromForm()
+    })
+    await loadTemplates()
+    ElMessage.success(`模板「${current.name}」规则已更新`)
+  } catch (e) {
+    ElMessage.error('更新模板失败: ' + (e.response?.data?.message || e.message))
+  } finally {
+    templateSaving.value = false
+  }
+}
+
+const handleTemplateDeleted = (deletedId) => {
+  if (selectedTemplateId.value === deletedId) {
+    selectedTemplateId.value = null
+  }
+}
+
 onMounted(async () => {
-  try { 
-    chapters.value = (await questionApi.chapters()).data;
-    applyMaxChapter();
-    initProgrammingChapters();
+  try {
+    const [chapterRes, templateRes] = await Promise.all([
+      questionApi.chapters(),
+      paperTemplateApi.list().catch(() => ({ data: [] }))
+    ])
+    chapters.value = chapterRes.data || []
+    templates.value = templateRes.data || []
+
+    const defaultTpl = templates.value.find(t => t.isDefault)
+    if (defaultTpl) {
+      await applyTemplate(defaultTpl, true)
+    } else {
+      applyMaxChapter()
+      initProgrammingChapters()
+    }
   } catch {}
 })
 </script>
