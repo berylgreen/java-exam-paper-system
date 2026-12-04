@@ -1,0 +1,67 @@
+package com.exam.config;
+
+import com.exam.enums.QuestionType;
+import com.exam.repository.ChapterRepository;
+import com.exam.repository.PaperTemplateRepository;
+import com.exam.repository.QuestionRepository;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+/**
+ * 验证 metadata.json 与 questions.json 可通过 DataInitializer 完整反序列化并入库。
+ */
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:init_test_db;DB_CLOSE_DELAY=-1",
+        "spring.jpa.hibernate.ddl-auto=create-drop"
+})
+@ActiveProfiles("test")
+class DataInitializerIntegrationTest {
+
+    @Autowired
+    private QuestionRepository questionRepository;
+
+    @Autowired
+    private ChapterRepository chapterRepository;
+
+    @Autowired
+    private PaperTemplateRepository paperTemplateRepository;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @Autowired
+    private MetadataConfig metadataConfig;
+
+    @Test
+    void shouldLoadAllMetadataChaptersAndQuestionsWithoutError() {
+        DataInitializer initializer = new DataInitializer(
+                questionRepository,
+                chapterRepository,
+                paperTemplateRepository,
+                objectMapper,
+                metadataConfig
+        );
+
+        initializer.run();
+
+        assertThat(chapterRepository.count()).isEqualTo(13);
+        assertThat(questionRepository.count()).isEqualTo(699);
+
+        long studentMaterialCount = questionRepository.findAll().stream()
+                .filter(q -> "AI生成依据学生材料".equals(q.getSource()))
+                .count();
+        assertThat(studentMaterialCount).isEqualTo(216);
+
+        long distinctTypes = questionRepository.findAll().stream()
+                .filter(q -> "AI生成依据学生材料".equals(q.getSource()))
+                .map(q -> q.getType())
+                .distinct()
+                .count();
+        assertThat(distinctTypes).isEqualTo(QuestionType.values().length);
+    }
+}

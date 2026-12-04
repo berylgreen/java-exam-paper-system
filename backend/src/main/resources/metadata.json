@@ -1,27 +1,27 @@
 {
   "chapters": [
     {
-      "name": "第1章 Java概述与环境",
+      "name": "第1章 Java简介",
       "sortOrder": 1
     },
     {
-      "name": "第2章 JAVA编程基本功",
+      "name": "第2章 Java编程基础",
       "sortOrder": 2
     },
     {
-      "name": "第3章 面向对象基础",
+      "name": "第3章 面向对象编程",
       "sortOrder": 3
     },
     {
-      "name": "第4章 面向对象进阶",
+      "name": "第4章 面向对象的特性",
       "sortOrder": 4
     },
     {
-      "name": "第5章 常用类",
+      "name": "第5章 抽象类和接口",
       "sortOrder": 5
     },
     {
-      "name": "第6章 异常处理",
+      "name": "第6章 常用类与异常处理",
       "sortOrder": 6
     },
     {
@@ -29,16 +29,24 @@
       "sortOrder": 7
     },
     {
-      "name": "第8章 I/O流",
+      "name": "第8章 输入输出流",
       "sortOrder": 8
     },
     {
-      "name": "第9章 GUI编程",
+      "name": "第9章 图形用户界面",
       "sortOrder": 9
     },
     {
       "name": "第10章 多线程",
       "sortOrder": 10
+    },
+    {
+      "name": "第11章 网络编程",
+      "sortOrder": 11
+    },
+    {
+      "name": "第12章 数据库编程",
+      "sortOrder": 12
     },
     {
       "name": "综合题库",
@@ -49,6 +57,7 @@
     "课后习题",
     "网络精选",
     "AI生成",
+    "AI生成依据学生材料",
     "59174-Java程序设计基础与实战-题库"
   ]
 }
