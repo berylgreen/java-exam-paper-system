@@ -50,13 +50,13 @@ class DataInitializerIntegrationTest {
 
         initializer.run();
 
-        assertThat(chapterRepository.count()).isEqualTo(13);
-        assertThat(questionRepository.count()).isEqualTo(717);
+        assertThat(chapterRepository.count()).isEqualTo(14);
+        assertThat(questionRepository.count()).isEqualTo(890);
 
         long studentMaterialCount = questionRepository.findAll().stream()
                 .filter(q -> "AI生成依据学生材料".equals(q.getSource()))
                 .count();
-        assertThat(studentMaterialCount).isEqualTo(216);
+        assertThat(studentMaterialCount).isEqualTo(288);
 
         long distinctTypes = questionRepository.findAll().stream()
                 .filter(q -> "AI生成依据学生材料".equals(q.getSource()))
@@ -65,10 +65,25 @@ class DataInitializerIntegrationTest {
                 .count();
         assertThat(distinctTypes).isEqualTo(QuestionType.values().length);
 
+        var comprehensiveQuestions = questionRepository.findAll().stream()
+                .filter(q -> q.getChapter() != null && "第13章 综合项目".equals(q.getChapter().getName()))
+                .toList();
+        assertThat(comprehensiveQuestions).hasSize(72);
+        for (QuestionType qt : QuestionType.values()) {
+            long cnt = comprehensiveQuestions.stream().filter(q -> q.getType() == qt).count();
+            assertThat(cnt).as("第13章 综合项目 %s 应至少 10 题", qt).isGreaterThanOrEqualTo(10);
+        }
+
         var lab2026Questions = questionRepository.findAll().stream()
                 .filter(q -> "2026实验原题".equals(q.getSource()))
                 .toList();
-        assertThat(lab2026Questions).hasSize(18);
-        assertThat(lab2026Questions).allMatch(q -> q.getDifficulty() == Difficulty.EASY);
+        assertThat(lab2026Questions).hasSize(17);
+        assertThat(lab2026Questions).allMatch(q -> q.getDifficulty() == Difficulty.EASY && q.getType() == QuestionType.PROGRAMMING);
+
+        var similarLabQuestions = questionRepository.findAll().stream()
+                .filter(q -> "2026实验原题同类型题".equals(q.getSource()))
+                .toList();
+        assertThat(similarLabQuestions).hasSize(102);
+        assertThat(similarLabQuestions).allMatch(q -> q.getType() == QuestionType.PROGRAMMING);
     }
 }
