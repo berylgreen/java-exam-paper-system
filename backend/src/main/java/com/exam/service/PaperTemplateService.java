@@ -11,7 +11,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
@@ -110,6 +114,100 @@ public class PaperTemplateService {
             throw new RuntimeException("模板不存在: id=" + id);
         }
         templateRepository.deleteById(id);
+    }
+
+    /** 导出全部模板（与 templates.json 种子结构一致） */
+    public List<PaperTemplateRequest> exportAll() {
+        return templateRepository.findAllByOrderByIsDefaultDescUpdatedAtDesc()
+                .stream()
+                .map(entity -> PaperTemplateRequest.builder()
+                        .name(entity.getName())
+                        .description(entity.getDescription() != null ? entity.getDescription() : "")
+                        .isDefault(Boolean.TRUE.equals(entity.getIsDefault()))
+                        .config(deserializeConfig(entity.getConfigJson()))
+                        .build())
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * 导入模板列表
+     *
+     * @param requests 模板配置列表
+     * @param replace  true=清空后全量替换；false=按模板名合并（同名更新、新名新增）
+     */
+    @Transactional
+    public Map<String, Object> importAll(List<PaperTemplateRequest> requests, boolean replace) {
+        if (requests == null || requests.isEmpty()) {
+            throw new RuntimeException("导入文件为空或不包含任何模板");
+        }
+
+        // 先校验并按名称去重（保留最后一条），避免中途失败产生脏写
+        Map<String, PaperTemplateRequest> deduplicated = new LinkedHashMap<>();
+        for (int i = 0; i < requests.size(); i++) {
+            PaperTemplateRequest req = requests.get(i);
+            if (req == null) {
+                throw new RuntimeException("第 " + (i + 1) + " 条模板数据为空");
+            }
+            String name = validateAndTrimName(req.getName());
+            PaperTemplateConfigDTO config = validateConfig(req.getConfig());
+            deduplicated.put(name, PaperTemplateRequest.builder()
+                    .name(name)
+                    .description(req.getDescription() != null ? req.getDescription().trim() : "")
+                    .isDefault(Boolean.TRUE.equals(req.getIsDefault()))
+                    .config(config)
+                    .build());
+        }
+
+        List<PaperTemplateRequest> normalized = new ArrayList<>(deduplicated.values());
+        String defaultName = normalized.stream()
+                .filter(r -> Boolean.TRUE.equals(r.getIsDefault()))
+                .map(PaperTemplateRequest::getName)
+                .findFirst()
+                .orElse(null);
+
+        if (replace) {
+            templateRepository.deleteAll();
+            templateRepository.flush();
+        } else if (defaultName != null) {
+            templateRepository.clearDefaultFlag();
+        }
+
+        int createdCount = 0;
+        int updatedCount = 0;
+        for (PaperTemplateRequest item : normalized) {
+            boolean itemIsDefault = item.getName().equals(defaultName);
+            String configJson = serializeConfig(item.getConfig());
+
+            if (!replace) {
+                Optional<PaperTemplate> existingOpt = templateRepository.findByName(item.getName());
+                if (existingOpt.isPresent()) {
+                    PaperTemplate existing = existingOpt.get();
+                    existing.setDescription(item.getDescription());
+                    existing.setConfigJson(configJson);
+                    if (defaultName != null) {
+                        existing.setIsDefault(itemIsDefault);
+                    }
+                    templateRepository.save(existing);
+                    updatedCount++;
+                    continue;
+                }
+            }
+
+            PaperTemplate entity = PaperTemplate.builder()
+                    .name(item.getName())
+                    .description(item.getDescription())
+                    .isDefault(itemIsDefault)
+                    .configJson(configJson)
+                    .build();
+            templateRepository.save(entity);
+            createdCount++;
+        }
+
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("createdCount", createdCount);
+        result.put("updatedCount", updatedCount);
+        result.put("totalCount", createdCount + updatedCount);
+        return result;
     }
 
     private String validateAndTrimName(String rawName) {

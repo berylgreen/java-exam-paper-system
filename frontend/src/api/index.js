@@ -53,6 +53,15 @@ export const paperTemplateApi = {
     update: (id, data) => api.put(`/paper-templates/${id}`, data),
     setDefault: (id) => api.put(`/paper-templates/${id}/default`),
     delete: (id) => api.delete(`/paper-templates/${id}`),
+    exportUrl: '/api/paper-templates/export',
+    importFile: (file, replace = false) => {
+        const formData = new FormData()
+        formData.append('file', file)
+        return api.post('/paper-templates/import', formData, {
+            params: { replace },
+            headers: { 'Content-Type': 'multipart/form-data' }
+        })
+    },
 }
 
 export default api

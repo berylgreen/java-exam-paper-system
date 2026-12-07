@@ -9,17 +9,23 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -112,5 +118,33 @@ public class PaperTemplateControllerTest {
         mockMvc.perform(delete("/api/paper-templates/2"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.message").value("模板已删除"));
+    }
+
+    @Test
+    void testExportAndImportTemplates() throws Exception {
+        PaperTemplateRequest seed = PaperTemplateRequest.builder()
+                .name("标准期末考试")
+                .description("期末模板")
+                .isDefault(true)
+                .config(new PaperTemplateConfigDTO())
+                .build();
+
+        when(templateService.exportAll()).thenReturn(List.of(seed));
+
+        mockMvc.perform(get("/api/paper-templates/export"))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=templates.json"))
+                .andExpect(jsonPath("$[0].name").value("标准期末考试"));
+
+        byte[] content = objectMapper.writeValueAsString(List.of(seed)).getBytes(StandardCharsets.UTF_8);
+        MockMultipartFile file = new MockMultipartFile("file", "templates.json", MediaType.APPLICATION_JSON_VALUE, content);
+
+        when(templateService.importAll(any(), anyBoolean()))
+                .thenReturn(Map.of("createdCount", 1, "updatedCount", 0, "totalCount", 1));
+
+        mockMvc.perform(multipart("/api/paper-templates/import").file(file))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.count").value(1));
     }
 }

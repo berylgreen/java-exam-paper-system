@@ -15,6 +15,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -154,5 +155,87 @@ public class PaperTemplateServiceTest {
     void testDeleteNotFoundThrows() {
         when(templateRepository.existsById(99L)).thenReturn(false);
         assertThrows(RuntimeException.class, () -> templateService.delete(99L));
+    }
+
+    @Test
+    void testExportAll() throws Exception {
+        PaperTemplateConfigDTO config = PaperTemplateConfigDTO.builder()
+                .durationMinutes(90)
+                .singleChoiceCount(10)
+                .build();
+        PaperTemplate entity = PaperTemplate.builder()
+                .id(1L)
+                .name("标准期末考试")
+                .description("期末模板")
+                .isDefault(true)
+                .configJson(objectMapper.writeValueAsString(config))
+                .build();
+
+        when(templateRepository.findAllByOrderByIsDefaultDescUpdatedAtDesc()).thenReturn(List.of(entity));
+
+        List<PaperTemplateRequest> exported = templateService.exportAll();
+        assertEquals(1, exported.size());
+        assertEquals("标准期末考试", exported.get(0).getName());
+        assertEquals("期末模板", exported.get(0).getDescription());
+        assertTrue(exported.get(0).getIsDefault());
+        assertEquals(90, exported.get(0).getConfig().getDurationMinutes());
+    }
+
+    @Test
+    void testImportAllMergeMode() throws Exception {
+        PaperTemplate existing = PaperTemplate.builder()
+                .id(1L)
+                .name("标准期末考试")
+                .description("旧描述")
+                .isDefault(true)
+                .configJson(objectMapper.writeValueAsString(new PaperTemplateConfigDTO()))
+                .build();
+
+        PaperTemplateRequest updateReq = PaperTemplateRequest.builder()
+                .name("标准期末考试")
+                .description("新描述")
+                .isDefault(false)
+                .config(new PaperTemplateConfigDTO())
+                .build();
+        PaperTemplateRequest createReq = PaperTemplateRequest.builder()
+                .name("随堂测验")
+                .description("新增模板")
+                .isDefault(true)
+                .config(new PaperTemplateConfigDTO())
+                .build();
+
+        when(templateRepository.findByName("标准期末考试")).thenReturn(Optional.of(existing));
+        when(templateRepository.findByName("随堂测验")).thenReturn(Optional.empty());
+        when(templateRepository.save(any(PaperTemplate.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        Map<String, Object> result = templateService.importAll(List.of(updateReq, createReq), false);
+
+        verify(templateRepository).clearDefaultFlag();
+        verify(templateRepository, never()).deleteAll();
+        assertEquals(1, result.get("createdCount"));
+        assertEquals(1, result.get("updatedCount"));
+        assertEquals(2, result.get("totalCount"));
+        assertEquals("新描述", existing.getDescription());
+        assertFalse(existing.getIsDefault());
+    }
+
+    @Test
+    void testImportAllReplaceMode() {
+        PaperTemplateRequest req = PaperTemplateRequest.builder()
+                .name("期中考试")
+                .description("替换导入")
+                .isDefault(true)
+                .config(new PaperTemplateConfigDTO())
+                .build();
+
+        when(templateRepository.save(any(PaperTemplate.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        Map<String, Object> result = templateService.importAll(List.of(req), true);
+
+        verify(templateRepository).deleteAll();
+        verify(templateRepository).flush();
+        assertEquals(1, result.get("createdCount"));
+        assertEquals(0, result.get("updatedCount"));
+        assertEquals(1, result.get("totalCount"));
     }
 }

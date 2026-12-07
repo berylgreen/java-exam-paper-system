@@ -1,6 +1,6 @@
 package com.exam.config;
 
-import com.exam.dto.PaperTemplateConfigDTO;
+import com.exam.dto.PaperTemplateRequest;
 import com.exam.entity.*;
 import com.exam.enums.*;
 import com.exam.repository.*;
@@ -14,15 +14,12 @@ import org.springframework.stereotype.Component;
 
 import java.io.InputStream;
 import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 /**
  * 数据初始化器 — 首次启动时从 JSON 文件加载基础章节、题库及默认组卷模板
  *
- * 题库数据存放在 resources/questions.json
- * 可直接使用导出的 JSON 文件替换此文件来更新题库，重启即可重新初始化。
+ * 题库数据存放在 resources/questions.json，组卷模板存放在 resources/templates.json。
+ * 可直接使用导出的 JSON 文件替换对应文件来更新种子数据，空库重启即可重新初始化。
  */
 @Slf4j
 @Component
@@ -64,58 +61,50 @@ public class DataInitializer implements CommandLineRunner {
 
     private void initDefaultTemplatesIfEmpty() {
         if (paperTemplateRepository.count() > 0) {
+            log.info("组卷模板已存在，跳过模板初始化");
             return;
         }
         try {
-            List<Chapter> allChapters = chapterRepository.findAllByOrderBySortOrderAsc();
-            Pattern chapterNumPattern = Pattern.compile("^第(\\d+)章");
-
-            List<String> defaultChapters = allChapters.stream()
-                    .map(Chapter::getName)
-                    .filter(name -> {
-                        Matcher m = chapterNumPattern.matcher(name);
-                        if (!m.find()) return false;
-                        int num = Integer.parseInt(m.group(1));
-                        return num >= 1 && num <= 7;
-                    })
-                    .collect(Collectors.toList());
-
-            String ch2 = allChapters.stream().map(Chapter::getName).filter(n -> n.startsWith("第2章")).findFirst().orElse("");
-            String ch3 = allChapters.stream().map(Chapter::getName).filter(n -> n.startsWith("第3章")).findFirst().orElse("");
-            String ch7 = allChapters.stream().map(Chapter::getName).filter(n -> n.startsWith("第7章")).findFirst().orElse("");
-            List<String> progChapters = new ArrayList<>();
-            if (!ch2.isEmpty()) progChapters.add(ch2);
-            if (!ch3.isEmpty()) progChapters.add(ch3);
-            if (!ch7.isEmpty()) progChapters.add(ch7);
-
-            PaperTemplateConfigDTO defaultConfig = PaperTemplateConfigDTO.builder()
-                    .durationMinutes(120)
-                    .singleChoiceCount(15).singleChoiceScore(2)
-                    .multipleChoiceCount(0).multipleChoiceScore(4)
-                    .trueFalseCount(0).trueFalseScore(2)
-                    .fillBlankCount(5).fillBlankScore(2)
-                    .shortAnswerCount(0).shortAnswerScore(10)
-                    .codeReadingCount(2).codeReadingScore(5)
-                    .programmingCount(3).programmingScore(null)
-                    .maxChapter(7)
-                    .chapters(defaultChapters)
-                    .easyPercent(30).mediumPercent(50).hardPercent(20)
-                    .textbookPercent(80).networkPercent(20)
-                    .mustIncludeProject(true)
-                    .specificProgrammingChapters(true)
-                    .programmingQuestionChapters(progChapters)
-                    .build();
-
-            PaperTemplate template = PaperTemplate.builder()
-                    .name("标准期末考试")
-                    .description("默认期末试卷组卷规则：单选15题、填空5题、程序分析2题、编程3题（含项目题），覆盖第1-7章。")
-                    .isDefault(true)
-                    .configJson(objectMapper.writeValueAsString(defaultConfig))
-                    .build();
-            paperTemplateRepository.save(template);
-            log.info("初始化默认组卷模板完成: {}", template.getName());
+            ClassPathResource resource = new ClassPathResource("templates.json");
+            if (!resource.exists()) {
+                log.warn("未找到模板种子文件 templates.json，跳过模板初始化");
+                return;
+            }
+            try (InputStream is = resource.getInputStream()) {
+                List<PaperTemplateRequest> seeds = objectMapper.readValue(is, new TypeReference<>() {});
+                if (seeds == null || seeds.isEmpty()) {
+                    return;
+                }
+                boolean defaultAssigned = false;
+                List<PaperTemplate> toSave = new ArrayList<>();
+                Set<String> seenNames = new HashSet<>();
+                for (PaperTemplateRequest item : seeds) {
+                    if (item == null || item.getName() == null || item.getName().trim().isEmpty() || item.getConfig() == null) {
+                        log.warn("跳过无效的模板种子记录: {}", item);
+                        continue;
+                    }
+                    String name = item.getName().trim();
+                    if (!seenNames.add(name)) {
+                        log.warn("模板种子存在重复名称，已跳过: {}", name);
+                        continue;
+                    }
+                    boolean isDefault = Boolean.TRUE.equals(item.getIsDefault()) && !defaultAssigned;
+                    if (isDefault) {
+                        defaultAssigned = true;
+                    }
+                    PaperTemplate template = PaperTemplate.builder()
+                            .name(name)
+                            .description(item.getDescription() != null ? item.getDescription().trim() : "")
+                            .isDefault(isDefault)
+                            .configJson(objectMapper.writeValueAsString(item.getConfig()))
+                            .build();
+                    toSave.add(template);
+                }
+                paperTemplateRepository.saveAll(toSave);
+                log.info("从 templates.json 初始化组卷模板完成，共 {} 个模板", toSave.size());
+            }
         } catch (Exception e) {
-            log.error("初始化默认组卷模板失败: {}", e.getMessage(), e);
+            log.error("从 templates.json 初始化组卷模板失败: {}", e.getMessage(), e);
         }
     }
 

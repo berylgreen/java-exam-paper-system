@@ -1,0 +1,94 @@
+[
+  {
+    "name": "交互媒体应用开发",
+    "description": "",
+    "isDefault": true,
+    "config": {
+      "durationMinutes": 120,
+      "singleChoiceCount": 15,
+      "multipleChoiceCount": 0,
+      "trueFalseCount": 0,
+      "fillBlankCount": 5,
+      "shortAnswerCount": 0,
+      "codeReadingCount": 2,
+      "programmingCount": 3,
+      "singleChoiceScore": 2,
+      "multipleChoiceScore": 4,
+      "trueFalseScore": 2,
+      "fillBlankScore": 2,
+      "shortAnswerScore": 10,
+      "codeReadingScore": 5,
+      "programmingScore": null,
+      "maxChapter": 7,
+      "chapters": [
+        "第1章 Java简介",
+        "第2章 Java编程基础",
+        "第3章 面向对象编程",
+        "第4章 面向对象的特性",
+        "第5章 抽象类和接口",
+        "第6章 常用类与异常处理",
+        "第7章 集合框架",
+        "第8章 输入输出流",
+        "第9章 图形用户界面",
+        "第10章 多线程",
+        "第13章 综合项目"
+      ],
+      "easyPercent": 30,
+      "mediumPercent": 50,
+      "hardPercent": 20,
+      "textbookPercent": 80,
+      "networkPercent": 20,
+      "mustIncludeProject": false,
+      "specificProgrammingChapters": true,
+      "programmingQuestionChapters": [
+        "第8章 输入输出流",
+        "第9章 图形用户界面",
+        "第10章 多线程"
+      ]
+    }
+  },
+  {
+    "name": "标准期末考试",
+    "description": "默认期末试卷组卷规则：单选15题、填空5题、程序分析2题、编程3题（含项目题），覆盖第1-7章。",
+    "isDefault": false,
+    "config": {
+      "durationMinutes": 120,
+      "singleChoiceCount": 15,
+      "multipleChoiceCount": 0,
+      "trueFalseCount": 0,
+      "fillBlankCount": 5,
+      "shortAnswerCount": 0,
+      "codeReadingCount": 2,
+      "programmingCount": 3,
+      "singleChoiceScore": 2,
+      "multipleChoiceScore": 4,
+      "trueFalseScore": 2,
+      "fillBlankScore": 2,
+      "shortAnswerScore": 10,
+      "codeReadingScore": 5,
+      "programmingScore": null,
+      "maxChapter": 7,
+      "chapters": [
+        "第1章 Java简介",
+        "第2章 Java编程基础",
+        "第3章 面向对象编程",
+        "第4章 面向对象的特性",
+        "第5章 抽象类和接口",
+        "第6章 常用类与异常处理",
+        "第7章 集合框架"
+      ],
+      "easyPercent": 30,
+      "mediumPercent": 50,
+      "hardPercent": 20,
+      "textbookPercent": 80,
+      "networkPercent": 20,
+      "mustIncludeProject": true,
+      "specificProgrammingChapters": true,
+      "programmingQuestionChapters": [
+        "第2章 Java编程基础",
+        "第3章 面向对象编程",
+        "第7章 集合框架"
+      ]
+    }
+  }
+]

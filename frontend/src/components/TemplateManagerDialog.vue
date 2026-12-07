@@ -6,6 +6,22 @@
     destroy-on-close
     @update:model-value="$emit('update:modelValue', $event)"
   >
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+      <span style="font-size:12px;color:var(--text-secondary);">
+        提示：导出 <code>templates.json</code> 覆盖 <code>backend/src/main/resources/templates.json</code>，重建数据库后会自动恢复。
+      </span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <el-button size="small" @click="handleExport">导出 templates.json</el-button>
+        <el-upload
+          :show-file-list="false"
+          accept=".json,application/json"
+          :before-upload="handleImport"
+        >
+          <el-button size="small" type="primary" plain :loading="importing">导入 JSON</el-button>
+        </el-upload>
+      </div>
+    </div>
+
     <el-table :data="templates" stripe style="width: 100%" empty-text="暂无规则模板">
       <el-table-column label="模板名称" min-width="200">
         <template #default="{ row }">
@@ -102,6 +118,7 @@ const emit = defineEmits(['update:modelValue', 'apply', 'refresh', 'deleted'])
 
 const editDialogVisible = ref(false)
 const submitting = ref(false)
+const importing = ref(false)
 const editingTemplate = ref(null)
 const editForm = reactive({
   name: '',
@@ -216,5 +233,28 @@ const handleDelete = async (row) => {
   } catch (e) {
     ElMessage.error('删除失败: ' + (e.response?.data?.message || e.message))
   }
+}
+
+const handleExport = () => {
+  const link = document.createElement('a')
+  link.href = paperTemplateApi.exportUrl
+  link.download = 'templates.json'
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+}
+
+const handleImport = async (file) => {
+  importing.value = true
+  try {
+    const res = await paperTemplateApi.importFile(file, false)
+    ElMessage.success(res.data?.message || '模板导入成功')
+    emit('refresh')
+  } catch (e) {
+    ElMessage.error('导入失败: ' + (e.response?.data?.message || e.message))
+  } finally {
+    importing.value = false
+  }
+  return false
 }
 </script>

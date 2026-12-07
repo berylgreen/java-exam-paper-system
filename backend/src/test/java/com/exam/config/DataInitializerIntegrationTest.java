@@ -85,5 +85,10 @@ class DataInitializerIntegrationTest {
                 .toList();
         assertThat(similarLabQuestions).hasSize(102);
         assertThat(similarLabQuestions).allMatch(q -> q.getType() == QuestionType.PROGRAMMING);
+
+        // 验证 templates.json 已加载并入库
+        var templates = paperTemplateRepository.findAll();
+        assertThat(templates).isNotEmpty();
+        assertThat(templates).anyMatch(t -> "标准期末考试".equals(t.getName()) && Boolean.TRUE.equals(t.getIsDefault()));
     }
 }
