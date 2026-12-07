@@ -1289,11 +1289,15 @@ public class ExamPaperService {
                 pickedIds.add(chosenQ.getId());
             }
 
-            for (Question q : picked) {
+            List<Integer> customScores = req.getProgrammingQuestionScores();
+            for (int i = 0; i < picked.size(); i++) {
+                Question q = picked.get(i);
                 currentOrder++;
-                int score = req.getProgrammingScore() != null ? req.getProgrammingScore() : 
-                            (q.getDefaultScore() != null ? q.getDefaultScore() : 
-                            (q.getDifficulty() == Difficulty.EASY ? 10 : 20));
+                Integer customScore = (customScores != null && i < customScores.size()) ? customScores.get(i) : null;
+                int score = (customScore != null && customScore > 0) ? customScore :
+                            (req.getProgrammingScore() != null && req.getProgrammingScore() > 0 ? req.getProgrammingScore() :
+                            (q.getDefaultScore() != null ? q.getDefaultScore() :
+                            (q.getDifficulty() == Difficulty.EASY ? 10 : 20)));
                 PaperQuestion pq = PaperQuestion.builder()
                         .question(q)
                         .questionOrder(currentOrder)

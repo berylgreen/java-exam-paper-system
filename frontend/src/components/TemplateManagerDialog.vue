@@ -107,6 +107,7 @@
 import { ref, reactive } from 'vue'
 import { ElMessage } from 'element-plus'
 import { paperTemplateApi } from '../api'
+import { calcPaperTotalScore } from '../utils/paperScore'
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
@@ -126,25 +127,7 @@ const editForm = reactive({
   isDefault: false
 })
 
-const calcTotalScore = (cfg) => {
-  if (!cfg) return 0
-  const pCount = cfg.programmingCount || 0
-  let programmingScore = 0
-  if (cfg.programmingScore) {
-    programmingScore = pCount * cfg.programmingScore
-  } else {
-    if (pCount === 1) programmingScore = 20
-    else if (pCount === 2) programmingScore = 30
-    else if (pCount >= 3) programmingScore = 40 + (pCount - 2) * 10
-  }
-  return (cfg.singleChoiceCount || 0) * (cfg.singleChoiceScore || 0) +
-         (cfg.multipleChoiceCount || 0) * (cfg.multipleChoiceScore || 0) +
-         (cfg.trueFalseCount || 0) * (cfg.trueFalseScore || 0) +
-         (cfg.fillBlankCount || 0) * (cfg.fillBlankScore || 0) +
-         (cfg.shortAnswerCount || 0) * (cfg.shortAnswerScore || 0) +
-         (cfg.codeReadingCount || 0) * (cfg.codeReadingScore || 0) +
-         programmingScore
-}
+const calcTotalScore = (cfg) => calcPaperTotalScore(cfg)
 
 const calcTotalCount = (cfg) => {
   if (!cfg) return 0

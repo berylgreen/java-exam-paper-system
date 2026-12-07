@@ -125,4 +125,108 @@ public class ExamPaperServiceTest {
         
         assertTrue(exception.getMessage().contains("不足"));
     }
+
+    @Test
+    public void testPreviewGenerate_SpecificProgrammingChaptersAndCustomScores() {
+        Chapter ch8 = Chapter.builder().id(8L).name("第8章 输入输出流").build();
+        Chapter ch9 = Chapter.builder().id(9L).name("第9章 图形用户界面").build();
+        Chapter ch10 = Chapter.builder().id(10L).name("第10章 多线程").build();
+
+        Question q8 = Question.builder()
+                .id(201L).type(QuestionType.PROGRAMMING).chapter(ch8)
+                .difficulty(Difficulty.EASY).content("IO编程题").defaultScore(10).build();
+        Question q9 = Question.builder()
+                .id(202L).type(QuestionType.PROGRAMMING).chapter(ch9)
+                .difficulty(Difficulty.MEDIUM).content("GUI编程题").defaultScore(20).build();
+        Question q10 = Question.builder()
+                .id(203L).type(QuestionType.PROGRAMMING).chapter(ch10)
+                .difficulty(Difficulty.HARD).content("多线程编程题").defaultScore(20).build();
+
+        when(questionRepository.findByTypeAndChapterName(QuestionType.PROGRAMMING, "第8章 输入输出流"))
+                .thenReturn(List.of(q8));
+        when(questionRepository.findByTypeAndChapterName(QuestionType.PROGRAMMING, "第9章 图形用户界面"))
+                .thenReturn(List.of(q9));
+        when(questionRepository.findByTypeAndChapterName(QuestionType.PROGRAMMING, "第10章 多线程"))
+                .thenReturn(List.of(q10));
+
+        AutoGenerateRequest request = new AutoGenerateRequest();
+        request.setTitle("自定义编程题分值测试");
+        request.setSingleChoiceCount(0);
+        request.setMultipleChoiceCount(0);
+        request.setTrueFalseCount(0);
+        request.setFillBlankCount(0);
+        request.setShortAnswerCount(0);
+        request.setCodeReadingCount(0);
+        request.setProgrammingCount(3);
+        request.setProgrammingScore(15); // 统一分值应被单题自定义分值覆盖
+        request.setMustIncludeProject(false);
+        request.setSpecificProgrammingChapters(true);
+        request.setProgrammingQuestionChapters(List.of("第8章 输入输出流", "第9章 图形用户界面", "第10章 多线程"));
+        request.setProgrammingQuestionScores(List.of(12, 18, 25));
+
+        PaperDTO result = examPaperService.previewGenerate(request);
+
+        assertEquals(3, result.getQuestions().size());
+        assertEquals(12, result.getQuestions().get(0).getScore());
+        assertEquals(18, result.getQuestions().get(1).getScore());
+        assertEquals(25, result.getQuestions().get(2).getScore());
+        assertEquals(55, result.getTotalScore());
+    }
+
+    @Test
+    public void testPreviewGenerate_PartialCustomProgrammingScoresFallback() {
+        Chapter ch8 = Chapter.builder().id(8L).name("第8章 输入输出流").build();
+        Chapter ch9 = Chapter.builder().id(9L).name("第9章 图形用户界面").build();
+        Chapter ch10 = Chapter.builder().id(10L).name("第10章 多线程").build();
+
+        Question q8 = Question.builder()
+                .id(301L).type(QuestionType.PROGRAMMING).chapter(ch8)
+                .difficulty(Difficulty.EASY).content("IO编程题").defaultScore(10).build();
+        Question q9 = Question.builder()
+                .id(302L).type(QuestionType.PROGRAMMING).chapter(ch9)
+                .difficulty(Difficulty.MEDIUM).content("GUI编程题").defaultScore(20).build();
+        Question q10 = Question.builder()
+                .id(303L).type(QuestionType.PROGRAMMING).chapter(ch10)
+                .difficulty(Difficulty.HARD).content("多线程编程题").defaultScore(20).build();
+
+        when(questionRepository.findByTypeAndChapterName(QuestionType.PROGRAMMING, "第8章 输入输出流"))
+                .thenReturn(List.of(q8));
+        when(questionRepository.findByTypeAndChapterName(QuestionType.PROGRAMMING, "第9章 图形用户界面"))
+                .thenReturn(List.of(q9));
+        when(questionRepository.findByTypeAndChapterName(QuestionType.PROGRAMMING, "第10章 多线程"))
+                .thenReturn(List.of(q10));
+
+        List<Integer> partialScores = new ArrayList<>();
+        partialScores.add(15);
+        partialScores.add(null);
+        partialScores.add(25);
+
+        AutoGenerateRequest request = new AutoGenerateRequest();
+        request.setTitle("部分自定义分值回退测试");
+        request.setSingleChoiceCount(0);
+        request.setMultipleChoiceCount(0);
+        request.setTrueFalseCount(0);
+        request.setFillBlankCount(0);
+        request.setShortAnswerCount(0);
+        request.setCodeReadingCount(0);
+        request.setProgrammingCount(3);
+        request.setProgrammingScore(null);
+        request.setMustIncludeProject(false);
+        request.setSpecificProgrammingChapters(true);
+        request.setProgrammingQuestionChapters(List.of("第8章 输入输出流", "第9章 图形用户界面", "第10章 多线程"));
+        request.setProgrammingQuestionScores(partialScores);
+
+        PaperDTO resultWithoutUniform = examPaperService.previewGenerate(request);
+        assertEquals(15, resultWithoutUniform.getQuestions().get(0).getScore());
+        assertEquals(20, resultWithoutUniform.getQuestions().get(1).getScore()); // 回退题库 defaultScore
+        assertEquals(25, resultWithoutUniform.getQuestions().get(2).getScore());
+        assertEquals(60, resultWithoutUniform.getTotalScore());
+
+        request.setProgrammingScore(12);
+        PaperDTO resultWithUniform = examPaperService.previewGenerate(request);
+        assertEquals(15, resultWithUniform.getQuestions().get(0).getScore());
+        assertEquals(12, resultWithUniform.getQuestions().get(1).getScore()); // 回退统一 programmingScore
+        assertEquals(25, resultWithUniform.getQuestions().get(2).getScore());
+        assertEquals(52, resultWithUniform.getTotalScore());
+    }
 }

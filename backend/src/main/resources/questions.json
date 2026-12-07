@@ -15362,5 +15362,2345 @@
     "source": "AI生成依据学生材料",
     "projectPath": null,
     "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 AI 辅助编程的结构化提示词框架 RTCCO 中，五个字母依次代表的含义是？",
+    "options": [
+      {
+        "label": "A",
+        "text": "Role（角色）、Task（任务）、Context（上下文）、Constraint（约束）、Output（输出）"
+      },
+      {
+        "label": "B",
+        "text": "Runtime（运行时）、Test（测试）、Compile（编译）、Class（类）、Object（对象）"
+      },
+      {
+        "label": "C",
+        "text": "Request（请求）、Token（词元）、Cache（缓存）、Config（配置）、Option（选项）"
+      },
+      {
+        "label": "D",
+        "text": "Refactor（重构）、Trace（追踪）、Commit（提交）、Check（检查）、Order（顺序）"
+      }
+    ],
+    "answer": "A",
+    "explanation": "RTCCO 提示词框架由 Role（角色定位）、Task（具体任务）、Context（上下文信息）、Constraint（工程红线与约束）以及 Output（输出格式与验收标准）五部分组成，用于消除模糊提问带来的歧义。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 Java 项目根目录维护 AI_RULES.md 规则文件并在对话时挂载上下文，其最核心的工程作用是？",
+    "options": [
+      {
+        "label": "A",
+        "text": "替代 javac 编译器直接将 Markdown 文档编译为字节码"
+      },
+      {
+        "label": "B",
+        "text": "将技术栈边界、编码规范与防御性红线固化为系统级上下文，抑制 AI 幻觉与违规依赖"
+      },
+      {
+        "label": "C",
+        "text": "自动关闭 IDE 的语法错误检查以加快代码生成速度"
+      },
+      {
+        "label": "D",
+        "text": "允许 AI 自由引入任意第三方游戏引擎以减少代码行数"
+      }
+    ],
+    "answer": "B",
+    "explanation": "AI_RULES.md 属于上下文工程（Context Engineering）的核心实践，用于在对话前显式注入技术栈限制（如仅用标准 Swing/AWT）、字符编码约定、分包结构与边界防御红线，减少 AI 捏造未定义编码或引入违规依赖。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "在“轻量极速补全模型 + 深度推理旗舰模型”双模型协同开发模式中，下列哪项任务最适合交由深度推理旗舰模型处理？",
+    "options": [
+      {
+        "label": "A",
+        "text": "为简单实体类自动补齐单行 getter/setter 方法"
+      },
+      {
+        "label": "B",
+        "text": "对单行变量声明补全基础行内注释"
+      },
+      {
+        "label": "C",
+        "text": "推演二维网格双步预判碰撞状态机、全工程代码安全审计与架构解耦重构"
+      },
+      {
+        "label": "D",
+        "text": "在键入 System.out.pr 时触发毫秒级行内自动补全"
+      }
+    ],
+    "answer": "C",
+    "explanation": "轻量极速模型适合高频行内补全、简单样板代码与单步问答；而跨模块架构拆解、复杂状态机推演、全工程代码审查与高覆盖率测试生成需要强逻辑推理能力，应交给深度推理旗舰模型。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "在让 AI 编程助手对现有可运行的 Java 模块进行跨文件架构重构（如抽取独立的 GameRenderer）之前，最稳妥的 Git 工程做法是？",
+    "options": [
+      {
+        "label": "A",
+        "text": "直接在 main 分支上让 AI 批量覆写全部文件，完成后再统一执行 git init"
+      },
+      {
+        "label": "B",
+        "text": "先确认工作区干净或提交当前基线，新建独立特性分支后再分步生成、审查并小步提交"
+      },
+      {
+        "label": "C",
+        "text": "先删除 .git 目录防止版本历史占用过多磁盘空间"
+      },
+      {
+        "label": "D",
+        "text": "在重构完成前严禁运行任何测试或查看 git diff，避免干扰 AI 思路"
+      }
+    ],
+    "answer": "B",
+    "explanation": "AI 批量重构存在误改或越权修改风险。通过干净基线 + 新建独立分支 + 小步提交构成版本安全网，可随时使用 git diff 审阅变更并在出错时无损回退。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 Git 的核心工作流中，执行 `git add GamePanel.java` 命令的直接作用是？",
+    "options": [
+      {
+        "label": "A",
+        "text": "将 GamePanel.java 的修改从工作区（Working Directory）添加到暂存区（Staging Area）"
+      },
+      {
+        "label": "B",
+        "text": "直接将 GamePanel.java 推送到远程仓库的 main 分支"
+      },
+      {
+        "label": "C",
+        "text": "在本地仓库生成一个新的不可变提交节点（Commit）"
+      },
+      {
+        "label": "D",
+        "text": "将 GamePanel.java 从版本控制中永久忽略"
+      }
+    ],
+    "answer": "A",
+    "explanation": "git add 负责将工作区的新增或修改快照写入暂存区（Index/Staging Area），后续需执行 git commit 才会在本地仓库形成正式提交记录。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "关于 `git reset` 三种模式与 `git revert` 的区别，下列说法正确的是？",
+    "options": [
+      {
+        "label": "A",
+        "text": "git reset --soft 会清空工作区和暂存区中所有未保存的代码"
+      },
+      {
+        "label": "B",
+        "text": "git reset --hard 仅移动 HEAD 指针，不会改动工作区文件"
+      },
+      {
+        "label": "C",
+        "text": "git revert 会创建一个新的反向提交来抵消目标提交的改动，不会改写已有提交历史"
+      },
+      {
+        "label": "D",
+        "text": "git reset --mixed 与 git revert 都会在提交历史中追加一条新记录"
+      }
+    ],
+    "answer": "C",
+    "explanation": "git reset --soft 仅移动 HEAD 指针（保留暂存区和工作区）；--mixed 重置暂存区但保留工作区；--hard 同时重置暂存区和工作区；而 git revert 通过新增反向提交来安全撤销历史提交，适合已推送的共享分支。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "在 Java Swing 推箱子项目的 AI_RULES.md 防御性编程红线中，下列哪些约束属于必须严格遵守的工程要求？",
+    "options": [
+      {
+        "label": "A",
+        "text": "所有网格数组访问前必须经过 inBounds(row, col) 边界前置检查，严禁抛出 ArrayIndexOutOfBoundsException"
+      },
+      {
+        "label": "B",
+        "text": "严禁在 paintComponent(Graphics g) 中编写业务状态转移逻辑，绘制方法必须保持幂等与只读"
+      },
+      {
+        "label": "C",
+        "text": "窗体及面板切换时必须显式注销旧的事件监听器，防止监听器残留累加导致按键多次响应"
+      },
+      {
+        "label": "D",
+        "text": "涉及 Swing 界面创建与更新的操作必须符合 EDT（事件派发线程）安全规范"
+      }
+    ],
+    "answer": "A、B、C、D",
+    "explanation": "这四项均属于 Swing 交互应用与推箱子项目的核心防御性编程红线：前置边界守卫防越界、渲染与逻辑解耦、显式注销旧监听器防内存泄漏与事件叠加、以及 EDT 线程安全调度。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "HARD",
+    "content": "在审查大模型自动生成的 Java 游戏代码时，下列哪些属于现代 AI 生成代码常见的高阶架构“坏味道”（Code Smell）？",
+    "options": [
+      {
+        "label": "A",
+        "text": "双数据源同步裂痕：同时维护实体列表与 char[][] 快照矩阵，修改实体后漏调刷新导致碰撞判定失效"
+      },
+      {
+        "label": "B",
+        "text": "手工图层缓存失效陷阱：过度引入 BufferedImage 静态缓存层，移动后忘记使其失效导致画面假死"
+      },
+      {
+        "label": "C",
+        "text": "高频线性扫描损耗：在每次移动或绘制中反复 O(N) 遍历实体列表查找箱子或终点，而非直接网格寻址"
+      },
+      {
+        "label": "D",
+        "text": "将模型实体类与图形渲染器 GameRenderer 解耦，并为缺失贴图提供矢量几何色块降级保底"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "A、B、C 是大模型在缺乏架构约束时容易自发引入的“过度工程”或低效实现坏味道；D 项属于推荐的工业级重构实践（关注点分离与容错降级），并非坏味道。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "在一个标准 Java 桌面应用（如 IntelliJ IDEA + JDK 开发的推箱子工程）中，通常应当加入 `.gitignore` 文件以避免提交到版本库的内容包括哪些？",
+    "options": [
+      {
+        "label": "A",
+        "text": "IDE 个人环境配置目录与模块文件，如 .idea/ 与 *.iml"
+      },
+      {
+        "label": "B",
+        "text": "编译生成的字节码与构建输出目录，如 bin/、out/、target/"
+      },
+      {
+        "label": "C",
+        "text": "操作系统自动生成的缩略图与目录元数据文件，如 .DS_Store 与 Thumbs.db"
+      },
+      {
+        "label": "D",
+        "text": "项目核心 Java 源码目录 src/ 及关卡数据目录 map/"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": ".gitignore 应忽略与个人开发环境相关的配置（.idea/、*.iml）、可重复生成的编译产物（bin/、out/、target/）及系统垃圾文件（.DS_Store、Thumbs.db）；源码目录 src/ 与业务资源 map/ 必须纳入版本控制。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "在 AI 辅助编程中，为防止 AI 在修改某一个方法时“顺手”越权篡改无关文件或引入隐蔽回归缺陷，下列哪些 Git 协同审查做法是有效的？",
+    "options": [
+      {
+        "label": "A",
+        "text": "每次 AI 输出代码并落盘后，立即使用 `git status` 和 `git diff` 逐文件审阅实际改动范围"
+      },
+      {
+        "label": "B",
+        "text": "发现 AI 越权修改了无关文件时，使用 `git restore <file>` 或 `git checkout -- <file>` 精确还原该文件"
+      },
+      {
+        "label": "C",
+        "text": "按独立子任务实行小步提交（例如“边界防御”、“解耦渲染器”分别提交），便于定位与回滚"
+      },
+      {
+        "label": "D",
+        "text": "将一周内所有 AI 生成的改动合并为一次 `git add . && git commit -m \"update\"`，减少提交次数"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "高频 diff 审查、对越权文件精准恢复以及按单一职责小步提交是 AI+Git 工程治理的关键；将大量改动打包成一次含糊提交会彻底丧失定位与细粒度回滚能力。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 AI 辅助编程模式下，只要 AI 生成的 Java 代码能够顺利通过编译并在正常路径下运行一次，就可以直接交付，无需人工审查边界条件、状态机对称性或线程安全规范。",
+    "answer": "错误",
+    "explanation": "AI 生成的代码常在正常路径下表现良好，却在极端场景隐藏贴边数组越界、箱子状态机单向不可逆、监听器残留或 EDT 违规等缺陷。开发者必须承担“架构师与代码审查官”职责，通过审查与对抗性测试把关质量。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "将图形绘制逻辑与 `java.awt.Image` 依赖从实体基类 `RigidBody` 中剥离并抽取为独立的 `GameRenderer` 后，模型层与工具类可以脱离 Swing 图形界面开展无头（Headless）自动化单元测试。",
+    "answer": "正确",
+    "explanation": "遵循关注点分离（SoC）与单一职责原则（SRP），净化后的模型层不再依赖 GUI 图形上下文和磁盘贴图，能以毫秒级速度执行自动化单元测试。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "如果某个编译产物文件（如 `out/MainFrame.class`）此前已经被 `git add` 并 `git commit` 提交到了仓库，只要后续把 `out/` 写入 `.gitignore`，Git 就会自动将其从版本历史和暂存区追踪列表中移除。",
+    "answer": "错误",
+    "explanation": ".gitignore 仅对尚未被追踪（Untracked）的文件生效。对于已经纳入版本追踪的文件，必须先执行 `git rm --cached -r out/` 将其从暂存区移除并提交，后续忽略规则才会生效。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "在多人协作的远程共享分支上，若发现一次已推送的 AI 重构提交引入了严重 Bug，应当优先使用 `git revert` 生成新的反向提交，而不是使用 `git reset --hard` 后强制推送（`git push --force`）。",
+    "answer": "正确",
+    "explanation": "对已推送到共享分支的历史执行 git reset --hard 并强推会改写公共提交历史，导致其他协作者拉取和合并时出现严重历史分叉冲突；git revert 保留完整历史且安全可追溯。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在结构化提示词工程 RTCCO 规范中，字母 R 代表 Role（角色定位），T 代表 Task（目标任务），O 代表 ______（输出格式与验收标准）。",
+    "answer": "Output",
+    "explanation": "RTCCO 的五个维度分别是 Role、Task、Context、Constraint、Output，其中 Output 明确交付物清单、代码结构及验收检查点。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "在 Java Swing 线程安全规范中，所有界面的创建与更新都必须在事件派发线程（缩写为 ______）中执行，通常在 `main` 方法中借助 `SwingUtilities.invokeLater` 完成调度。",
+    "answer": "EDT",
+    "explanation": "EDT 即 Event Dispatch Thread（事件派发线程）。Swing 组件并非线程安全，直接在主线程构造并显示窗体属于典型并发隐患。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "当你在当前分支开发到一半、工作区存在尚未适合提交的改动，但需要临时切换到其他分支修复紧急 Bug 时，可以使用 `git ______` 命令将当前未提交改动暂存到堆栈中。",
+    "answer": "stash",
+    "explanation": "git stash 可将工作区与暂存区的未提交变更临时压栈保存并还原干净的工作区，后续切回分支后可用 git stash pop 恢复。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 Git 命令行中，用于初始化当前目录为新仓库的命令是 `git init`，用于查看当前分支提交历史记录的命令是 `git ______`。",
+    "answer": "log",
+    "explanation": "git log 用于展示当前分支从 HEAD 回溯的提交历史，常配合 --oneline --graph 参数以紧凑图形化方式查看分支演进。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "在 AI 辅助编程实践中，为什么严禁直接向大模型输入“帮我写一个推箱子游戏”这类空泛指令，而必须采用“规则文件约束 + RTCCO 结构化提示词 + 分步拆解”的规格驱动方式？请结合工程风险与质量控制要点作答。",
+    "answer": "1. **避免黑盒单体与失控生成**：空泛指令会导致 AI 一次性输出高度耦合的单体大文件，缺乏清晰分包（如 model/util/view），一旦出现 Bug 开发者难以定位和排错。\n2. **抑制模型幻觉与违规选型**：通过项目级 `AI_RULES.md` 固化技术栈（仅限标准 Swing/AWT）、字符编码（`'0'~'4'`）与 20×20 网格规格，防止 AI 自行捏造编码或引入第三方重量级引擎。\n3. **显式注入防御性红线**：RTCCO 框架中的 Constraint 与 Output 可在生成前明确硬性边界（如 `inBounds` 前置校验、监听器显式注销、箱子状态双向对称性、贴图缺失降级保底），避免 AI 省略异常处理。\n4. **支持增量验证与精准验收**：按窗口路由、静态渲染、碰撞状态机、外部关卡加载分步拆解，每步都对应可检验的验收标准（Definition of Done），实现“规格驱动 -> 生成 -> 人工审查 -> 测试验证”的可控工程闭环。",
+    "explanation": "核心考查上下文工程、规格驱动开发（Spec-Driven Development）与分步增量验证在降低 AI 幻觉和提升代码可维护性方面的工程价值。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "HARD",
+    "content": "在代码审查（Code Review）阶段，针对 AI 生成的 Java Swing 推箱子程序，请列举至少 4 类高发缺陷或架构隐患，分别说明其根因与对抗性验证方法。",
+    "answer": "1. **贴边越界崩溃（防御缺失）**：\n   - 根因：移动判定直接读取 `data[x + dx][y + dy]`，未在访问前通过 `inBounds(x, y)` 短路拦截。\n   - 验证方法：控制玩家贴紧地图最上/最左边缘，连续快速向边界外侧按键 20 次，检查控制台是否抛出 `ArrayIndexOutOfBoundsException`。\n2. **箱子状态机单向不可逆（逻辑对称性缺陷）**：\n   - 根因：仅在箱子进入目的地时设置 `arrived = true`，遗漏了箱子离开目的地时重置 `arrived = false` 的逆向分支。\n   - 验证方法：将箱子推入终点确认变色/到位状态后，继续从另一侧将其推离终点，验证其是否立即恢复普通状态。\n3. **监听器残留累加（资源/内存泄漏）**：\n   - 根因：面板切换方法 `setPanel()` 仅移除旧组件，未显式调用 `removeKeyListener` 注销旧键盘监听器，导致按一次方向键触发多次移动。\n   - 验证方法：反复在菜单面板与游戏面板之间切换数次，按一次方向键观察玩家是否只移动 1 格而非瞬移多格。\n4. **模型强耦合视图与贴图缺失崩溃（关注点混杂与容错缺失）**：\n   - 根因：实体基类 `RigidBody` 直接持有 `Image` 引用且读图失败返回 `null` 未降级，导致无法开展无头单元测试且素材缺失时抛 NPE 或白屏。\n   - 验证方法：临时重命名或移走图片资源目录后启动游戏，验证是否优雅降级为纯色矢量几何色块且无崩溃；同时检查模型类是否不导入 `java.awt.Image`。",
+    "explanation": "紧扣 AI 生成代码中最易遗漏的边界防御、状态机对称性、资源生命周期与关注点分离四大维度，要求给出可落地的对抗性测试验证手段。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "请简述 Git 中工作区（Working Directory）、暂存区（Staging Area）、本地仓库（Local Repository）和远程仓库（Remote Repository）四个区域的职责与流转关系，并写出一次代码修改从本地开发到推送远端的标准命令序列。",
+    "answer": "1. **四区职责与流转关系**：\n   - **工作区**：本地磁盘上直接编辑的项目文件目录。\n   - **暂存区（Index）**：位于 `.git` 中的缓冲快照区，用于精确筛选准备纳入下一次提交的文件改动。\n   - **本地仓库**：存放完整提交对象链、分支指针与版本历史的本地对象库。\n   - **远程仓库**：托管在代码平台（如 GitHub/GitLab/Gitee）上的共享版本库，用于团队协作与异地备份。\n   - **流转路径**：工作区 `--(git add)-->` 暂存区 `--(git commit)-->` 本地仓库 `--(git push)-->` 远程仓库；反向同步则通过 `git fetch`/`git pull` 将远端提交拉回本地。\n2. **标准命令序列**：\n   - `git status`（确认当前分支与改动文件）\n   - `git diff`（审阅工作区具体代码差异）\n   - `git add <files>`（将通过审查的改动加入暂存区）\n   - `git commit -m \"feat: 实现关卡边界校验\"`（生成本地提交记录）\n   - `git push origin <branch>`（推送到远程仓库对应分支）",
+    "explanation": "掌握 Git 四区模型是理解 add/commit/diff/reset/push 等所有命令语义的基础。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "在团队或个人使用 AI 编程助手进行中大型功能迭代时，如何构建“AI 辅助编程 + Git 版本控制”的安全协同工作流？请说明关键阶段、核心命令及回退兜底策略。",
+    "answer": "1. **基线隔离（改动前建分支）**：调用 AI 进行重构或新增模块前，先确保主分支工作区干净，执行 `git switch -c feat/ai-<task>` 创建独立特性分支，将 AI 探索性改动与稳定主线隔离。\n2. **分步生成与 Diff 审计**：按单一职责拆解任务，每轮 AI 修改完成后立即执行 `git status` 与 `git diff` 检查变更范围，重点排查 AI 是否越权修改了无关类、删除了防御性判断或遗留调试代码。\n3. **精准剔除与小步提交**：对越权修改的文件使用 `git restore <file>` 还原；对审查通过且编译/测试全绿的改动执行 `git add` + `git commit` 形成语义清晰的小步提交点。\n4. **分层回退兜底**：\n   - 若工作区改动失控且未提交，用 `git restore .` 快速回到上一个健康提交点；\n   - 若本地刚提交的 AI 重构有误但想保留代码继续微调，用 `git reset --soft HEAD~1` 撤销提交并保留修改在暂存区；\n   - 若错误提交已推送到共享远端分支，使用 `git revert <commit>` 安全生成反向提交，绝不强推改写公共历史。\n5. **合入主线前最终验证**：特性分支全部测试通过后，再切回 `main` 执行 `git merge`（或发起 Pull Request）合入。",
+    "explanation": "考查将 Git 分支隔离、Diff 审查、小步提交与分层回滚机制有机融入 AI 辅助开发的工程能力。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "阅读下面这段由 AI 初版生成的简化推箱子移动代码，回答问题：\n\n```java\npublic class SokobanMoveReview {\n    static final int SIZE = 5;\n    static char[][] map = {\n        {'3', '0', '0', '0', '0'},\n        {'0', '2', '4', '0', '0'},\n        {'0', '0', '0', '0', '0'},\n        {'0', '0', '0', '0', '0'},\n        {'0', '0', '0', '0', '0'}\n    };\n    static boolean boxArrived = false;\n    static int playerRow = 0, playerCol = 0;\n    static int boxRow = 1, boxCol = 1;\n    static final int DEST_ROW = 1, DEST_COL = 2;\n\n    static void movePlayer(int dr, int dc) {\n        int nr = playerRow + dr;\n        int nc = playerCol + dc;\n        // 缺陷点 1：未进行边界前置检查\n        if (map[nr][nc] == '1') {\n            return;\n        }\n        if (nr == boxRow && nc == boxCol) {\n            int br = boxRow + dr;\n            int bc = boxCol + dc;\n            if (map[br][bc] == '1') {\n                return;\n            }\n            boxRow = br;\n            boxCol = bc;\n            // 缺陷点 2：状态机单向更新\n            if (boxRow == DEST_ROW && boxCol == DEST_COL) {\n                boxArrived = true;\n            }\n        }\n        playerRow = nr;\n        playerCol = nc;\n    }\n\n    public static void main(String[] args) {\n        // 将玩家移至 (1, 0) 并连续两次向右推箱子\n        playerRow = 1; playerCol = 0;\n        movePlayer(0, 1);\n        System.out.println(\"Step1 box=(\" + boxRow + \",\" + boxCol + \"), arrived=\" + boxArrived);\n        movePlayer(0, 1);\n        System.out.println(\"Step2 box=(\" + boxRow + \",\" + boxCol + \"), arrived=\" + boxArrived);\n        // 玩家在顶边 (0, 0) 向上移动\n        playerRow = 0; playerCol = 0;\n        try {\n            movePlayer(-1, 0);\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\"EdgeMove: AIOOBE\");\n        }\n    }\n}\n```\n\n问题：\n1. 写出该程序运行后的完整控制台输出；\n2. 指出代码中的两处核心缺陷及其危害，并写出修复后的关键逻辑。",
+    "answer": "1. **控制台输出结果**：\n```text\nStep1 box=(1,2), arrived=true\nStep2 box=(1,3), arrived=true\nEdgeMove: AIOOBE\n```\n\n2. **两处核心缺陷与修复方案**：\n   - **缺陷 1（缺少先验边界保护）**：`movePlayer` 在访问 `map[nr][nc]` 和 `map[br][bc]` 前未做越界检查，当玩家贴边向地图外侧按键（如 `(0,0)` 向上移动得到 `nr = -1`）时会抛出 `ArrayIndexOutOfBoundsException` 导致程序崩溃。\n     - **修复**：新增 `static boolean inBounds(int r, int c) { return r >= 0 && r < SIZE && c >= 0 && c < SIZE; }`，在读取 `map[nr][nc]` 前判断 `if (!inBounds(nr, nc) || map[nr][nc] == '1') return;`，推箱前同样判断 `if (!inBounds(br, bc) || map[br][bc] == '1') return;`。\n   - **缺陷 2（箱子到位状态机单向不可逆）**：仅在箱子进入目的地 `(1,2)` 时设置 `boxArrived = true`，当第 2 步箱子被推离目的地到达 `(1,3)` 时未恢复 `false`，导致游戏通关判定与贴图渲染永久失真。\n     - **修复**：改为对称赋值 `boxArrived = (boxRow == DEST_ROW && boxCol == DEST_COL);`。",
+    "explanation": "本题直接复现推箱子 AI 初版代码中最高发的两类缺陷：越界访问与状态机单向转移。通过实际运行输出可直观看到 Step2 时箱子已离开 (1,2) 却仍显示 arrived=true，且贴边移动触发 AIOOBE。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "HARD",
+    "content": "阅读下面这段由 AI 生成的地图状态管理与坐标实体审计代码，回答问题：\n\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class EntitySyncAudit {\n    static class GridPoint {\n        int row, col;\n        GridPoint(int row, int col) {\n            this.row = row;\n            this.col = col;\n        }\n        // 未重写 equals 和 hashCode\n    }\n\n    static class BoardState {\n        List<GridPoint> destinations = new ArrayList<>();\n        List<GridPoint> boxes = new ArrayList<>();\n        char[][] snapshot = new char[4][4];\n\n        BoardState() {\n            for (int r = 0; r < 4; r++) {\n                for (int c = 0; c < 4; c++) {\n                    snapshot[r][c] = '0';\n                }\n            }\n            destinations.add(new GridPoint(1, 2));\n            boxes.add(new GridPoint(1, 1));\n            refreshSnapshot();\n        }\n\n        void refreshSnapshot() {\n            for (int r = 0; r < 4; r++) {\n                for (int c = 0; c < 4; c++) {\n                    snapshot[r][c] = '0';\n                }\n            }\n            for (GridPoint b : boxes) {\n                snapshot[b.row][b.col] = '2';\n            }\n        }\n\n        void moveFirstBoxTo(int r, int c) {\n            boxes.get(0).row = r;\n            boxes.get(0).col = c;\n            // 漏调 refreshSnapshot()\n        }\n    }\n\n    public static void main(String[] args) {\n        BoardState state = new BoardState();\n        state.moveFirstBoxTo(1, 2);\n        GridPoint movedBox = state.boxes.get(0);\n        System.out.println(\"onDestination=\" + state.destinations.contains(movedBox));\n        System.out.println(\"snapshot(1,2)=\" + state.snapshot[1][2]);\n        System.out.println(\"snapshot(1,1)=\" + state.snapshot[1][1]);\n    }\n}\n```\n\n问题：\n1. 写出程序运行的完整控制台输出；\n2. 分别从**面向对象契约**和**AI 代码架构坏味道**两个角度剖析上述异常输出的原因，并给出重构方案。",
+    "answer": "1. **控制台输出结果**：\n```text\nonDestination=false\nsnapshot(1,2)=0\nsnapshot(1,1)=2\n```\n\n2. **根因剖析与重构方案**：\n   - **面向对象契约破损（`equals`/`hashCode` 缺失）**：\n     - 原因：`GridPoint` 未重写 `equals` 和 `hashCode`，继承自 `Object` 的默认引用比较逻辑，因此尽管 `movedBox` 与目的地坐标均为 `(1, 2)`，但二者是不同对象实例，`destinations.contains(movedBox)` 返回 `false`。\n     - 重构：在 `GridPoint` 中严格基于 `(row, col)` 重写 `equals(Object o)` 与 `hashCode()`（使用 `Objects.hash(row, col)`）。\n   - **双数据源同步裂痕（现代 AI 常见架构坏味道）**：\n     - 原因：`BoardState` 同时维护了实体列表 `boxes` 与冗余缓存矩阵 `snapshot`，属于违背单一数据源真理原则（Single Source of Truth）的过度设计。`moveFirstBoxTo` 更新列表后遗漏调用 `refreshSnapshot()`，导致 `snapshot` 中箱子仍停留在旧坐标 `(1,1)`，而新坐标 `(1,2)` 仍为 `'0'`，后续基于快照的碰撞判定全部失准。\n     - 重构：消除冗余的 `snapshot` 缓存矩阵，统一以二维网格或单一状态模型作为唯一数据源，彻底消灭同步漂移隐患。",
+    "explanation": "本题综合考查 Java 集合契约（equals/hashCode）以及 AI 生成代码中典型的双数据源同步裂痕问题，二者都是代码审计中的高频高危项。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "阅读下面一段 Git 命令行操作记录，回答问题：\n\n```bash\ngit init\necho \"v1\" > MainFrame.java\ngit add MainFrame.java\ngit commit -m \"init: 主窗体骨架\"\n\necho \"v2-staged\" >> MainFrame.java\ngit add MainFrame.java\necho \"v3-working\" >> MainFrame.java\n\ngit status -s\n```\n\n问题：\n1. 执行 `git status -s` 后，`MainFrame.java` 前面的两列简写状态码是什么？左右两列分别表示什么含义？\n2. 此时分别执行 `git diff` 与 `git diff --staged`，各自展示的是哪两个区域之间的差异内容？\n3. 假设随后开发者提交了包含 AI 误加调试日志的新提交，现在想撤销最新一次本地提交，但**把该提交的改动保留在暂存区**以便人工删减后重新提交，应执行哪一条 Git 命令？",
+    "answer": "1. **`git status -s` 输出状态码**：`MM MainFrame.java`。\n   - 左侧第一列 `M` 表示**暂存区与最新提交（HEAD）相比有修改**（即已暂存 `v2-staged`）；\n   - 右侧第二列 `M` 表示**工作区与暂存区相比又有新的未暂存修改**（即新增的 `v3-working`）。\n2. **差异比较范围**：\n   - `git diff` 比较**工作区与暂存区**的差异，会显示 `+v3-working`；\n   - `git diff --staged`（等价于 `git diff --cached`）比较**暂存区与 HEAD 最新提交**的差异，会显示 `+v2-staged`。\n3. **保留改动在暂存区的撤销命令**：\n   - 执行 `git reset --soft HEAD~1`（或 `git reset --soft HEAD^`）。该命令仅将当前分支的 HEAD 指针回退一个提交，暂存区和工作区内容均原样保留。",
+    "explanation": "考查对 Git 工作区/暂存区/HEAD 三者关系、短状态码两列语义、diff 比较区间以及 reset --soft 的精确掌握。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "阅读某 Java 项目根目录下的 `.gitignore` 配置与合并分支时 `Start.java` 中出现的 Git 冲突片段，回答问题：\n\n**片段一：`.gitignore`**\n```gitignore\n# IDE\n.idea/\n*.iml\n\n# Build output\nbin/\nout/\n\n# OS\n.DS_Store\nThumbs.db\n```\n\n**片段二：`Start.java` 冲突标记**\n```java\npublic static void main(String[] args) {\n<<<<<<< HEAD\n    SwingUtilities.invokeLater(() -> new MainFrame().setVisible(true));\n=======\n    GameRenderer.initTheme();\n    new MainFrame().setVisible(true);\n>>>>>>> feat/ai-renderer\n}\n```\n\n问题：\n1. 根据片段一，判断以下 4 个新增路径中哪些会被 Git 忽略、哪些会被 Git 追踪：`out/view/MainFrame.class`、`src/view/GameRenderer.java`、`.idea/workspace.xml`、`Sokoban.iml`。\n2. 解释片段二中 `<<<<<<< HEAD`、`=======`、`>>>>>>> feat/ai-renderer` 三个标记的含义。\n3. 结合 Swing 的 EDT 线程安全规范与 `feat/ai-renderer` 的主题初始化需求，给出合理的冲突解决结果代码及完成合并的 Git 命令步骤。",
+    "answer": "1. **`.gitignore` 匹配结果**：\n   - 被忽略：`out/view/MainFrame.class`（匹配 `out/`）、`.idea/workspace.xml`（匹配 `.idea/`）、`Sokoban.iml`（匹配 `*.iml`）；\n   - 被追踪：`src/view/GameRenderer.java`（不匹配任何忽略规则，属于项目源码）。\n2. **冲突标记含义**：\n   - `<<<<<<< HEAD` 到 `=======` 之间是当前所在分支（HEAD）的代码内容；\n   - `=======` 是双方冲突内容的分隔线；\n   - `=======` 到 `>>>>>>> feat/ai-renderer` 之间是被合并分支 `feat/ai-renderer` 的代码内容。\n3. **合并结果与操作步骤**：\n   - 既保留 `SwingUtilities.invokeLater` 的 EDT 线程安全调度，又保留 `GameRenderer.initTheme()` 主题初始化，并彻底删除所有冲突标记：\n```java\npublic static void main(String[] args) {\n    SwingUtilities.invokeLater(() -> {\n        GameRenderer.initTheme();\n        new MainFrame().setVisible(true);\n    });\n}\n```\n   - 完成合并的命令步骤：保存文件并编译验证无误后，执行 `git add Start.java` 标记冲突已解决，再执行 `git commit`（或 `git commit -m \"merge: 融合主题初始化与EDT安全启动\"`）完成合并提交。",
+    "explanation": "本题结合实际 Java 项目 `.gitignore` 与 Swing EDT 合并冲突场景，考查忽略规则判定与“先理解业务再人工融合”的冲突解决能力。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "MEDIUM",
+    "content": "在 AI 辅助编程中，模型层与工具类解耦后应通过自动化测试而非纯手工点击验证质量。请编写一个独立的无头（Headless）Java 自测类 `SokobanSelfTest`，实现以下功能：\n1. 定义常量 `GRID_SIZE = 20`，提供静态方法 `boolean inBounds(int row, int col)`，判定坐标是否位于 `[0, 19]` 合法范围内；\n2. 提供静态方法 `String validateMap(char[][] grid)` 对关卡矩阵执行前门禁校验：矩阵非空且为 20×20；所有字符仅允许 `'0'~'4'`；玩家（`'3'`）数量必须恰好为 1；箱子（`'2'`）数量必须大于等于 1 且与目的地（`'4'`）数量严格相等。全部通过返回 `\"OK\"`，否则返回明确中文错误原因；\n3. 编写简易断言方法 `assertTrue` 与 `assertEquals`，在 `main` 方法中自动运行至少 4 组核心测试用例（越界拦截、合法地图通过、无玩家地图拦截、箱子与终点数不等拦截），并打印测试汇总结果。",
+    "answer": "```java\nimport java.util.Arrays;\n\npublic class SokobanSelfTest {\n    public static final int GRID_SIZE = 20;\n    private static int passed = 0;\n    private static int failed = 0;\n\n    public static boolean inBounds(int row, int col) {\n        return row >= 0 && row < GRID_SIZE && col >= 0 && col < GRID_SIZE;\n    }\n\n    public static String validateMap(char[][] grid) {\n        if (grid == null || grid.length != GRID_SIZE) {\n            return \"地图行数必须为 20\";\n        }\n        int playerCount = 0;\n        int boxCount = 0;\n        int destCount = 0;\n        for (int r = 0; r < GRID_SIZE; r++) {\n            if (grid[r] == null || grid[r].length != GRID_SIZE) {\n                return \"第 \" + r + \" 行列数必须为 20\";\n            }\n            for (int c = 0; c < GRID_SIZE; c++) {\n                char ch = grid[r][c];\n                if (ch < '0' || ch > '4') {\n                    return \"包含非法地图字符: \" + ch;\n                }\n                if (ch == '3') {\n                    playerCount++;\n                } else if (ch == '2') {\n                    boxCount++;\n                } else if (ch == '4') {\n                    destCount++;\n                }\n            }\n        }\n        if (playerCount != 1) {\n            return \"玩家数量必须为 1，当前为: \" + playerCount;\n        }\n        if (boxCount < 1) {\n            return \"箱子数量至少为 1\";\n        }\n        if (boxCount != destCount) {\n            return \"箱子数与目的地数不相等: \" + boxCount + \" vs \" + destCount;\n        }\n        return \"OK\";\n    }\n\n    private static char[][] createEmptyGrid() {\n        char[][] grid = new char[GRID_SIZE][GRID_SIZE];\n        for (char[] row : grid) {\n            Arrays.fill(row, '0');\n        }\n        return grid;\n    }\n\n    private static void assertTrue(String caseName, boolean condition) {\n        if (condition) {\n            passed++;\n            System.out.println(\"[PASS] \" + caseName);\n        } else {\n            failed++;\n            System.out.println(\"[FAIL] \" + caseName);\n        }\n    }\n\n    private static void assertEquals(String caseName, String expected, String actual) {\n        if (expected.equals(actual)) {\n            passed++;\n            System.out.println(\"[PASS] \" + caseName);\n        } else {\n            failed++;\n            System.out.println(\"[FAIL] \" + caseName + \" | expected=\" + expected + \", actual=\" + actual);\n        }\n    }\n\n    public static void main(String[] args) {\n        // 用例 1：边界校验\n        assertTrue(\"testInBoundsValidation\",\n                inBounds(0, 0) && inBounds(19, 19)\n                        && !inBounds(-1, 0) && !inBounds(20, 5) && !inBounds(5, 20));\n\n        // 用例 2：合法地图校验通过\n        char[][] validGrid = createEmptyGrid();\n        validGrid[1][1] = '3';\n        validGrid[2][2] = '2';\n        validGrid[2][3] = '4';\n        assertEquals(\"testValidateMapValid\", \"OK\", validateMap(validGrid));\n\n        // 用例 3：无玩家地图被拦截\n        char[][] noPlayerGrid = createEmptyGrid();\n        noPlayerGrid[2][2] = '2';\n        noPlayerGrid[2][3] = '4';\n        assertTrue(\"testValidateMapInvalidPlayer\",\n                validateMap(noPlayerGrid).contains(\"玩家数量必须为 1\"));\n\n        // 用例 4：箱子数与目的地数不等被拦截\n        char[][] mismatchGrid = createEmptyGrid();\n        mismatchGrid[1][1] = '3';\n        mismatchGrid[2][2] = '2';\n        mismatchGrid[2][3] = '2';\n        mismatchGrid[3][3] = '4';\n        assertTrue(\"testValidateMapMismatchedBoxes\",\n                validateMap(mismatchGrid).contains(\"不相等\"));\n\n        System.out.println(\"Summary: passed=\" + passed + \", failed=\" + failed);\n        if (failed > 0) {\n            throw new AssertionError(\"存在未通过的测试用例\");\n        }\n    }\n}\n```",
+    "explanation": "通过无头纯 Java 断言测试套件，将推箱子的网格边界守卫与地图数据前门禁转化为可重复自动执行的回归测试，避免依赖人工界面点按。",
+    "defaultScore": 15,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "HARD",
+    "content": "为在代码提交前自动拦截违背项目 `AI_RULES` 的 AI 生成代码，请编写一个轻量级静态合规扫描工具类 `AiRulesScanner`，实现以下要求：\n1. 定义静态方法 `List<String> scan(String fileName, List<String> lines)`，逐行扫描传入的源码并返回违规报告列表（每条包含文件名、行号、规则编号与原因）；\n2. 至少实现以下 4 条规则检测：\n   - `RULE-01`：禁止引入重量级第三方游戏引擎（如 `import javafx.` 或 `import com.badlogic.gdx.`）；\n   - `RULE-02`：禁止残留 `// FIXME` 或 `System.out.println` 调试输出语句；\n   - `RULE-03`：当文件属于模型类（文件名包含 `RigidBody` 或代码声明 `package model`）时，禁止耦合 `java.awt.Image`；\n   - `RULE-04`：禁止在 `paintComponent` 方法体内调用业务状态变更方法（如 `.setArrived(` 或 `.move(`），需通过大括号深度跟踪判断是否处于 `paintComponent` 方法体内；\n3. 在 `main` 方法中构造模拟源码列表运行扫描，输出全部检出的违规条目及违规总数。",
+    "answer": "```java\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\n\npublic class AiRulesScanner {\n    public static List<String> scan(String fileName, List<String> lines) {\n        List<String> violations = new ArrayList<>();\n        boolean isModelFile = fileName.contains(\"RigidBody\");\n        boolean inPaintComponent = false;\n        int braceDepth = 0;\n\n        for (int i = 0; i < lines.size(); i++) {\n            int lineNo = i + 1;\n            String line = lines.get(i);\n            String trimmed = line.trim();\n\n            if (trimmed.startsWith(\"package model\")) {\n                isModelFile = true;\n            }\n            // RULE-01: 禁止引入第三方重量级游戏引擎\n            if (trimmed.startsWith(\"import javafx.\") || trimmed.startsWith(\"import com.badlogic.gdx.\")) {\n                violations.add(formatViolation(fileName, lineNo, \"RULE-01\", \"禁止引入第三方重量级游戏引擎依赖\"));\n            }\n            // RULE-02: 禁止残留 FIXME 或调试输出\n            if (trimmed.contains(\"// FIXME\") || trimmed.contains(\"System.out.println(\")) {\n                violations.add(formatViolation(fileName, lineNo, \"RULE-02\", \"禁止残留未修复标记或调试输出语句\"));\n            }\n            // RULE-03: 模型层禁止强耦合 Image\n            if (isModelFile && trimmed.contains(\"java.awt.Image\")) {\n                violations.add(formatViolation(fileName, lineNo, \"RULE-03\", \"模型层禁止强耦合 java.awt.Image\"));\n            }\n            // RULE-04: 跟踪 paintComponent 方法体，禁止写入状态转移逻辑\n            if (!inPaintComponent && trimmed.contains(\"void paintComponent(\")) {\n                inPaintComponent = true;\n                braceDepth = countChar(line, '{') - countChar(line, '}');\n            } else if (inPaintComponent) {\n                if (trimmed.contains(\".setArrived(\") || trimmed.contains(\".move(\")) {\n                    violations.add(formatViolation(fileName, lineNo, \"RULE-04\", \"paintComponent 内禁止编写业务状态转移逻辑\"));\n                }\n                braceDepth += countChar(line, '{') - countChar(line, '}');\n                if (braceDepth <= 0) {\n                    inPaintComponent = false;\n                    braceDepth = 0;\n                }\n            }\n        }\n        return violations;\n    }\n\n    private static int countChar(String text, char target) {\n        int count = 0;\n        for (int i = 0; i < text.length(); i++) {\n            if (text.charAt(i) == target) {\n                count++;\n            }\n        }\n        return count;\n    }\n\n    private static String formatViolation(String fileName, int lineNo, String ruleId, String msg) {\n        return fileName + \":\" + lineNo + \" [\" + ruleId + \"] \" + msg;\n    }\n\n    public static void main(String[] args) {\n        List<String> sampleModel = Arrays.asList(\n                \"package model;\",\n                \"import javafx.scene.Scene;\",\n                \"import java.awt.Image;\",\n                \"public class RigidBody {\",\n                \"    // FIXME: implement equals\",\n                \"}\"\n        );\n        List<String> samplePanel = Arrays.asList(\n                \"package view;\",\n                \"public class GamePanel {\",\n                \"    protected void paintComponent(Graphics g) {\",\n                \"        box.setArrived(true);\",\n                \"    }\",\n                \"    public void update() {\",\n                \"        box.setArrived(false);\",\n                \"    }\",\n                \"}\"\n        );\n\n        List<String> allViolations = new ArrayList<>();\n        allViolations.addAll(scan(\"RigidBody.java\", sampleModel));\n        allViolations.addAll(scan(\"GamePanel.java\", samplePanel));\n\n        for (String v : allViolations) {\n            System.out.println(v);\n        }\n        System.out.println(\"Total violations: \" + allViolations.size());\n    }\n}\n```",
+    "explanation": "该工具将 AI_RULES 中的工程红线转化为可自动执行的静态门禁检查，特别通过大括号深度精确界定 paintComponent 作用域，避免误报 update() 中的正常状态变更。",
+    "defaultScore": 15,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "HARD",
+    "content": "请用 Java 编写一个简化版 `.gitignore` 规则匹配引擎 `GitIgnoreMatcher`，用于判断项目中的相对路径是否应当被 Git 忽略。具体要求如下：\n1. 构造方法接收 `List<String> rules`，自动忽略空行与 `#` 开头的注释行；\n2. 支持以下 3 类核心规则：\n   - **目录规则**：以 `/` 结尾（如 `out/`、`.idea/`），匹配该目录及其下任意层级子文件；\n   - **通配符规则**：支持 `*` 通配符（如 `*.iml`、`*.class`）以及精确文件名（如 `Thumbs.db`），可匹配路径末尾文件名或完整相对路径；\n   - **否定例外规则**：以 `!` 开头（如 `!out/keep.txt`），若匹配则取消先前的忽略状态；\n3. 按规则顺序从上到下依次求值，最后一次命中的规则决定最终结果；提供 `boolean isIgnored(String relativePath)` 方法（自动将反斜杠 `\\` 归一化为 `/`）；\n4. 在 `main` 方法中加载包含上述三类规则的清单，并对至少 6 个典型路径测试输出匹配结果。",
+    "answer": "```java\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\nimport java.util.regex.Pattern;\n\npublic class GitIgnoreMatcher {\n    private static class Rule {\n        final boolean negated;\n        final boolean dirOnly;\n        final String rawPattern;\n        final Pattern regex;\n\n        Rule(boolean negated, boolean dirOnly, String rawPattern, Pattern regex) {\n            this.negated = negated;\n            this.dirOnly = dirOnly;\n            this.rawPattern = rawPattern;\n            this.regex = regex;\n        }\n    }\n\n    private final List<Rule> compiledRules = new ArrayList<>();\n\n    public GitIgnoreMatcher(List<String> rules) {\n        for (String line : rules) {\n            if (line == null) {\n                continue;\n            }\n            String trimmed = line.trim();\n            if (trimmed.isEmpty() || trimmed.startsWith(\"#\")) {\n                continue;\n            }\n            boolean negated = false;\n            if (trimmed.startsWith(\"!\")) {\n                negated = true;\n                trimmed = trimmed.substring(1);\n            }\n            boolean dirOnly = trimmed.endsWith(\"/\");\n            if (dirOnly) {\n                trimmed = trimmed.substring(0, trimmed.length() - 1);\n            }\n            compiledRules.add(new Rule(negated, dirOnly, trimmed, globToRegex(trimmed)));\n        }\n    }\n\n    private static Pattern globToRegex(String glob) {\n        StringBuilder sb = new StringBuilder(\"^\");\n        for (int i = 0; i < glob.length(); i++) {\n            char c = glob.charAt(i);\n            if (c == '*') {\n                sb.append(\"[^/]*\");\n            } else if (c == '?') {\n                sb.append(\"[^/]\");\n            } else if (\"\\\\.^$+{}[]()|\".indexOf(c) >= 0) {\n                sb.append('\\\\').append(c);\n            } else {\n                sb.append(c);\n            }\n        }\n        sb.append(\"$\");\n        return Pattern.compile(sb.toString());\n    }\n\n    public boolean isIgnored(String relativePath) {\n        String normalized = relativePath.replace('\\\\', '/');\n        if (normalized.startsWith(\"./\")) {\n            normalized = normalized.substring(2);\n        }\n        String fileName = normalized.contains(\"/\")\n                ? normalized.substring(normalized.lastIndexOf('/') + 1)\n                : normalized;\n\n        boolean ignored = false;\n        for (Rule rule : compiledRules) {\n            boolean matched;\n            if (rule.dirOnly) {\n                matched = normalized.equals(rule.rawPattern)\n                        || normalized.startsWith(rule.rawPattern + \"/\")\n                        || normalized.contains(\"/\" + rule.rawPattern + \"/\");\n            } else if (rule.rawPattern.contains(\"/\")) {\n                matched = rule.regex.matcher(normalized).matches();\n            } else {\n                matched = rule.regex.matcher(fileName).matches()\n                        || rule.regex.matcher(normalized).matches();\n            }\n            if (matched) {\n                ignored = !rule.negated;\n            }\n        }\n        return ignored;\n    }\n\n    public static void main(String[] args) {\n        List<String> rules = Arrays.asList(\n                \"# IDE & Build\",\n                \".idea/\",\n                \"*.iml\",\n                \"out/\",\n                \"!out/keep.txt\",\n                \"Thumbs.db\"\n        );\n        GitIgnoreMatcher matcher = new GitIgnoreMatcher(rules);\n        String[] paths = {\n                \".idea/workspace.xml\",\n                \"Sokoban.iml\",\n                \"out/view/MainFrame.class\",\n                \"out/keep.txt\",\n                \"src/view/GameRenderer.java\",\n                \"assets/Thumbs.db\"\n        };\n        for (String p : paths) {\n            System.out.println(p + \" -> \" + (matcher.isIgnored(p) ? \"IGNORED\" : \"TRACKED\"));\n        }\n    }\n}\n```",
+    "explanation": "完整实现了 .gitignore 的注释过滤、目录前缀匹配、通配符转正则匹配及 `!` 否定规则的后置覆盖语义，帮助理解 Git 忽略机制的底层匹配原理。",
+    "defaultScore": 15,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "HARD",
+    "content": "为深入理解 Git 在 AI 辅助开发中的“暂存区 -> 提交快照链 -> 分支隔离与安全切回”原理，请用 Java 实现一个轻量级 Git 状态机模拟器 `MiniGitRepo`，要求支持：\n1. 内部维护工作区 `workingDir`（`Map<String, String>`）、暂存区 `stagingArea`（`Map<String, String>`）、提交对象库 `commits`（`Map<String, Commit>`）、分支表 `branches`（`Map<String, String>`，默认包含 `main` 分支）以及当前分支名 `currentBranch`；\n2. 提供核心方法：\n   - `writeFile(String name, String content)`：修改工作区文件；\n   - `add(String name)`：将工作区指定文件写入暂存区；\n   - `commit(String message)`：将当前暂存区与父提交快照合并生成新 `Commit`（含自增 ID 如 `c1`、`c2`、父提交 ID、提交信息与不可变文件快照），推进当前分支指针并清空暂存区；\n   - `createAndSwitchBranch(String branchName)`：基于当前分支最新提交创建新分支并切换；\n   - `switchBranch(String branchName)`：切换分支并将工作区恢复为目标分支最新提交的文件快照；\n   - `log()`：从当前分支 HEAD 沿 `parentId` 逆序输出提交历史；\n3. 在 `main` 方法中演示：在 `main` 分支提交 `GamePanel.java` 初版 -> 创建并切换到 `feat/ai-refactor` 分支写入重构版本并提交 -> 切回 `main` 分支验证工作区安全恢复为初版内容，并打印提交日志。",
+    "answer": "```java\nimport java.util.Collections;\nimport java.util.HashMap;\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n\npublic class MiniGitRepo {\n    static class Commit {\n        final String id;\n        final String parentId;\n        final String message;\n        final Map<String, String> snapshot;\n\n        Commit(String id, String parentId, String message, Map<String, String> snapshot) {\n            this.id = id;\n            this.parentId = parentId;\n            this.message = message;\n            this.snapshot = Collections.unmodifiableMap(new LinkedHashMap<>(snapshot));\n        }\n    }\n\n    private final Map<String, String> workingDir = new LinkedHashMap<>();\n    private final Map<String, String> stagingArea = new LinkedHashMap<>();\n    private final Map<String, Commit> commits = new HashMap<>();\n    private final Map<String, String> branches = new HashMap<>();\n    private String currentBranch = \"main\";\n    private int seq = 0;\n\n    public MiniGitRepo() {\n        branches.put(\"main\", null);\n    }\n\n    public void writeFile(String name, String content) {\n        workingDir.put(name, content);\n    }\n\n    public void add(String name) {\n        if (!workingDir.containsKey(name)) {\n            throw new IllegalArgumentException(\"工作区不存在文件: \" + name);\n        }\n        stagingArea.put(name, workingDir.get(name));\n    }\n\n    public String commit(String message) {\n        if (stagingArea.isEmpty()) {\n            throw new IllegalStateException(\"暂存区为空，无法提交\");\n        }\n        String parentId = branches.get(currentBranch);\n        Map<String, String> newSnapshot = new LinkedHashMap<>();\n        if (parentId != null) {\n            newSnapshot.putAll(commits.get(parentId).snapshot);\n        }\n        newSnapshot.putAll(stagingArea);\n\n        String id = \"c\" + (++seq);\n        Commit c = new Commit(id, parentId, message, newSnapshot);\n        commits.put(id, c);\n        branches.put(currentBranch, id);\n        stagingArea.clear();\n        return id;\n    }\n\n    public void createAndSwitchBranch(String branchName) {\n        if (branches.containsKey(branchName)) {\n            throw new IllegalArgumentException(\"分支已存在: \" + branchName);\n        }\n        branches.put(branchName, branches.get(currentBranch));\n        currentBranch = branchName;\n    }\n\n    public void switchBranch(String branchName) {\n        if (!branches.containsKey(branchName)) {\n            throw new IllegalArgumentException(\"分支不存在: \" + branchName);\n        }\n        if (!stagingArea.isEmpty()) {\n            throw new IllegalStateException(\"暂存区存在未提交改动，拒绝切换分支\");\n        }\n        currentBranch = branchName;\n        workingDir.clear();\n        String headId = branches.get(currentBranch);\n        if (headId != null) {\n            workingDir.putAll(commits.get(headId).snapshot);\n        }\n    }\n\n    public String readWorkingFile(String name) {\n        return workingDir.get(name);\n    }\n\n    public void log() {\n        System.out.println(\"=== Log on branch: \" + currentBranch + \" ===\");\n        String cursor = branches.get(currentBranch);\n        while (cursor != null) {\n            Commit c = commits.get(cursor);\n            System.out.println(c.id + \" (parent=\" + c.parentId + \"): \" + c.message);\n            cursor = c.parentId;\n        }\n    }\n\n    public static void main(String[] args) {\n        MiniGitRepo repo = new MiniGitRepo();\n        repo.writeFile(\"GamePanel.java\", \"v1: basic render\");\n        repo.add(\"GamePanel.java\");\n        repo.commit(\"init: 初始渲染实现\");\n\n        repo.createAndSwitchBranch(\"feat/ai-refactor\");\n        repo.writeFile(\"GamePanel.java\", \"v2: delegate to GameRenderer\");\n        repo.add(\"GamePanel.java\");\n        repo.commit(\"refactor: 抽取独立 GameRenderer\");\n        System.out.println(\"On feat/ai-refactor -> \" + repo.readWorkingFile(\"GamePanel.java\"));\n        repo.log();\n\n        repo.switchBranch(\"main\");\n        System.out.println(\"Back on main -> \" + repo.readWorkingFile(\"GamePanel.java\"));\n        repo.log();\n    }\n}\n```",
+    "explanation": "通过不可变提交快照、父提交指针链和分支指针映射，完整演示了 Git 轻量分支隔离与快速安全回退的核心数据结构与工作机制。",
+    "defaultScore": 15,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子项目的地图数据编码协议中，系统使用 `0` 至 `4` 五个整型数值标识基础图元，其中数值 `4` 代表的游戏实体是（ ）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "空白通道（Floor）"
+      },
+      {
+        "label": "B",
+        "text": "障碍墙体（Wall）"
+      },
+      {
+        "label": "C",
+        "text": "待推箱子（Box）"
+      },
+      {
+        "label": "D",
+        "text": "目标终点（Destination）"
+      }
+    ],
+    "answer": "D",
+    "explanation": "在推箱子基础图元编码协议中，0 表示空白通道，1 表示墙体，2 表示箱子，3 表示玩家，4 表示目标终点。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "推箱子游戏的逻辑地图为 `20×20` 的二维网格，每个标准图块的像素尺寸 `TILE_SIZE` 为 `30` 像素，则游戏有效画布的像素尺寸为（ ）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "300×300 像素"
+      },
+      {
+        "label": "B",
+        "text": "400×400 像素"
+      },
+      {
+        "label": "C",
+        "text": "600×600 像素"
+      },
+      {
+        "label": "D",
+        "text": "800×800 像素"
+      }
+    ],
+    "answer": "C",
+    "explanation": "画布宽度与高度均为网格数乘以单格像素边长，即 20 × 30 = 600 像素，因此有效画布尺寸为 600×600 像素。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏的键盘事件处理中，若要判断玩家按下的是键盘上的“向上”方向键，应将 `e.getKeyCode()` 与以下哪个常量进行比较？（ ）",
+    "options": [
+      {
+        "label": "A",
+        "text": "KeyEvent.VK_UP"
+      },
+      {
+        "label": "B",
+        "text": "KeyEvent.VK_TOP"
+      },
+      {
+        "label": "C",
+        "text": "KeyEvent.KEY_UP"
+      },
+      {
+        "label": "D",
+        "text": "KeyEvent.ARROW_UP"
+      }
+    ],
+    "answer": "A",
+    "explanation": "Java AWT 的 `KeyEvent` 类使用 `VK_UP`、`VK_DOWN`、`VK_LEFT`、`VK_RIGHT` 常量表示上下左右四个方向键。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子逻辑网格坐标系 `(row, col)` 中，行索引 `row` 向下递增，列索引 `col` 向右递增。当玩家执行“向左移动”一格时，其单位位移向量 `(dr, dc)` 为（ ）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "(-1, 0)"
+      },
+      {
+        "label": "B",
+        "text": "(1, 0)"
+      },
+      {
+        "label": "C",
+        "text": "(0, -1)"
+      },
+      {
+        "label": "D",
+        "text": "(0, 1)"
+      }
+    ],
+    "answer": "C",
+    "explanation": "向左移动时行索引 `row` 不变（`dr = 0`），列索引 `col` 减 1（`dc = -1`），故单位位移向量为 `(0, -1)`。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子领域模型设计中，`Player`、`Box`、`Wall`、`Destination` 共同继承自抽象基类 `RigidBody` 以复用坐标与尺寸属性，这主要体现了面向对象的哪项核心特性？（ ）",
+    "options": [
+      {
+        "label": "A",
+        "text": "方法重载"
+      },
+      {
+        "label": "B",
+        "text": "继承"
+      },
+      {
+        "label": "C",
+        "text": "异常处理"
+      },
+      {
+        "label": "D",
+        "text": "泛型擦除"
+      }
+    ],
+    "answer": "B",
+    "explanation": "多个具体实体类通过 `extends RigidBody` 共享父类的位置、宽高字段及访问方法，体现了面向对象的继承特性。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "推箱子项目的外部纯文本关卡文件包含 20 行数据，每行记录 20 个整型图元编码，同一行相邻两列编码之间约定使用的分隔符是（ ）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "英文逗号（,）"
+      },
+      {
+        "label": "B",
+        "text": "英文分号（;）"
+      },
+      {
+        "label": "C",
+        "text": "竖线（|）"
+      },
+      {
+        "label": "D",
+        "text": "斜杠（/）"
+      }
+    ],
+    "answer": "A",
+    "explanation": "关卡文本协议规定每行 20 个整型数值之间使用英文逗号 `,` 分隔，便于统一解析与持久化。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏中，判定当前关卡胜利通关的充要条件是（ ）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "玩家角色移动到任意一个目标终点上"
+      },
+      {
+        "label": "B",
+        "text": "至少有一个箱子被推入目标终点"
+      },
+      {
+        "label": "C",
+        "text": "关卡内所有箱子均已到达目标终点"
+      },
+      {
+        "label": "D",
+        "text": "玩家累计移动步数达到预设上限"
+      }
+    ],
+    "answer": "C",
+    "explanation": "推箱子的通关条件是所有箱子都处于目标终点上（即全部箱子状态均为 `arrived = true`）。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏的 `GamePanel` 中，当玩家移动并更新坐标数据后，应调用 `JPanel` 的哪个方法通知 Swing 重新绘制游戏画面？（ ）",
+    "options": [
+      {
+        "label": "A",
+        "text": "repaint()"
+      },
+      {
+        "label": "B",
+        "text": "restart()"
+      },
+      {
+        "label": "C",
+        "text": "reload()"
+      },
+      {
+        "label": "D",
+        "text": "redrawNow()"
+      }
+    ],
+    "answer": "A",
+    "explanation": "Swing 组件通过调用 `repaint()` 向重绘管理器发出请求，最终在事件分发线程中回调 `paintComponent(Graphics g)` 刷新界面。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子领域模型中，`RigidBody` 被声明为抽象类（`abstract class`）。以下关于 `RigidBody` 的说法正确的是（ ）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "可以直接使用 `new RigidBody()` 创建该类对象"
+      },
+      {
+        "label": "B",
+        "text": "不能直接实例化，但可以用作父类引用指向 `Player`、`Box` 等子类对象"
+      },
+      {
+        "label": "C",
+        "text": "抽象类中不允许定义构造方法与普通实例字段"
+      },
+      {
+        "label": "D",
+        "text": "子类继承 `RigidBody` 时必须使用 `implements` 关键字"
+      }
+    ],
+    "answer": "B",
+    "explanation": "Java 抽象类不能直接实例化，但可以拥有构造方法和成员变量，并可通过父类引用指向具体子类实例以实现多态。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏中使用 `KeyListener` 监听上下左右方向键以控制角色移动时，移动逻辑通常编写在以下哪个回调方法中？（ ）",
+    "options": [
+      {
+        "label": "A",
+        "text": "keyTyped(KeyEvent e)"
+      },
+      {
+        "label": "B",
+        "text": "keyPressed(KeyEvent e)"
+      },
+      {
+        "label": "C",
+        "text": "mouseClicked(MouseEvent e)"
+      },
+      {
+        "label": "D",
+        "text": "windowOpened(WindowEvent e)"
+      }
+    ],
+    "answer": "B",
+    "explanation": "方向键属于非字符功能键，不会触发 `keyTyped`，必须在 `keyPressed(KeyEvent e)` 中通过 `e.getKeyCode()` 捕获并响应。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子渲染器 `GameRenderer` 的无贴图降级绘制模式下，若要使用 `Graphics` 对象 `g` 绘制一个实心矩形表示墙体图块，应调用哪个方法？（ ）",
+    "options": [
+      {
+        "label": "A",
+        "text": "g.drawLine(x, y, width, height)"
+      },
+      {
+        "label": "B",
+        "text": "g.fillRect(x, y, width, height)"
+      },
+      {
+        "label": "C",
+        "text": "g.fillOval(x, y, width, height)"
+      },
+      {
+        "label": "D",
+        "text": "g.drawString(x, y, width, height)"
+      }
+    ],
+    "answer": "B",
+    "explanation": "`Graphics.fillRect(x, y, width, height)` 用于填充指定位置和尺寸的实心矩形，`fillOval` 用于绘制实心椭圆/圆，`drawLine` 用于绘制线段。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "推箱子逻辑地图尺寸固定为 `20×20` 网格，按照离散坐标边界不变式，任意合法实体的网格坐标 `(row, col)` 必须满足（ ）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "1 <= row <= 20 且 1 <= col <= 20"
+      },
+      {
+        "label": "B",
+        "text": "0 <= row < 20 且 0 <= col < 20"
+      },
+      {
+        "label": "C",
+        "text": "0 <= row <= 20 且 0 <= col <= 20"
+      },
+      {
+        "label": "D",
+        "text": "0 < row < 20 且 0 < col < 20"
+      }
+    ],
+    "answer": "B",
+    "explanation": "Java 二维数组下标从 0 开始，长度为 20 的维度合法索引范围是 `0` 到 `19`，即 `0 <= row < 20` 且 `0 <= col < 20`。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子项目的地图数据协议中，以下哪些属于系统定义的 5 种基础图元实体？（ ）",
+    "options": [
+      {
+        "label": "A",
+        "text": "障碍墙体（Wall，编码 1）"
+      },
+      {
+        "label": "B",
+        "text": "待推箱子（Box，编码 2）"
+      },
+      {
+        "label": "C",
+        "text": "操作玩家（Player，编码 3）"
+      },
+      {
+        "label": "D",
+        "text": "随机传送门（Portal，编码 9）"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "推箱子基础图元严格限定为 5 种：0 空白通道、1 墙体、2 箱子、3 玩家、4 目标终点，不包含传送门。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子项目的领域模型继承体系中，以下哪些类直接继承自抽象基类 `RigidBody`？（ ）",
+    "options": [
+      {
+        "label": "A",
+        "text": "Player"
+      },
+      {
+        "label": "B",
+        "text": "Box"
+      },
+      {
+        "label": "C",
+        "text": "Wall"
+      },
+      {
+        "label": "D",
+        "text": "GameRenderer"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "`Player`、`Box`、`Wall` 与 `Destination` 均属于地图领域实体并继承自 `RigidBody`；`GameRenderer` 是独立的视图渲染器，不继承 `RigidBody`。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子核心移动规则中，当玩家前方第 1 探测格为以下哪些情况时，玩家可以直接单步走入该格（不涉及推箱）？（ ）",
+    "options": [
+      {
+        "label": "A",
+        "text": "空白通道（编码 0）"
+      },
+      {
+        "label": "B",
+        "text": "未被箱子占据的目标终点（编码 4）"
+      },
+      {
+        "label": "C",
+        "text": "障碍墙体（编码 1）"
+      },
+      {
+        "label": "D",
+        "text": "超出地图范围的越界坐标"
+      }
+    ],
+    "answer": "A、B",
+    "explanation": "空白通道与空置的目标终点均属于可通行地表，玩家可直接走入；墙体与越界坐标会直接阻挡玩家移动。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子双步先验碰撞判定中，当玩家前方第 1 探测格是箱子（编码 `2`）时，以下哪些情况会导致本次推箱被拦截、玩家与箱子均保持不动？（ ）",
+    "options": [
+      {
+        "label": "A",
+        "text": "前方第 2 探测格是障碍墙体（编码 1）"
+      },
+      {
+        "label": "B",
+        "text": "前方第 2 探测格是另一个箱子（编码 2）"
+      },
+      {
+        "label": "C",
+        "text": "前方第 2 探测格超出 20×20 地图边界"
+      },
+      {
+        "label": "D",
+        "text": "前方第 2 探测格是空置的目标终点（编码 4）"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "箱子前方为墙体、另一箱子或越界时无法推动；若前方第 2 格为空地（0）或空置目标终点（4），则允许推动箱子。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在基于 Java Swing 开发的推箱子桌面应用中，关于顶层窗体 `JFrame` 与面板容器 `JPanel` 的基本职责，下列说法正确的有（ ）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "`JFrame` 作为顶层窗口，提供标题栏、窗口边框以及关闭按钮"
+      },
+      {
+        "label": "B",
+        "text": "可以将主菜单、游戏界面、关卡编辑器分别封装为不同的 `JPanel` 子类进行切换"
+      },
+      {
+        "label": "C",
+        "text": "在自定义 `JPanel` 中重写 `paintComponent(Graphics g)` 可实现游戏网格渲染"
+      },
+      {
+        "label": "D",
+        "text": "`JPanel` 可以完全脱离 `JFrame` 等顶层窗口，直接独立显示在操作系统桌面上"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "`JPanel` 是轻量级中间容器，必须放置在 `JFrame`、`JDialog` 等顶层容器中才能显示在桌面上，因此 D 错误，A、B、C 正确。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏的键盘交互开发中，以下哪些 `KeyEvent` 常量属于合法的键盘按键虚拟码，可用于方向控制或快捷操作？（ ）",
+    "options": [
+      {
+        "label": "A",
+        "text": "KeyEvent.VK_LEFT"
+      },
+      {
+        "label": "B",
+        "text": "KeyEvent.VK_RIGHT"
+      },
+      {
+        "label": "C",
+        "text": "KeyEvent.VK_ESCAPE"
+      },
+      {
+        "label": "D",
+        "text": "KeyEvent.BUTTON1"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "`VK_LEFT`、`VK_RIGHT`、`VK_ESCAPE` 均为 `KeyEvent` 的按键常量；`BUTTON1` 属于 `MouseEvent`（鼠标左键常量），不在 `KeyEvent` 中。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子项目的 MVC 分层架构中，关于 Model、View、Controller 三层基础职责的描述，以下正确的有（ ）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "Model 层负责维护关卡地图矩阵、玩家和箱子坐标以及核心移动规则"
+      },
+      {
+        "label": "B",
+        "text": "View 层负责读取模型状态并将其绘制为贴图或几何图形"
+      },
+      {
+        "label": "C",
+        "text": "Controller 层负责捕获键盘或鼠标输入并驱动 Model 层更新状态"
+      },
+      {
+        "label": "D",
+        "text": "Model 层必须直接依赖 `Graphics` 对象完成画面绘制"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "MVC 架构要求 Model 层与界面绘制解耦，不直接依赖 `Graphics` 等 GUI 图形对象，故 D 错误，A、B、C 正确。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子项目的数据驱动关卡文件规范中，关于标准纯文本关卡文件的结构约定，以下说法正确的有（ ）。",
+    "options": [
+      {
+        "label": "A",
+        "text": "一个标准关卡文本文件由 20 行组成"
+      },
+      {
+        "label": "B",
+        "text": "每行包含 20 个整型图元编码数值"
+      },
+      {
+        "label": "C",
+        "text": "文本第 `i` 行第 `j` 个数值对应二维逻辑矩阵的 `data[i][j]`"
+      },
+      {
+        "label": "D",
+        "text": "关卡文件必须编译为 `.class` 字节码后才能被程序读取"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "推箱子关卡采用纯文本矩阵外置存储（20 行 × 20 列，行扫描对应 `data[i][j]`），无需编译为 `.class` 文件即可通过流读取。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子无贴图降级渲染（Fallback）实现中，使用 `java.awt.Graphics` 绘制基本彩色几何图形时，以下哪些属于 `Graphics` 类的常用绘图方法？（ ）",
+    "options": [
+      {
+        "label": "A",
+        "text": "setColor(Color c)"
+      },
+      {
+        "label": "B",
+        "text": "fillRect(int x, int y, int width, int height)"
+      },
+      {
+        "label": "C",
+        "text": "fillOval(int x, int y, int width, int height)"
+      },
+      {
+        "label": "D",
+        "text": "loadPngFile(String path)"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "`setColor`、`fillRect`、`fillOval` 均为 `Graphics` 提供的标准绘图方法；加载 PNG 文件通常使用 `ImageIO.read(...)`，`Graphics` 无 `loadPngFile` 方法。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "推箱子综合项目的架构设计强调了多项软件工程基本原则，以下哪些属于该项目采用的核心设计原则？（ ）",
+    "options": [
+      {
+        "label": "A",
+        "text": "单一职责原则（SRP）"
+      },
+      {
+        "label": "B",
+        "text": "关注点分离（SoC）"
+      },
+      {
+        "label": "C",
+        "text": "防御性编程（Defensive Programming）"
+      },
+      {
+        "label": "D",
+        "text": "将所有界面、逻辑与文件读写全部写入同一个类中"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "项目设计遵循单一职责、关注点分离与防御性编程，反对把全部功能堆砌在单体“上帝类”中。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子项目的基础图元数值编码规范中，空白通道（地板）的编码为 `0`，障碍墙体的编码为 `1`。",
+    "answer": "正确",
+    "explanation": "协议规定 0 为空白通道、1 为墙体、2 为箱子、3 为玩家、4 为目标终点。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏中，当玩家走向一个未被箱子占据的目标终点（编码 `4`）时，系统会将其视为墙体并阻挡玩家进入。",
+    "answer": "错误",
+    "explanation": "目标终点属于可通行触发地表，玩家可以直接走入空置的目标终点上，且玩家绘制优先级高于终点地表。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在标准推箱子游戏规则中，玩家既可以将前方的箱子向前推动，也可以抓住箱子向后拉动。",
+    "answer": "错误",
+    "explanation": "标准推箱子规则仅允许向前推动箱子，不允许向后拉箱子，这也是箱子推入死角后可能无法脱困的原因。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子关卡编辑器保存前校验中，只要地图包含 1 个玩家和至少 1 个箱子，即使目标终点数量多于箱子数量，也可以直接判定为合法关卡并保存。",
+    "answer": "错误",
+    "explanation": "合法关卡必须同时满足“玩家数量 == 1”、“箱子数量 >= 1”以及“箱子数量 == 目标终点数量”三个条件，数量不相等时必须拦截保存。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "推箱子属于离散二维网格上的事件驱动型桌面游戏，角色位移与画面状态更新主要由玩家的键盘或鼠标输入事件触发。",
+    "answer": "正确",
+    "explanation": "推箱子采用回合/离散事件驱动模型，用户触发按键或鼠标操作后执行碰撞判定、状态更新并请求重绘。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "将推箱子关卡地图数据保存在外部纯文本文件中而非硬编码在 Java 源码内，可以在不修改核心业务逻辑代码的情况下方便地扩展新关卡。",
+    "answer": "正确",
+    "explanation": "外部文本关卡实现了数据与代码分离（数据驱动设计），新增或调整关卡时无需修改核心算法代码。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子领域模型中，`Box` 类通常维护一个布尔型状态属性（如 `arrived`），用于标识该箱子当前是否已位于目标终点上。",
+    "answer": "正确",
+    "explanation": "`Box` 实体通过布尔属性 `arrived` 区分普通未到位箱子与已到位高亮箱子，并辅助通关计数。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在 Java Swing 程序启动时，创建 `MainFrame` 窗体对象并完成布局设置后，需要调用 `setVisible(true)` 才能使主窗体显示在屏幕上。",
+    "answer": "正确",
+    "explanation": "`JFrame` 默认处于不可见状态，必须调用 `setVisible(true)` 才会向系统展示窗口。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在 Java Swing/AWT 绘图坐标系中，游戏画布的像素原点 `(0, 0)` 位于画布的左下角，且纵坐标 `Y` 向上递增。",
+    "answer": "错误",
+    "explanation": "Java Swing/AWT 绘图坐标系的原点 `(0, 0)` 位于组件左上角，横坐标 `X` 向右递增，纵坐标 `Y` 向下递增。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在解耦后的推箱子领域模型中，`Player`、`Box` 等实体类为了保存自身的网格坐标，必须直接持有 `JFrame` 主窗体对象的引用。",
+    "answer": "错误",
+    "explanation": "领域模型应保持纯 Java 对象（POJO）设计，零 GUI/Swing 依赖，无需也不能持有 `JFrame` 引用。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "解析推箱子外部文本关卡时，读取到一行由英文逗号分隔的 20 个数字字符串 `line` 后，通常调用 `line.______(\",\")` 方法将其拆分为字符串数组。",
+    "answer": "split",
+    "explanation": "`String.split(\",\")` 可按英文逗号将一行文本拆分为对应的字符串数组，随后再解析为整型编码。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子二维逻辑网格坐标 `(row, col)` 与屏幕像素坐标的映射关系中，列索引 `col` 对应屏幕水平方向的 `X` 轴，行索引 `row` 对应屏幕垂直方向的 `______` 轴。",
+    "answer": "Y",
+    "explanation": "正向映射公式为 `X = col * TileSize`、`Y = row * TileSize`，行索引 `row` 对应垂直方向的 `Y` 轴。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子无贴图降级绘制模式下，使用 `Graphics` 对象 `g` 设置当前画笔颜色（如将墙体设为深灰色）时，应调用 `g.______(Color.DARK_GRAY)` 方法。",
+    "answer": "setColor",
+    "explanation": "`Graphics.setColor(Color c)` 用于设置后续几何绘图操作的前景色。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在 Java Swing 推箱子应用中，自定义游戏界面画布类（如 `GamePanel`）通常继承自 `javax.swing.______` 类，并通过重写 `paintComponent` 方法实现绘制。",
+    "answer": "JPanel",
+    "explanation": "`JPanel` 是 Swing 最常用的自定义绘图与界面视图面板容器基类。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在 Java Swing 中，为推箱子窗体或游戏面板注册键盘事件监听器时，应调用组件的 `______(KeyListener l)` 方法。",
+    "answer": "addKeyListener",
+    "explanation": "组件通过 `addKeyListener(KeyListener l)` 注册键盘监听器，卸载时对应调用 `removeKeyListener`。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子键盘事件处理中，若要判断玩家是否按下了 `ESC` 键以重置当前关卡，应将 `e.getKeyCode()` 与常量 `KeyEvent.______` 进行比较。",
+    "answer": "VK_ESCAPE",
+    "explanation": "`KeyEvent.VK_ESCAPE` 是 Java AWT 中表示键盘 `ESC` 键的虚拟键码常量。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子领域模型继承体系中，`Player`、`Box`、`Wall` 和 `Destination` 四个具体实体类共同继承自抽象基类 `______`。",
+    "answer": "RigidBody",
+    "explanation": "`RigidBody` 是推箱子领域模型的抽象基类，统一封装坐标 `(x, y)` 与尺寸 `(width, height)` 属性。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子桌面应用开发中，作为程序顶层主窗口的 `MainFrame` 类通常继承自 `javax.swing.______`。",
+    "answer": "JFrame",
+    "explanation": "`JFrame` 是 Swing 桌面应用程序的顶层主窗口类。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏的键盘控制模块中，接收并处理按键按下、释放等事件需要实现 `java.awt.event.______` 接口（或继承其适配器类）。",
+    "answer": "KeyListener",
+    "explanation": "`KeyListener` 是 AWT/Swing 中用于监听键盘事件的监听器接口，包含 `keyPressed`、`keyReleased` 和 `keyTyped` 三个方法。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子项目的 MVC 解耦架构中，专门负责将领域模型状态绘制为贴图或降级几何图形的独立渲染器类名称为 `______`。",
+    "answer": "GameRenderer",
+    "explanation": "项目将绘制职责从领域实体与面板中抽离，交由独立渲染器 `GameRenderer` 统一负责。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在 Java Swing 推箱子游戏主窗体（继承自 `JFrame`）初始化时，通常需要调用 `setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)`。请简述该语句的作用，以及如果不显式设置（保持默认关闭行为）点击窗口右上角关闭按钮后会产生什么现象。",
+    "answer": "1. **`EXIT_ON_CLOSE` 的作用**：设置窗体在用户点击右上角关闭按钮时，直接调用 `System.exit(0)` 终止整个 JVM 进程，释放程序占用的全部内存与系统资源。\n2. **不设置时的现象**：`JFrame` 默认的关闭策略是 `HIDE_ON_CLOSE`（仅隐藏窗口）。如果不显式修改，点击关闭按钮后游戏窗口虽然从屏幕上消失，但后台 Java 进程并未退出，仍会持续占用系统资源（在 IDE 控制台中可看到程序仍处于运行状态）。",
+    "explanation": "Swing 中 `JFrame` 的默认关闭操作为 `HIDE_ON_CLOSE` 而非退出程序，桌面游戏主窗体通常需设为 `EXIT_ON_CLOSE`（或在需要二次确认时设为 `DO_NOTHING_ON_CLOSE` 并配合 `WindowListener`）。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏画布面板（继承自 `JPanel`）中，每当玩家移动一步或推动箱子后，代码会调用 `repaint()` 方法来刷新画面，而不是直接手动调用 `paintComponent(Graphics g)`。请简述 `repaint()` 与 `paintComponent(Graphics g)` 之间的关系，以及为何不直接调用后者。",
+    "answer": "1. **两者关系**：`repaint()` 用于向 Swing 系统发出“请求重绘当前组件”的异步通知；Swing 的事件分发线程（EDT）会在合适时机自动调度并回调 `paintComponent(Graphics g)` 完成实际图形绘制。\n2. **不直接调用 `paintComponent` 的原因**：\n   - 开发者无法直接获取由系统管理的有效 `Graphics` 绘图上下文对象；\n   - `repaint()` 能够由系统自动合并短时间内的多次重绘请求并统一在 EDT 线程中执行，避免画面闪烁与线程安全问题。",
+    "explanation": "理解 Swing 被动绘制机制（`repaint()` 触发调度 -> EDT 回调 `paintComponent(Graphics g)`）是开发 2D 网格游戏界面的基础。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏中使用 `KeyListener` 监听键盘方向键控制玩家移动时，通常通过 `KeyEvent` 的 `getKeyCode()` 方法判断用户按下了哪个方向键。请写出上、下、左、右四个方向键对应的 `KeyEvent` 常量名称，并说明在二维网格 `map[row][col]` 中按下这四个键时玩家坐标 `(row, col)` 的变化规律。",
+    "answer": "1. **方向键常量名称**：\n   - 上方向键：`KeyEvent.VK_UP`\n   - 下方向键：`KeyEvent.VK_DOWN`\n   - 左方向键：`KeyEvent.VK_LEFT`\n   - 右方向键：`KeyEvent.VK_RIGHT`\n2. **二维网格坐标 `(row, col)` 变化规律**（行号自上而下递增、列号自左向右递增）：\n   - 上：`row - 1, col`（`dr = -1, dc = 0`）\n   - 下：`row + 1, col`（`dr = +1, dc = 0`）\n   - 左：`row, col - 1`（`dr = 0, dc = -1`）\n   - 右：`row, col + 1`（`dr = 0, dc = +1`）",
+    "explanation": "Swing 键盘事件使用 `KeyEvent.VK_*` 虚拟键码常量；在屏幕与二维数组坐标系中，向下行号增大、向右列号增大。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏的二维地图数组 `int[][] map` 中，`map[row][col]` 表示第 `row` 行、第 `col` 列的格子，单个图块的像素边长为 `TILE_SIZE`。请写出行列索引 `(row, col)` 与 Swing 绘图方法 `drawImage(img, x, y, ...)` 中像素坐标 `(x, y)` 的对应转换公式，并指出初学者最容易混淆之处。",
+    "answer": "1. **转换公式**：\n   - 水平像素横坐标：`x = col * TILE_SIZE`\n   - 垂直像素纵坐标：`y = row * TILE_SIZE`\n2. **最容易混淆之处**：\n   - 二维数组的第一个下标 `row` 表示**行号**，对应屏幕的**纵向坐标 `y`**；\n   - 二维数组的第二个下标 `col` 表示**列号**，对应屏幕的**横向坐标 `x`**。\n   - 若误将 `row` 当作 `x`、`col` 当作 `y`，会导致绘制出来的地图发生行列转置（沿主对角线翻转）。",
+    "explanation": "明确 `row -> y`、`col -> x` 的映射关系，是防止推箱子地图绘制倒置和碰撞错位的关键基础。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子地图编码中，通常用整数 `0`、`1`、`2`、`3`、`4` 分别代表空地、墙体、箱子、玩家和目标点，并在代码中定义为 `public static final int` 常量（如 `EMPTY = 0`、`WALL = 1`、`BOX = 2`、`PLAYER = 3`、`TARGET = 4`）。请简述使用命名常量替代直接在代码中写数字 `0~4`（即“魔法数字”）的主要好处。",
+    "answer": "1. **提高代码可读性**：看到 `map[r][c] == WALL` 可以立刻明白判断的是墙体，无需反复查表回忆 `1` 代表什么元素。\n2. **降低维护成本**：若后续需要调整某种图元的编码值，只需修改常量定义处的一行代码，无需在整个项目中逐处搜索替换数字，避免漏改或误改。\n3. **减少手误缺陷**：常量名在编译期受编译器检查，拼写错误会直接报编译错误，而写错数字（如把 `4` 写成 `3`）编译不会报错，容易引入隐蔽的逻辑错误。",
+    "explanation": "消除魔法数字（Magic Numbers）是 Java 编程的基础编码规范，有助于提升项目清晰度与可维护性。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏的面向对象设计中，通常将地图元素抽象为 `Wall`（墙体）、`Destination`（目标点）、`Box`（箱子）、`Player`（玩家）等实体类，并抽象出公共父类 `RigidBody`。请简述哪些共同属性与行为适合抽取到父类 `RigidBody` 中，以及 `Player` 与 `Box` 相比静态元素具有哪些特有职责。",
+    "answer": "1. **抽取到父类 `RigidBody` 的共性**：\n   - 共同属性：每个地图元素都占据一个网格位置，因此可将逻辑坐标 `x`、`y`（或 `row`、`col`）抽取到父类中；\n   - 共同行为：坐标的 Getter/Setter 方法，以及基于坐标判断两对象是否位于同一格的 `equals` 等通用方法。\n2. **动态实体的特有职责**：\n   - `Player`：响应键盘方向输入并更新自身位置（如 `move(dx, dy)`），属于主动移动体；\n   - `Box`：被动接受玩家推动改变坐标，并额外维护是否已到达目标点的状态标志（如 `boolean arrived`）。",
+    "explanation": "通过继承抽取公共属性与方法可减少重复代码，同时让各类专注表达自身特有的业务状态与行为。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在标准推箱子游戏规则中，当玩家沿某一方向移动且前方相邻第一格恰好是一个箱子时，玩家尝试推动该箱子。请简述能够成功推动箱子必须满足的两个基本前置条件，以及推动成功后玩家与箱子的位置如何更新。",
+    "answer": "1. **推动成功的两个基本前置条件**：\n   - **不越界**：沿同一移动方向的前方第二格必须在地图合法边界范围内；\n   - **前方第二格可容纳箱子**：前方第二格既不能是墙体（`WALL`），也不能是另一个箱子（`BOX`），必须是普通空地或未被占用的目标点。\n2. **推动成功后的位置更新**：\n   - 箱子从前方第一格移动到前方第二格（并同步更新该箱子是否位于目标点上的状态）；\n   - 玩家从原位置移动到前方第一格（即箱子原来的位置）。",
+    "explanation": "推箱子核心规则是“单箱推动、禁止连推、不可穿墙”，需在移动前先检查箱子前方的目标格状态。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子项目中，关卡地图通常保存为纯文本文件（每行由数字字符构成，对应地图的一行），而不是直接保存为自定义格式的二进制文件。请从可读性、调试编辑成本以及 Java 读取方式三个方面简述采用纯文本格式的基础优势。",
+    "answer": "1. **可读性强**：纯文本文件用任意记事本或 IDE 打开即可直观看到地图的二维矩阵轮廓（如墙体、空地、箱子与目标点的布局），便于肉眼核对关卡设计。\n2. **编辑与调试成本低**：发现关卡存在死角或错位时，无需专门的二进制工具，直接用文本编辑器修改对应字符即可快速验证。\n3. **Java 读取简单通用**：可直接使用 `BufferedReader` 按行读取字符串，再逐字符解析为二维数组，编码实现简洁且天然跨平台兼容。",
+    "explanation": "对于小规模二维网格关卡数据，纯文本格式在开发效率、可调试性与跨平台通用性上均显著优于二进制格式。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子关卡加载或编辑器保存前的合法性校验中，必须保证地图中“玩家数量恰好为 1”（`playerCount == 1`）。请简述如果关卡中出现“0 个玩家”或“2 个及以上玩家”时，分别会导致什么运行问题。",
+    "answer": "1. **出现 0 个玩家时**：地图初始化完成后玩家对象引用为 `null`，进入游戏后渲染玩家或按下方向键控制移动时会直接触发 `NullPointerException`（空指针异常），且关卡根本无法操作。\n2. **出现 2 个及以上玩家时**：若地图解析逻辑只保存最后一个扫描到的 `Player` 实例，前面多余的玩家会凭空消失或残留为幽灵静态图块；若允许多个玩家同时存在，则违背推箱子单角色控制的基本游戏规则，导致按键控制与碰撞判定混乱。",
+    "explanation": "单玩家校验是推箱子关卡可运行性的最基本前提，能在加载或保存阶段提前拦截异常关卡。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "请简述推箱子游戏判断当前关卡是否通关（胜利）的基本逻辑条件，并说明为什么不能以“玩家站到了目标点上”作为通关依据。",
+    "answer": "1. **基本通关条件**：关卡中**所有的箱子**都已经被推到了**目标点**上（等价表述：所有箱子的 `arrived` 状态均为 `true`，或者已到达目标点的箱子数量等于箱子总数且箱子总数大于 0）。\n2. **不能以玩家站在目标点为依据的原因**：目标点是供箱子归位的终点位置，玩家在移动过程中可以自由经过或暂时停留在空的目标点上，但这并不代表箱子已经归位；只有所有箱子全部覆盖到目标点上，关卡才算真正完成。",
+    "explanation": "区分动态实体（玩家、箱子）与静态目标点之间的业务关系，是实现正确胜负判定的基础。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "阅读以下推箱子玩家坐标基础步进演示程序，写出程序运行的完整控制台输出结果。\n\n```java\npublic class PlayerStepMoveDemo {\n    public static void main(String[] args) {\n        int row = 2;\n        int col = 3;\n        System.out.println(\"Start: (\" + row + \",\" + col + \")\");\n\n        int[][] moves = {\n            {0, 1},   // 向右\n            {-1, 0},  // 向上\n            {0, -1},  // 向左\n            {1, 0}    // 向下\n        };\n\n        for (int i = 0; i < moves.length; i++) {\n            row += moves[i][0];\n            col += moves[i][1];\n            System.out.println(\"Step \" + (i + 1) + \": (\" + row + \",\" + col + \")\");\n        }\n    }\n}\n```",
+    "answer": "```\nStart: (2,3)\nStep 1: (2,4)\nStep 2: (1,4)\nStep 3: (1,3)\nStep 4: (2,3)\n```",
+    "explanation": "初始坐标为 `(2,3)`：第 1 步右移列加 1 得 `(2,4)`；第 2 步上移行减 1 得 `(1,4)`；第 3 步左移列减 1 得 `(1,3)`；第 4 步下移行加 1 回到原点 `(2,3)`。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "阅读以下推箱子二维地图元素统计程序（编码：`0` 空地、`1` 墙体、`2` 箱子、`4` 目标点），写出程序运行的完整控制台输出结果。\n\n```java\npublic class MapElementCountDemo {\n    public static void main(String[] args) {\n        int[][] map = {\n            {1, 1, 1, 1},\n            {1, 0, 2, 1},\n            {1, 4, 0, 1}\n        };\n\n        int empty = 0, wall = 0, box = 0, target = 0;\n        for (int r = 0; r < map.length; r++) {\n            for (int c = 0; c < map[r].length; c++) {\n                int v = map[r][c];\n                if (v == 0) empty++;\n                else if (v == 1) wall++;\n                else if (v == 2) box++;\n                else if (v == 4) target++;\n            }\n        }\n\n        System.out.println(\"empty=\" + empty);\n        System.out.println(\"wall=\" + wall);\n        System.out.println(\"box=\" + box);\n        System.out.println(\"target=\" + target);\n    }\n}\n```",
+    "answer": "```\nempty=2\nwall=8\nbox=1\ntarget=1\n```",
+    "explanation": "3×4 地图共有 12 个格子：第 0 行有 4 个 `1`，第 1 行有 2 个 `1`、1 个 `0`、1 个 `2`，第 2 行有 2 个 `1`、1 个 `4`、1 个 `0`。累计得 `empty=2`、`wall=8`、`box=1`、`target=1`。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "阅读以下推箱子格子类型判断程序（`0` 空地、`1` 墙体、`4` 目标点），写出程序运行的完整控制台输出结果。\n\n```java\npublic class TileTypeCheckDemo {\n    static final int EMPTY = 0;\n    static final int WALL = 1;\n    static final int TARGET = 4;\n\n    static boolean isWalkable(int tile) {\n        return tile == EMPTY || tile == TARGET;\n    }\n\n    public static void main(String[] args) {\n        int[][] map = {\n            {1, 1, 1},\n            {1, 0, 4}\n        };\n        System.out.println(\"(0,1) wall: \" + (map[0][1] == WALL));\n        System.out.println(\"(1,1) walkable: \" + isWalkable(map[1][1]));\n        System.out.println(\"(1,2) walkable: \" + isWalkable(map[1][2]));\n        System.out.println(\"(1,0) walkable: \" + isWalkable(map[1][0]));\n    }\n}\n```",
+    "answer": "```\n(0,1) wall: true\n(1,1) walkable: true\n(1,2) walkable: true\n(1,0) walkable: false\n```",
+    "explanation": "`map[0][1]` 为 `1`（墙体）；`map[1][1]` 为 `0`（空地）可行走；`map[1][2]` 为 `4`（目标点）可行走；`map[1][0]` 为 `1`（墙体）不可行走。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "阅读以下推箱子方向键 `switch` 分支处理演示程序，写出程序运行的完整控制台输出结果。\n\n```java\npublic class DirectionKeySwitchDemo {\n    static final int KEY_UP = 38;\n    static final int KEY_DOWN = 40;\n    static final int KEY_LEFT = 37;\n    static final int KEY_RIGHT = 39;\n\n    static void testKey(int keyCode, int row, int col) {\n        int dr = 0, dc = 0;\n        switch (keyCode) {\n            case KEY_UP:\n                dr = -1;\n                break;\n            case KEY_DOWN:\n                dr = 1;\n                break;\n            case KEY_LEFT:\n                dc = -1;\n                break;\n            case KEY_RIGHT:\n                dc = 1;\n                break;\n            default:\n                System.out.println(\"key=\" + keyCode + \" -> ignored\");\n                return;\n        }\n        System.out.println(\"key=\" + keyCode + \" -> (\" + (row + dr) + \",\" + (col + dc) + \")\");\n    }\n\n    public static void main(String[] args) {\n        testKey(KEY_UP, 3, 3);\n        testKey(KEY_RIGHT, 3, 3);\n        testKey(65, 3, 3);\n    }\n}\n```",
+    "answer": "```\nkey=38 -> (2,3)\nkey=39 -> (3,4)\nkey=65 -> ignored\n```",
+    "explanation": "从 `(3,3)` 出发：`KEY_UP(38)` 使 `dr=-1`，得到 `(2,3)`；`KEY_RIGHT(39)` 使 `dc=1`，得到 `(3,4)`；键码 `65` 进入 `default` 分支输出 `ignored` 并直接返回。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "阅读以下推箱子“计算箱子推动后新坐标”演示程序，写出程序运行的完整控制台输出结果。\n\n```java\npublic class BoxPushCoordDemo {\n    static void printPushTarget(int pRow, int pCol, int dr, int dc) {\n        int boxRow = pRow + dr;\n        int boxCol = pCol + dc;\n        int nextBoxRow = pRow + 2 * dr;\n        int nextBoxCol = pCol + 2 * dc;\n        System.out.println(\"Player=(\" + pRow + \",\" + pCol + \")\"\n                + \" Box=(\" + boxRow + \",\" + boxCol + \")\"\n                + \" -> NewBox=(\" + nextBoxRow + \",\" + nextBoxCol + \")\");\n    }\n\n    public static void main(String[] args) {\n        printPushTarget(2, 2, 0, 1);\n        printPushTarget(4, 3, -1, 0);\n    }\n}\n```",
+    "answer": "```\nPlayer=(2,2) Box=(2,3) -> NewBox=(2,4)\nPlayer=(4,3) Box=(3,3) -> NewBox=(2,3)\n```",
+    "explanation": "第一次向右推动（`dr=0, dc=1`），玩家在 `(2,2)`，箱子在 `(2,3)`，推后箱子到达 `(2,4)`；第二次向上推动（`dr=-1, dc=0`），玩家在 `(4,3)`，箱子在 `(3,3)`，推后箱子到达 `(2,3)`。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "阅读以下推箱子地图边界检查演示程序，写出程序运行的完整控制台输出结果。\n\n```java\npublic class MapBoundaryCheckDemo {\n    static boolean isInside(int row, int col, int rows, int cols) {\n        return row >= 0 && row < rows && col >= 0 && col < cols;\n    }\n\n    public static void main(String[] args) {\n        int rows = 5, cols = 6;\n        int[][] points = {\n            {0, 0},\n            {4, 5},\n            {-1, 2},\n            {5, 3},\n            {2, 6}\n        };\n        for (int[] p : points) {\n            System.out.println(\"(\" + p[0] + \",\" + p[1] + \") -> \" + isInside(p[0], p[1], rows, cols));\n        }\n    }\n}\n```",
+    "answer": "```\n(0,0) -> true\n(4,5) -> true\n(-1,2) -> false\n(5,3) -> false\n(2,6) -> false\n```",
+    "explanation": "5 行 6 列地图的有效行下标为 `0~4`，有效列下标为 `0~5`。`(0,0)` 和 `(4,5)` 合法返回 `true`，其余三个分别因行负、行越界（`5 == rows`）、列越界（`6 == cols`）返回 `false`。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "阅读以下推箱子基础箱子实体类演示程序，写出程序运行的完整控制台输出结果。\n\n```java\npublic class SimpleBoxInfoDemo {\n    static class SimpleBox {\n        int row;\n        int col;\n        boolean arrived;\n\n        SimpleBox(int row, int col) {\n            this.row = row;\n            this.col = col;\n            this.arrived = false;\n        }\n\n        void moveTo(int newRow, int newCol, boolean onTarget) {\n            this.row = newRow;\n            this.col = newCol;\n            this.arrived = onTarget;\n        }\n\n        @Override\n        public String toString() {\n            return \"Box(\" + row + \",\" + col + \") arrived=\" + arrived;\n        }\n    }\n\n    public static void main(String[] args) {\n        SimpleBox box = new SimpleBox(1, 2);\n        System.out.println(box);\n        box.moveTo(1, 3, true);\n        System.out.println(box);\n        box.moveTo(1, 4, false);\n        System.out.println(box);\n    }\n}\n```",
+    "answer": "```\nBox(1,2) arrived=false\nBox(1,3) arrived=true\nBox(1,4) arrived=false\n```",
+    "explanation": "箱子初始位于 `(1,2)` 且 `arrived=false`；第一次移至 `(1,3)` 目标点上，`arrived` 更新为 `true`；第二次移离目标点到达 `(1,4)`，`arrived` 恢复为 `false`。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "阅读以下推箱子步数累加与关卡重置演示程序，写出程序运行的完整控制台输出结果。\n\n```java\npublic class StepCounterResetDemo {\n    static int steps = 0;\n\n    static void tryMove(boolean blocked) {\n        if (!blocked) {\n            steps++;\n        }\n        System.out.println(\"blocked=\" + blocked + \", steps=\" + steps);\n    }\n\n    static void resetLevel() {\n        steps = 0;\n        System.out.println(\"reset -> steps=\" + steps);\n    }\n\n    public static void main(String[] args) {\n        tryMove(false);\n        tryMove(false);\n        tryMove(true);\n        tryMove(false);\n        resetLevel();\n        tryMove(false);\n    }\n}\n```",
+    "answer": "```\nblocked=false, steps=1\nblocked=false, steps=2\nblocked=true, steps=2\nblocked=false, steps=3\nreset -> steps=0\nblocked=false, steps=1\n```",
+    "explanation": "仅当 `blocked` 为 `false`（未撞墙）时步数加 1；第 3 次被阻挡时步数保持为 2；调用 `resetLevel()` 后步数归零；重置后再有效移动一步，步数变为 1。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "阅读以下推箱子通关条件判定演示程序，写出程序运行的完整控制台输出结果。\n\n```java\npublic class AllBoxesArrivedDemo {\n    static boolean isWin(boolean[] arrived) {\n        if (arrived.length == 0) {\n            return false;\n        }\n        for (boolean ok : arrived) {\n            if (!ok) {\n                return false;\n            }\n        }\n        return true;\n    }\n\n    public static void main(String[] args) {\n        boolean[] state1 = {true, false, true};\n        boolean[] state2 = {true, true, true};\n        boolean[] state3 = {};\n        System.out.println(\"state1 win: \" + isWin(state1));\n        System.out.println(\"state2 win: \" + isWin(state2));\n        System.out.println(\"state3 win: \" + isWin(state3));\n    }\n}\n```",
+    "answer": "```\nstate1 win: false\nstate2 win: true\nstate3 win: false\n```",
+    "explanation": "`state1` 存在未到位箱子（`false`），返回 `false`；`state2` 全部箱子均为 `true`，返回 `true`；`state3` 数组长度为 0（无箱子），直接返回 `false`。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "阅读以下推箱子单行关卡文本解析程序，写出程序运行的完整控制台输出结果。\n\n```java\nimport java.util.Arrays;\n\npublic class RowStringParseDemo {\n    public static void main(String[] args) {\n        String line = \"102041\";\n        int[] row = new int[line.length()];\n        int sum = 0;\n        for (int i = 0; i < line.length(); i++) {\n            row[i] = line.charAt(i) - '0';\n            sum += row[i];\n        }\n        System.out.println(\"len=\" + row.length);\n        System.out.println(\"row=\" + Arrays.toString(row));\n        System.out.println(\"sum=\" + sum);\n    }\n}\n```",
+    "answer": "```\nlen=6\nrow=[1, 0, 2, 0, 4, 1]\nsum=8\n```",
+    "explanation": "通过 `line.charAt(i) - '0'` 将数字字符转换为对应的整数值，字符串 `\"102041\"` 长度为 6，解析后的数组为 `[1, 0, 2, 0, 4, 1]`，元素之和 `1+0+2+0+4+1 = 8`。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏中，墙体与目标点都拥有网格行号与列号。请设计基础网格实体类 `GridEntity` 及其两个子类 `Wall`（墙体）与 `Target`（目标点），要求如下：\n1. `GridEntity` 包含受保护的整型字段 `row`、`col` 以及实体名称 `name`，提供构造方法 `GridEntity(int row, int col, String name)`、对应的 `getRow()`/`getCol()`/`getName()` 方法，以及返回格式如 `墙体@(1, 2)` 的 `formatPosition()` 方法；\n2. 子类 `Wall` 继承 `GridEntity`，提供构造方法 `Wall(int row, int col)`，自动将名称设为 `\"墙体\"`；\n3. 子类 `Target` 继承 `GridEntity`，提供构造方法 `Target(int row, int col)`，自动将名称设为 `\"目标点\"`；\n4. 在 `GridEntity` 的 `main` 方法中创建一个 `GridEntity[]` 数组，存入至少 2 个 `Wall` 和 2 个 `Target` 对象，循环调用 `formatPosition()` 输出它们的类型与坐标。",
+    "answer": "```java\npublic class GridEntity {\n    protected int row;\n    protected int col;\n    protected String name;\n\n    public GridEntity(int row, int col, String name) {\n        this.row = row;\n        this.col = col;\n        this.name = name;\n    }\n\n    public int getRow() {\n        return row;\n    }\n\n    public int getCol() {\n        return col;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String formatPosition() {\n        return name + \"@(\" + row + \", \" + col + \")\";\n    }\n\n    public static void main(String[] args) {\n        GridEntity[] entities = {\n            new Wall(0, 0),\n            new Wall(0, 1),\n            new Target(2, 3),\n            new Target(3, 4)\n        };\n        for (GridEntity entity : entities) {\n            System.out.println(entity.formatPosition());\n        }\n    }\n}\n\nclass Wall extends GridEntity {\n    public Wall(int row, int col) {\n        super(row, col, \"墙体\");\n    }\n}\n\nclass Target extends GridEntity {\n    public Target(int row, int col) {\n        super(row, col, \"目标点\");\n    }\n}\n```",
+    "explanation": "通过父类 GridEntity 封装共有的网格坐标 (row, col) 与格式化逻辑，子类 Wall 和 Target 借助 super(...) 复用构造逻辑，体现了面向对象继承与多态遍历的基础用法。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "推箱子关卡常以二维整型数组 `int[][] map` 存储，其中编码规定为：`0` 表示空地、`1` 表示墙体、`2` 表示箱子、`3` 表示目标点、`4` 表示玩家。请编写地图元素统计工具类 `MapElementCounter`，要求：\n1. 定义静态方法 `countElements(int[][] map)`，返回一个长度为 5 的 `int[]` 数组，下标 `0`~`4` 分别对应空地、墙体、箱子、目标点、玩家的出现次数；\n2. 定义静态方法 `printReport(int[][] map)`，调用 `countElements` 并按清晰格式打印各类元素的数量；\n3. 在 `main` 方法中构造一个 5×5 的推箱子示例地图，调用 `printReport` 输出统计结果。",
+    "answer": "```java\npublic class MapElementCounter {\n    public static int[] countElements(int[][] map) {\n        int[] counts = new int[5];\n        for (int r = 0; r < map.length; r++) {\n            for (int c = 0; c < map[r].length; c++) {\n                int val = map[r][c];\n                if (val >= 0 && val < counts.length) {\n                    counts[val]++;\n                }\n            }\n        }\n        return counts;\n    }\n\n    public static void printReport(int[][] map) {\n        int[] counts = countElements(map);\n        System.out.println(\"空地(0): \" + counts[0]);\n        System.out.println(\"墙体(1): \" + counts[1]);\n        System.out.println(\"箱子(2): \" + counts[2]);\n        System.out.println(\"目标(3): \" + counts[3]);\n        System.out.println(\"玩家(4): \" + counts[4]);\n    }\n\n    public static void main(String[] args) {\n        int[][] sampleMap = {\n            {1, 1, 1, 1, 1},\n            {1, 4, 2, 3, 1},\n            {1, 0, 2, 3, 1},\n            {1, 0, 0, 0, 1},\n            {1, 1, 1, 1, 1}\n        };\n        printReport(sampleMap);\n    }\n}\n```",
+    "explanation": "使用双重循环遍历二维数组，以元素编码作为计数数组下标完成一次线性统计，时间复杂度为 O(R*C)，结构简洁且避免冗长分支。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在脱离图形界面调试推箱子逻辑时，常需在控制台直观查看当前地图状态。请编写控制台字符地图打印器类 `ConsoleMapPrinter`，要求：\n1. 定义静态方法 `toSymbol(int cell)`，将地图编码映射为字符：`0 -> ' '`（空地）、`1 -> '#'`（墙体）、`2 -> '$'`（箱子）、`3 -> '.'`（目标点）、`4 -> '@'`（玩家），其余未知值返回 `'?'`；\n2. 定义静态方法 `printMap(int[][] map)`，逐行将二维数组转换为字符画并输出到控制台；\n3. 在 `main` 方法中定义一个 5×6 的推箱子关卡矩阵，调用 `printMap` 打印字符地图。",
+    "answer": "```java\npublic class ConsoleMapPrinter {\n    public static char toSymbol(int cell) {\n        switch (cell) {\n            case 0:\n                return ' ';\n            case 1:\n                return '#';\n            case 2:\n                return '$';\n            case 3:\n                return '.';\n            case 4:\n                return '@';\n            default:\n                return '?';\n        }\n    }\n\n    public static void printMap(int[][] map) {\n        for (int r = 0; r < map.length; r++) {\n            StringBuilder line = new StringBuilder();\n            for (int c = 0; c < map[r].length; c++) {\n                line.append(toSymbol(map[r][c]));\n            }\n            System.out.println(line.toString());\n        }\n    }\n\n    public static void main(String[] args) {\n        int[][] map = {\n            {1, 1, 1, 1, 1, 1},\n            {1, 4, 0, 2, 3, 1},\n            {1, 0, 1, 0, 0, 1},\n            {1, 0, 2, 0, 3, 1},\n            {1, 1, 1, 1, 1, 1}\n        };\n        printMap(map);\n    }\n}\n```",
+    "explanation": "通过 switch 映射单元格编码与 ASCII 字符，并利用 StringBuilder 按行拼接后一次性输出，适合在无 GUI 环境下快速可视化推箱子关卡。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子角色移动前，必须先检查目标网格坐标是否越界以及是否为墙体（编码 `1`）。请编写地图边界与可通行判断工具类 `MoveBoundaryChecker`，要求：\n1. 定义静态方法 `isInBounds(int[][] map, int row, int col)`：当 `map` 非空且 `0 <= row < map.length`、`0 <= col < map[row].length` 时返回 `true`，否则返回 `false`；\n2. 定义静态方法 `canPass(int[][] map, int row, int col)`：先调用 `isInBounds` 防止数组越界异常，仅当坐标合法且该格不是墙体（`map[row][col] != 1`）时返回 `true`；\n3. 在 `main` 方法中构造一个 4×4 地图，分别测试越界坐标 `(-1, 1)`、` (4, 2)`、墙体坐标 `(0, 0)` 和空地坐标 `(1, 1)`，并打印判定结果。",
+    "answer": "```java\npublic class MoveBoundaryChecker {\n    public static boolean isInBounds(int[][] map, int row, int col) {\n        if (map == null || row < 0 || row >= map.length) {\n            return false;\n        }\n        return col >= 0 && col < map[row].length;\n    }\n\n    public static boolean canPass(int[][] map, int row, int col) {\n        if (!isInBounds(map, row, col)) {\n            return false;\n        }\n        return map[row][col] != 1;\n    }\n\n    public static void main(String[] args) {\n        int[][] map = {\n            {1, 1, 1, 1},\n            {1, 0, 0, 1},\n            {1, 0, 3, 1},\n            {1, 1, 1, 1}\n        };\n        int[][] testPoints = {\n            {-1, 1},\n            {4, 2},\n            {0, 0},\n            {1, 1},\n            {2, 2}\n        };\n        for (int[] p : testPoints) {\n            int r = p[0];\n            int c = p[1];\n            System.out.println(\"坐标(\" + r + \", \" + c + \") 越界检查=\"\n                    + isInBounds(map, r, c) + \", 可通行=\" + canPass(map, r, c));\n        }\n    }\n}\n```",
+    "explanation": "遵循先校验索引范围再访问数组元素的防御式编程原则，有效避免 ArrayIndexOutOfBoundsException。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "请编写一个不含推箱逻辑的简化玩家移动模拟器 `PlayerWalker`，仅实现玩家在空地地图上的 `W/A/S/D` 四方向单步移动与撞墙拦截，要求：\n1. 类内部维护二维地图 `int[][] map`（`0` 空地、`1` 墙体）以及玩家当前坐标 `playerRow`、`playerCol`；\n2. 提供构造方法 `PlayerWalker(int[][] map, int startRow, int startCol)`；\n3. 提供方法 `boolean move(char dir)`：支持大小写 `'W'`（上）、`'S'`（下）、`'A'`（左）、`'D'`（右）计算目标格 `(nextRow, nextCol)`；若目标格越界或为墙体 `1` 则保持原地不变并返回 `false`，否则更新玩家坐标并返回 `true`；\n4. 提供 `getPosition()` 返回形如 `(1, 2)` 的坐标字符串，并在 `main` 方法中按指令序列 `\"DDWSA\"` 逐步模拟移动，输出每次移动的方向、是否成功及最新坐标。",
+    "answer": "```java\npublic class PlayerWalker {\n    private final int[][] map;\n    private int playerRow;\n    private int playerCol;\n\n    public PlayerWalker(int[][] map, int startRow, int startCol) {\n        this.map = map;\n        this.playerRow = startRow;\n        this.playerCol = startCol;\n    }\n\n    public boolean move(char dir) {\n        int dr = 0;\n        int dc = 0;\n        switch (Character.toUpperCase(dir)) {\n            case 'W':\n                dr = -1;\n                break;\n            case 'S':\n                dr = 1;\n                break;\n            case 'A':\n                dc = -1;\n                break;\n            case 'D':\n                dc = 1;\n                break;\n            default:\n                return false;\n        }\n        int nextRow = playerRow + dr;\n        int nextCol = playerCol + dc;\n        if (nextRow < 0 || nextRow >= map.length || nextCol < 0 || nextCol >= map[nextRow].length) {\n            return false;\n        }\n        if (map[nextRow][nextCol] == 1) {\n            return false;\n        }\n        playerRow = nextRow;\n        playerCol = nextCol;\n        return true;\n    }\n\n    public String getPosition() {\n        return \"(\" + playerRow + \", \" + playerCol + \")\";\n    }\n\n    public static void main(String[] args) {\n        int[][] map = {\n            {1, 1, 1, 1, 1},\n            {1, 0, 0, 1, 1},\n            {1, 0, 0, 0, 1},\n            {1, 1, 1, 1, 1}\n        };\n        PlayerWalker walker = new PlayerWalker(map, 1, 1);\n        System.out.println(\"初始位置: \" + walker.getPosition());\n        String commands = \"DDWSA\";\n        for (int i = 0; i < commands.length(); i++) {\n            char cmd = commands.charAt(i);\n            boolean ok = walker.move(cmd);\n            System.out.println(\"指令 \" + cmd + \" -> \" + (ok ? \"移动成功\" : \"撞墙拦截\")\n                    + \", 当前位置: \" + walker.getPosition());\n        }\n    }\n}\n```",
+    "explanation": "使用方向增量 (dr, dc) 统一处理四方向移动逻辑，先计算目标格并校验边界与墙体碰撞，再更新玩家状态，为后续扩展推箱逻辑打下基础。",
+    "defaultScore": 15,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "推箱子游戏画布采用等宽等高的正方形图块（默认边长 `TILE_SIZE = 30` 像素），绘制时需要把网格行列 `(row, col)` 转为左上角像素 `(x, y)`，鼠标点击编辑时则需要将像素 `(x, y)` 反算为网格 `(row, col)`。请编写坐标转换工具类 `PixelGridConverter`，要求：\n1. 定义常量 `public static final int TILE_SIZE = 30;`；\n2. 定义静态方法 `int[] gridToPixel(int row, int col)`，返回长度为 2 的数组 `{x, y}`（其中 `x = col * TILE_SIZE`，`y = row * TILE_SIZE`）；\n3. 定义静态方法 `int[] pixelToGrid(int x, int y)`，返回长度为 2 的数组 `{row, col}`（其中 `row = y / TILE_SIZE`，`col = x / TILE_SIZE`；若 `x < 0` 或 `y < 0` 则返回 `{-1, -1}`）；\n4. 在 `main` 方法中分别测试若干网格坐标与像素坐标的双向转换并打印结果。",
+    "answer": "```java\npublic class PixelGridConverter {\n    public static final int TILE_SIZE = 30;\n\n    public static int[] gridToPixel(int row, int col) {\n        int x = col * TILE_SIZE;\n        int y = row * TILE_SIZE;\n        return new int[]{x, y};\n    }\n\n    public static int[] pixelToGrid(int x, int y) {\n        if (x < 0 || y < 0) {\n            return new int[]{-1, -1};\n        }\n        int row = y / TILE_SIZE;\n        int col = x / TILE_SIZE;\n        return new int[]{row, col};\n    }\n\n    public static void main(String[] args) {\n        int[] px = gridToPixel(2, 5);\n        System.out.println(\"网格(2, 5) -> 像素(\" + px[0] + \", \" + px[1] + \")\");\n\n        int[] grid1 = pixelToGrid(165, 72);\n        System.out.println(\"像素(165, 72) -> 网格(\" + grid1[0] + \", \" + grid1[1] + \")\");\n\n        int[] grid2 = pixelToGrid(-10, 45);\n        System.out.println(\"像素(-10, 45) -> 网格(\" + grid2[0] + \", \" + grid2[1] + \")\");\n    }\n}\n```",
+    "explanation": "注意二维数组的行号 row 对应屏幕纵轴 y，列号 col 对应屏幕横轴 x；反向换算时对负像素坐标返回 {-1, -1}，防止整除 0 截断导致误判为第 0 行或第 0 列。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "在推箱子游戏中，当所有箱子都停留在目标点上时即判定为通关。请编写箱子到位状态判定工具类 `BoxArrivalChecker`，要求：\n1. 在类内定义静态内部类 `Point`，包含整型字段 `row`、`col` 与构造方法，并重写 `equals` 和 `hashCode` 方法以便在集合中按坐标比较；\n2. 定义静态方法 `int countArrived(List<Point> boxes, List<Point> targets)`，统计当前有多少个箱子的坐标包含在 `targets` 中；\n3. 定义静态方法 `boolean isCleared(List<Point> boxes, List<Point> targets)`，当 `boxes` 非空且到位箱子数等于箱子总数时返回 `true`，否则返回 `false`；\n4. 在 `main` 方法中构造两组测试数据（一组仅部分箱子到位，另一组全部箱子到位），输出到位数量与是否通关的判定结果。",
+    "answer": "```java\nimport java.util.Arrays;\nimport java.util.List;\nimport java.util.Objects;\n\npublic class BoxArrivalChecker {\n    public static class Point {\n        public final int row;\n        public final int col;\n\n        public Point(int row, int col) {\n            this.row = row;\n            this.col = col;\n        }\n\n        @Override\n        public boolean equals(Object o) {\n            if (this == o) {\n                return true;\n            }\n            if (!(o instanceof Point)) {\n                return false;\n            }\n            Point other = (Point) o;\n            return row == other.row && col == other.col;\n        }\n\n        @Override\n        public int hashCode() {\n            return Objects.hash(row, col);\n        }\n    }\n\n    public static int countArrived(List<Point> boxes, List<Point> targets) {\n        int count = 0;\n        for (Point box : boxes) {\n            if (targets.contains(box)) {\n                count++;\n            }\n        }\n        return count;\n    }\n\n    public static boolean isCleared(List<Point> boxes, List<Point> targets) {\n        return !boxes.isEmpty() && countArrived(boxes, targets) == boxes.size();\n    }\n\n    public static void main(String[] args) {\n        List<Point> targets = Arrays.asList(new Point(1, 3), new Point(2, 3));\n\n        List<Point> boxesBefore = Arrays.asList(new Point(1, 3), new Point(2, 2));\n        System.out.println(\"推进前 -> 到位数: \" + countArrived(boxesBefore, targets)\n                + \"/\" + boxesBefore.size() + \", 是否通关: \" + isCleared(boxesBefore, targets));\n\n        List<Point> boxesAfter = Arrays.asList(new Point(1, 3), new Point(2, 3));\n        System.out.println(\"推进后 -> 到位数: \" + countArrived(boxesAfter, targets)\n                + \"/\" + boxesAfter.size() + \", 是否通关: \" + isCleared(boxesAfter, targets));\n    }\n}\n```",
+    "explanation": "List.contains 底层依赖元素的 equals 方法进行值比较；正确重写 Point 的 equals 与 hashCode 后，即可准确判断每个箱子坐标是否与目标点重合。",
+    "defaultScore": 15,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "推箱子界面状态栏需要实时展示玩家的移动步数、推箱次数与累计用时。请编写步数与耗时格式化计数器类 `StepTimerCounter`，要求：\n1. 维护私有整型字段 `moveSteps`（总移动步数）、`pushSteps`（推箱步数）和 `elapsedSeconds`（已用秒数）；\n2. 提供方法：\n   - `recordMove(boolean pushed)`：总移动步数加 1，若 `pushed` 为 `true` 则推箱步数也加 1；\n   - `addSeconds(int seconds)`：若 `seconds > 0` 则累加到 `elapsedSeconds`；\n   - `reset()`：将三项计数全部清零；\n   - `formatStatus()`：将秒数格式化为 `MM:SS`（两位分:两位秒），并返回形如 `步数: 4 | 推箱: 2 | 用时: 01:05` 的状态字符串；\n3. 在 `main` 方法中模拟 4 次移动（含 2 次推箱）并累加 65 秒，打印状态；随后调用 `reset()` 并再次打印重置后的状态。",
+    "answer": "```java\npublic class StepTimerCounter {\n    private int moveSteps;\n    private int pushSteps;\n    private int elapsedSeconds;\n\n    public void recordMove(boolean pushed) {\n        moveSteps++;\n        if (pushed) {\n            pushSteps++;\n        }\n    }\n\n    public void addSeconds(int seconds) {\n        if (seconds > 0) {\n            elapsedSeconds += seconds;\n        }\n    }\n\n    public void reset() {\n        moveSteps = 0;\n        pushSteps = 0;\n        elapsedSeconds = 0;\n    }\n\n    public String formatStatus() {\n        int minutes = elapsedSeconds / 60;\n        int seconds = elapsedSeconds % 60;\n        return String.format(\"步数: %d | 推箱: %d | 用时: %02d:%02d\",\n                moveSteps, pushSteps, minutes, seconds);\n    }\n\n    public static void main(String[] args) {\n        StepTimerCounter counter = new StepTimerCounter();\n        counter.recordMove(false);\n        counter.recordMove(true);\n        counter.recordMove(false);\n        counter.recordMove(true);\n        counter.addSeconds(65);\n        System.out.println(\"当前状态 -> \" + counter.formatStatus());\n\n        counter.reset();\n        System.out.println(\"重置之后 -> \" + counter.formatStatus());\n    }\n}\n```",
+    "explanation": "将步数统计、推箱统计与秒表格式化封装在独立状态类中，利用整除 / 60 与取余 % 60 配合 String.format(\"%02d:%02d\") 实现标准时间展示。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "请基于 Java Swing 编写一个推箱子游戏基础启动欢迎窗口类 `SimpleStartFrame`（继承 `JFrame`），要求：\n1. 在构造方法中完成窗体基础配置：标题设为 `\"推箱子 - 启动界面\"`，固定尺寸为 `400×300` 像素且禁止拖拽缩放（`setResizable(false)`），窗口居中显示（`setLocationRelativeTo(null)`），关闭按钮执行退出程序（`JFrame.EXIT_ON_CLOSE`）；\n2. 在窗口中央放置一个标题标签 `\"欢迎来到推箱子游戏\"` 和一个 `\"开始游戏\"` 按钮；\n3. 为 `\"开始游戏\"` 按钮绑定事件监听器，点击后使用 `JOptionPane.showMessageDialog` 弹出提示框，内容为 `\"游戏即将开始！\"`；\n4. 在 `main` 方法中通过 `SwingUtilities.invokeLater` 在事件分发线程（EDT）中创建并显示窗口。",
+    "answer": "```java\nimport java.awt.BorderLayout;\nimport java.awt.Font;\nimport javax.swing.JButton;\nimport javax.swing.JFrame;\nimport javax.swing.JLabel;\nimport javax.swing.JOptionPane;\nimport javax.swing.JPanel;\nimport javax.swing.SwingConstants;\nimport javax.swing.SwingUtilities;\n\npublic class SimpleStartFrame extends JFrame {\n    public SimpleStartFrame() {\n        setTitle(\"推箱子 - 启动界面\");\n        setSize(400, 300);\n        setResizable(false);\n        setLocationRelativeTo(null);\n        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n\n        JLabel titleLabel = new JLabel(\"欢迎来到推箱子游戏\", SwingConstants.CENTER);\n        titleLabel.setFont(new Font(\"SansSerif\", Font.BOLD, 22));\n\n        JButton startButton = new JButton(\"开始游戏\");\n        startButton.addActionListener(e ->\n                JOptionPane.showMessageDialog(this, \"游戏即将开始！\", \"提示\", JOptionPane.INFORMATION_MESSAGE)\n        );\n\n        JPanel buttonPanel = new JPanel();\n        buttonPanel.add(startButton);\n\n        setLayout(new BorderLayout(10, 10));\n        add(titleLabel, BorderLayout.CENTER);\n        add(buttonPanel, BorderLayout.SOUTH);\n    }\n\n    public static void main(String[] args) {\n        SwingUtilities.invokeLater(() -> {\n            SimpleStartFrame frame = new SimpleStartFrame();\n            frame.setVisible(true);\n        });\n    }\n}\n```",
+    "explanation": "遵循 Swing 桌面应用规范：在构造方法完成窗体属性与组件装配，使用 BorderLayout 组织标题与按钮，并通过 SwingUtilities.invokeLater 确保在 EDT 线程安全启动界面。",
+    "defaultScore": 15,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第13章 综合项目",
+    "difficulty": "EASY",
+    "content": "推箱子关卡通常以空格分隔的数字文本行形式保存（`0` 空地、`1` 墙体、`2` 箱子、`3` 目标点、`4` 玩家）。请编写单关文本加载打印器类 `SimpleMapLoader`，要求：\n1. 定义静态方法 `int[][] loadFromText(String text)`：使用 `BufferedReader` 包装 `StringReader` 按行读取非空行，按空白字符拆分为整数并构造二维 `int[][]` 数组；\n2. 定义静态方法 `int[] findPlayer(int[][] map)`：查找编码为 `4` 的玩家位置，返回 `{row, col}`，若未找到则返回 `{-1, -1}`；\n3. 在 `main` 方法中提供一段 4 行 5 列的关卡文本字符串，调用 `loadFromText` 解析并输出地图的行数、列数以及玩家的初始坐标。",
+    "answer": "```java\nimport java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.StringReader;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class SimpleMapLoader {\n    public static int[][] loadFromText(String text) throws IOException {\n        List<int[]> rows = new ArrayList<>();\n        try (BufferedReader reader = new BufferedReader(new StringReader(text))) {\n            String line;\n            while ((line = reader.readLine()) != null) {\n                String trimmed = line.trim();\n                if (trimmed.isEmpty()) {\n                    continue;\n                }\n                String[] parts = trimmed.split(\"\\\\s+\");\n                int[] row = new int[parts.length];\n                for (int i = 0; i < parts.length; i++) {\n                    row[i] = Integer.parseInt(parts[i]);\n                }\n                rows.add(row);\n            }\n        }\n        return rows.toArray(new int[0][]);\n    }\n\n    public static int[] findPlayer(int[][] map) {\n        for (int r = 0; r < map.length; r++) {\n            for (int c = 0; c < map[r].length; c++) {\n                if (map[r][c] == 4) {\n                    return new int[]{r, c};\n                }\n            }\n        }\n        return new int[]{-1, -1};\n    }\n\n    public static void main(String[] args) throws IOException {\n        String levelText =\n                \"1 1 1 1 1\\n\"\n              + \"1 4 2 3 1\\n\"\n              + \"1 0 0 0 1\\n\"\n              + \"1 1 1 1 1\\n\";\n\n        int[][] map = loadFromText(levelText);\n        int rowCount = map.length;\n        int colCount = rowCount > 0 ? map[0].length : 0;\n        int[] playerPos = findPlayer(map);\n\n        System.out.println(\"地图尺寸: \" + rowCount + \" 行 × \" + colCount + \" 列\");\n        System.out.println(\"玩家初始坐标: (\" + playerPos[0] + \", \" + playerPos[1] + \")\");\n    }\n}\n```",
+    "explanation": "使用 try-with-resources 管理 BufferedReader，结合 StringReader 按行解析文本为二维整型数组，再通过双层循环定位玩家初始坐标。",
+    "defaultScore": 15,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在使用 AI 编程助手生成 Java 工具方法时，为了减少理解偏差并提高一次生成准确率，提示词中最应该明确提供下列哪类信息？",
+    "options": [
+      {
+        "label": "A",
+        "text": "仅输入“帮我写个好用的方法”，让 AI 自由发挥"
+      },
+      {
+        "label": "B",
+        "text": "输入参数类型、返回值类型、核心处理逻辑与边界条件"
+      },
+      {
+        "label": "C",
+        "text": "只写上自己期望的代码行数，不描述功能需求"
+      },
+      {
+        "label": "D",
+        "text": "将整个操作系统的环境变量列表粘贴给 AI"
+      }
+    ],
+    "answer": "B",
+    "explanation": "明确输入输出类型、业务规则及 null 或空集合等边界条件，能够为大模型提供清晰约束，显著提升生成代码的准确性。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 AI 辅助编写 Java 代码的过程中，关于大模型“幻觉（Hallucination）”的常见表现，下列描述最准确的是？",
+    "options": [
+      {
+        "label": "A",
+        "text": "AI 生成的代码缩进使用了 4 个空格而不是 Tab 键"
+      },
+      {
+        "label": "B",
+        "text": "AI 凭空编造了 Java 标准库或第三方库中根本不存在的类名、方法名或参数列表"
+      },
+      {
+        "label": "C",
+        "text": "AI 在回复中为方法补充了中文注释"
+      },
+      {
+        "label": "D",
+        "text": "AI 按照用户要求拆分出了两个私有辅助方法"
+      }
+    ],
+    "answer": "B",
+    "explanation": "AI 幻觉在编程场景中最典型的表现是自信地调用并不存在的 API、类库或错误的方法签名，导致编译报错或运行异常。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在长时间、多轮与 AI 编程助手对话开发 Java 程序时，AI 有时会“遗忘”对话最开始约定好的编码规范，这主要与下列哪个概念直接相关？",
+    "options": [
+      {
+        "label": "A",
+        "text": "上下文窗口（Context Window）的长度限制"
+      },
+      {
+        "label": "B",
+        "text": "Java 虚拟机的垃圾回收周期"
+      },
+      {
+        "label": "C",
+        "text": "本地硬盘的剩余磁盘空间大小"
+      },
+      {
+        "label": "D",
+        "text": "显示器分辨率的高低"
+      }
+    ],
+    "answer": "A",
+    "explanation": "大模型的上下文窗口容量有限，对话过长时早期信息会被截断或注意力稀释，因此需要适时开启新会话或重新提供关键约束。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在使用公网云端 AI 编程助手辅助排查 Java 项目问题时，下列哪项内容严禁直接复制到提示词中？",
+    "options": [
+      {
+        "label": "A",
+        "text": "脱敏后的简化示例代码与异常堆栈信息"
+      },
+      {
+        "label": "B",
+        "text": "生产环境的数据库真实密码、API 密钥与用户个人隐私数据"
+      },
+      {
+        "label": "C",
+        "text": "当前项目使用的 JDK 版本号（如 Java 17）"
+      },
+      {
+        "label": "D",
+        "text": "构造的虚拟单元测试输入与期望输出结果"
+      }
+    ],
+    "answer": "B",
+    "explanation": "敏感凭证、密钥和真实用户隐私严禁上传至外部 AI 服务，排查问题前应对配置和数据进行脱敏处理。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 Git 日常开发中，若想快速查看当前工作区有哪些文件被修改、新增或已经添加到暂存区，应当执行哪条命令？",
+    "options": [
+      {
+        "label": "A",
+        "text": "git status"
+      },
+      {
+        "label": "B",
+        "text": "git clone"
+      },
+      {
+        "label": "C",
+        "text": "git init"
+      },
+      {
+        "label": "D",
+        "text": "git push"
+      }
+    ],
+    "answer": "A",
+    "explanation": "git status 用于显示当前所在分支、已暂存变更、未暂存修改以及未跟踪文件列表。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SINGLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "新成员加入一个已托管在远程代码平台（如 GitHub 或 Gitee）的 Java 项目时，首次将远程仓库完整下载到本地计算机应使用哪条命令？",
+    "options": [
+      {
+        "label": "A",
+        "text": "git commit <仓库URL>"
+      },
+      {
+        "label": "B",
+        "text": "git clone <仓库URL>"
+      },
+      {
+        "label": "C",
+        "text": "git add <仓库URL>"
+      },
+      {
+        "label": "D",
+        "text": "git branch <仓库URL>"
+      }
+    ],
+    "answer": "B",
+    "explanation": "git clone 会将远程仓库的全部代码和提交历史复制到本地并自动配置好远程追踪关系。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 Java 日常学习与工程实践中，下列哪些属于 AI 编程助手的合理使用场景？",
+    "options": [
+      {
+        "label": "A",
+        "text": "根据已有方法签名与需求，辅助生成单元测试用例模板"
+      },
+      {
+        "label": "B",
+        "text": "粘贴脱敏后的异常堆栈信息，协助分析报错原因与排查思路"
+      },
+      {
+        "label": "C",
+        "text": "为已实现的工具类方法补充清晰的 Javadoc 注释与使用示例"
+      },
+      {
+        "label": "D",
+        "text": "完全不阅读也不运行 AI 生成的代码，直接当作最终作业或线上代码交付"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "AI 擅长生成测试模板、解释异常与编写注释，但开发者必须承担代码审查与运行验证责任，不可盲目交付。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在审查 AI 生成的简单 Java 工具方法时，开发者应当重点核对下列哪些基础项？",
+    "options": [
+      {
+        "label": "A",
+        "text": "方法是否正确处理了 null、空字符串或空数组等边界输入"
+      },
+      {
+        "label": "B",
+        "text": "代码所用的语法和标准库 API 是否兼容当前项目的 JDK 版本"
+      },
+      {
+        "label": "C",
+        "text": "方法的计算逻辑与返回值是否与原始需求保持一致"
+      },
+      {
+        "label": "D",
+        "text": "只要 AI 在文字回复中宣称“代码已经过全面验证”，就可以跳过编译测试"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "人工审查必须关注边界防空、JDK 兼容性与需求一致性，并始终以本地实际编译与运行测试结果为准。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "首次在个人电脑上安装 Git 后，为了在后续提交记录中正确标识作者身份，通常需要使用 `git config --global` 配置哪两项基础信息？",
+    "options": [
+      {
+        "label": "A",
+        "text": "user.name"
+      },
+      {
+        "label": "B",
+        "text": "user.email"
+      },
+      {
+        "label": "C",
+        "text": "java.version"
+      },
+      {
+        "label": "D",
+        "text": "os.password"
+      }
+    ],
+    "answer": "A、B",
+    "explanation": "Git 每次提交都会记录提交者的姓名与邮箱，初次使用需通过 git config --global user.name 和 user.email 进行配置。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "MULTIPLE_CHOICE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "关于 Git 分支（Branch）的基础概念与操作，下列说法正确的有哪些？",
+    "options": [
+      {
+        "label": "A",
+        "text": "创建独立功能分支可以在不影响主分支稳定代码的前提下开展新功能开发"
+      },
+      {
+        "label": "B",
+        "text": "执行 `git branch` 命令可以查看本地仓库中已有的分支列表"
+      },
+      {
+        "label": "C",
+        "text": "新功能测试通过后，可以通过 `git merge` 将其合并回主分支"
+      },
+      {
+        "label": "D",
+        "text": "一个 Git 仓库自始至终最多只能存在一个分支，不能新建其他分支"
+      }
+    ],
+    "answer": "A、B、C",
+    "explanation": "Git 分支轻量且灵活，支持多分支并行开发，常用 git branch 查看、git checkout -b 创建切换、git merge 合并。",
+    "defaultScore": 4,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "当向 AI 编程助手求助排查 Java 运行报错时，将完整的异常类型、报错行号、堆栈信息以及相关代码片段一并提供，通常比只说“我的代码报错了，帮我修一下”更容易得到准确解答。",
+    "answer": "正确",
+    "explanation": "完整的上下文与异常堆栈能帮助 AI 精准定位出错行与触发条件，避免无根据的猜测。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在编写提示词时，一次性把十几个互不相关的功能需求全部堆砌在一段笼统的描述里，比按模块分步骤提问更容易让 AI 生成零缺陷的 Java 代码。",
+    "answer": "错误",
+    "explanation": "一次性堆砌过多复杂需求容易导致 AI 遗漏细节、逻辑混乱；按模块分步拆解并逐步验证才是高效实践。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在使用 AI 生成的 Java 代码前，开发者应通过本地编译（如 `javac`）与运行测试来核实其调用的类和方法是否真实存在，不可仅凭 AI 的文字解释就轻信代码无误。",
+    "answer": "正确",
+    "explanation": "大模型可能产生 API 幻觉或逻辑疏漏，必须通过编译器与测试用例进行实证验证。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "TRUE_FALSE",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 Git 中，执行 `git commit -m \"说明\"` 命令后，本地提交的修改会自动同步上传到远程仓库，不再需要执行 `git push` 命令。",
+    "answer": "错误",
+    "explanation": "git commit 仅将暂存区内容提交到本地仓库，同步到远程仓库必须额外执行 git push。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 AI 辅助编程中，大模型有时会一本正经地编造 Java 标准库中根本不存在的方法名或参数签名，这种现象通常被称为 AI ______。",
+    "answer": "幻觉",
+    "explanation": "AI 幻觉（Hallucination）指模型生成看似合理但与事实或真实 API 不符的内容。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 Java 开发中，通过向 AI 提供清晰的需求描述、输入输出示例与编码约束来引导其生成高质量代码的方法，称为 ______ 工程（Prompt Engineering）。",
+    "answer": "提示词",
+    "explanation": "提示词工程（Prompt Engineering）是通过结构化设计和优化指令来提升大模型输出质量的技术。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 Git 中，若要查看工作区中尚未放入暂存区的具体代码行级修改差异，可以使用 `git ______` 命令。",
+    "answer": "diff",
+    "explanation": "git diff 用于比对工作区与暂存区之间的逐行代码变动。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "FILL_BLANK",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在 Git 中，将本地分支已经提交的快照推送到远程仓库（如 `origin`）的常用命令是 `git ______`。",
+    "answer": "push",
+    "explanation": "git push 用于将本地分支的提交记录上传同步至远程仓库。",
+    "defaultScore": 2,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在让 AI 编程助手协助定位和修复 Java 程序报错（例如 `NullPointerException` 或 `ArrayIndexOutOfBoundsException`）时，开发者在提问中应当提供哪些关键信息？请至少列出 4 点并简述理由。",
+    "answer": "1. 完整的异常名称与报错堆栈信息（含具体类名和出错行号）：帮助 AI 精确锁定异常触发点与调用链。\n2. 脱敏后的相关源码片段：让 AI 看清变量声明、初始化与循环边界等上下文逻辑。\n3. 触发该报错的具体输入数据及预期输出：便于 AI 复现问题并区分“程序逻辑错”还是“输入数据异常”。\n4. 当前项目的运行环境信息（如 JDK 版本及依赖库版本）：避免 AI 给出与当前环境不兼容的语法或 API 修复方案。\n5. 自己已经尝试过的排查步骤：减少 AI 重复提出无效建议，提高定位效率。",
+    "explanation": "高质量的排错提问本质上是向模型提供可复现、可定位的最小完整上下文。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "什么是 AI 生成代码中的“幻觉”现象？在 Java 编程学习中，请举出 2 个常见表现，并说明开发者应如何快速识别与验证。",
+    "answer": "1. 概念：AI 幻觉（Hallucination）是指大模型生成了看似流畅合理、但实际上与真实 Java 语法、标准库 API 或业务事实不符的代码或解释。\n2. 常见表现（任举 2 例）：\n   - 编造不存在的方法或类：例如虚构 `String.isEmptyOrNull()` 或 `Arrays.unique()` 等 JDK 中并不存在的方法。\n   - 混淆方法参数签名或返回值类型：例如把 `List.add` 或 `String.substring` 的参数含义写错，导致编译失败或越界。\n3. 快速识别与验证方法：\n   - 立即在本地使用 `javac` 或 IDE 进行编译检查，编译器会第一时间暴露不存在的类、方法或类型不匹配问题。\n   - 查阅官方 JDK API 文档确认方法行为，并编写包含正常与边界数据的单元测试实际运行验证。",
+    "explanation": "理解 AI 幻觉并养成“编译检查 + 查文档 + 跑测试”的习惯，是安全使用 AI 编程助手的基础。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在使用 AI 编写 Java 业务代码时，为什么强调“人机协同”而非“全盘托付”？请简述人工审查 AI 生成代码时需要重点关注的 3 个基础方面。",
+    "answer": "原因：AI 只能根据概率和已有上下文生成代码，无法替代开发者对业务真实意图、运行环境和工程质量承担最终责任；全盘托付极易引入隐蔽缺陷、安全漏洞或难以维护的冗余代码。\n\n人工审查应重点关注的 3 个基础方面：\n1. 正确性与边界处理：核对逻辑是否符合需求，检查 `null`、空集合、数组下标越界、除零等常见边界情况是否做好防护。\n2. 可读性与规范性：检查命名是否清晰、方法是否过长、是否引入了无用导入或重复代码，确保符合项目编码风格。\n3. 安全性与可运行性：确保未硬编码密码或敏感信息，并通过本地编译与实际运行测试验证输出结果与预期一致。",
+    "explanation": "人机协同的核心是“AI 负责提效草拟，人类负责审校把关与实证验证”。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "SHORT_ANSWER",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "请简述在本地新建一个 Java 项目文件夹并完成首次 Git 版本提交的基本操作步骤，写出对应的核心 Git 命令及每条命令的作用。",
+    "answer": "基本操作步骤如下：\n1. 初始化本地仓库：进入项目根目录后执行 `git init`，创建隐藏的 `.git` 目录，使当前文件夹受 Git 版本控制。\n2. 查看文件状态：编写好 Java 源文件（如 `Main.java`）后执行 `git status`，确认新增文件处于未跟踪（Untracked）状态。\n3. 添加到暂存区：执行 `git add Main.java`（或 `git add .`），将需要纳入版本管理的文件放入暂存区。\n4. 提交到本地仓库：执行 `git commit -m \"feat: 初始化Java项目\"`，将暂存区内容正式保存为一条带说明信息的历史快照。\n5. 查看提交历史：执行 `git log --oneline`，确认首次提交记录已成功生成。",
+    "explanation": "掌握 init -> status -> add -> commit -> log 是使用 Git 管理本地 Java 项目的最基础闭环。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "阅读下面这段由 AI 初版生成的用户名统计 Java 代码，回答问题：\n\n```java\npublic class SafeNameCounter {\n    public static int countValidNames(String[] names) {\n        int count = 0;\n        for (String name : names) {\n            if (!name.trim().isEmpty()) {\n                count++;\n            }\n        }\n        return count;\n    }\n\n    public static void main(String[] args) {\n        String[] groupA = {\" Alice \", \"  \", \"Bob\", \"\"};\n        System.out.println(\"groupA有效人数: \" + countValidNames(groupA));\n\n        String[] groupB = {\"Tom\", null, \"Jerry\"};\n        try {\n            System.out.println(\"groupB有效人数: \" + countValidNames(groupB));\n        } catch (NullPointerException e) {\n            System.out.println(\"groupB触发异常: \" + e.getClass().getSimpleName());\n        }\n    }\n}\n```\n\n问题：\n1. 该程序运行后的完整控制台输出结果是什么？\n2. AI 生成的 `countValidNames` 方法存在什么缺陷？应如何修改 `if` 条件以安全跳过 `null` 元素？",
+    "answer": "1. 程序运行输出：\n```\ngroupA有效人数: 2\ngroupB触发异常: NullPointerException\n```\n2. 缺陷与修复：\n   - 缺陷：方法在调用 `name.trim()` 前未判断 `name` 是否为 `null`（此外未判断入参 `names` 本身是否为 `null`），当数组包含 `null` 元素时会直接抛出 `NullPointerException`。\n   - 修改方式：将判断条件改为 `if (name != null && !name.trim().isEmpty())`，利用逻辑与 `&&` 的短路特性，在 `name` 为 `null` 时直接跳过后续方法调用；同时可在循环前增加 `if (names == null) return 0;` 防护。",
+    "explanation": "AI 生成的工具方法常遗漏集合或数组内部的 null 元素校验，应利用短路判空做好防御性编程。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "阅读下面这段由 AI 生成的成绩统计 Java 代码（包含典型的循环边界差一错误），回答问题：\n\n```java\npublic class ScoreStats {\n    public static int sumScores(int[] scores) {\n        int sum = 0;\n        for (int i = 0; i < scores.length - 1; i++) {\n            sum += scores[i];\n        }\n        return sum;\n    }\n\n    public static int countPass(int[] scores) {\n        int count = 0;\n        for (int i = 1; i < scores.length; i++) {\n            if (scores[i] >= 60) {\n                count++;\n            }\n        }\n        return count;\n    }\n\n    public static void main(String[] args) {\n        int[] scores = {80, 90, 55, 85, 95};\n        System.out.println(\"统计总分: \" + sumScores(scores));\n        System.out.println(\"及格人数: \" + countPass(scores));\n    }\n}\n```\n\n问题：\n1. 该程序运行后的完整控制台输出结果是什么？\n2. 分别指出 `sumScores` 和 `countPass` 两个方法中的循环边界错误，并写出正确的 `for` 循环头以及修复后应得到的总分与及格人数。",
+    "answer": "1. 程序运行输出：\n```\n统计总分: 310\n及格人数: 3\n```\n2. 错误分析与修复：\n   - `sumScores` 错误：循环条件写成了 `i < scores.length - 1`，漏掉了最后一个元素 `95`（只累加了 `80 + 90 + 55 + 85 = 310`）。正确写法为 `for (int i = 0; i < scores.length; i++)`，修复后总分应为 `405`。\n   - `countPass` 错误：循环初值写成了 `i = 1`，跳过了下标为 `0` 的第一个元素 `80`（只统计了 `90、85、95` 共 3 人）。正确写法为 `for (int i = 0; i < scores.length; i++)`，修复后及格人数应为 `4`。",
+    "explanation": "差一错误（Off-by-one Error）在代码审查中非常常见，审阅循环代码时必须核对起始下标与终止条件。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "阅读下面一段在新建 Java 项目目录中依次执行的 Git 基础命令记录，回答问题：\n\n```bash\n# 步骤 1\ngit init\n# 新建文件 App.java 并写入初始代码\ngit status\n\n# 步骤 2\ngit add App.java\ngit commit -m \"feat: 初始化App类\"\n\n# 步骤 3\n# 修改 App.java，新增了一个 printHello 方法，同时新建了 README.md\ngit add App.java\ngit commit -m \"feat: 新增printHello方法\"\n\n# 步骤 4\ngit status\ngit log --oneline\n```\n\n问题：\n1. 在步骤 1 执行 `git status` 时，`App.java` 处于什么状态？\n2. 在步骤 3 提交完成后，步骤 4 执行 `git status` 会提示 `README.md` 处于什么状态？为什么它没有被包含在第二次提交中？\n3. 步骤 4 执行 `git log --oneline` 时，会显示几条提交记录？请按从新到旧的顺序写出它们的提交说明。",
+    "answer": "1. 步骤 1 中，`App.java` 刚被新建且尚未执行 `git add`，处于“未跟踪（Untracked）”状态。\n2. 步骤 4 中，`README.md` 仍处于“未跟踪（Untracked）”状态。因为步骤 3 只执行了 `git add App.java`，并没有把 `README.md` 加入暂存区，而 `git commit` 只会提交暂存区中的内容。\n3. `git log --oneline` 会显示 2 条提交记录，按从新到旧的顺序依次为：\n   - `feat: 新增printHello方法`\n   - `feat: 初始化App类`",
+    "explanation": "Git 提交以暂存区为准，未执行 git add 的新增文件不会被 commit 收录；git log 默认按时间倒序展示提交历史。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "CODE_READING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "阅读下面一段 Git 分支创建、开发与合并的命令操作流程（假设初始位于 `main` 分支且工作区干净），回答问题：\n\n```bash\n# 步骤 1\ngit checkout -b feat-calc\n\n# 步骤 2\n# 新增 Calculator.java 文件并完成加法方法\ngit add Calculator.java\ngit commit -m \"feat: 添加Calculator加法功能\"\n\n# 步骤 3\ngit checkout main\ngit merge feat-calc\n\n# 步骤 4\ngit branch -d feat-calc\ngit branch\n```\n\n问题：\n1. 步骤 1 中的 `git checkout -b feat-calc` 一条命令同时完成了哪两个动作？\n2. 在步骤 3 执行 `git checkout main` 之后、`git merge feat-calc` 之前，当前工作目录中是否存在 `Calculator.java` 文件？合并完成后呢？\n3. 步骤 4 中 `git branch -d feat-calc` 的作用是什么？为什么此时可以安全删除该分支？",
+    "answer": "1. 同时完成了“创建名为 `feat-calc` 的新分支”和“立即切换到 `feat-calc` 分支”两个动作。\n2. 执行 `git checkout main` 后、`git merge feat-calc` 前，工作目录中不存在 `Calculator.java`（该文件仅存在于 `feat-calc` 分支的提交中）；执行 `git merge feat-calc` 合并完成后，`main` 分支包含了该提交，工作目录中就会出现 `Calculator.java`。\n3. `git branch -d feat-calc` 用于安全删除已经合并完成的本地分支 `feat-calc`。因为 `feat-calc` 上的提交已经完整合并进 `main` 分支，删除分支指针不会丢失任何代码历史，可保持分支列表整洁。",
+    "explanation": "功能分支开发 -> 切回主分支合并 -> 删除已合并分支，是 Git 最基础也最常用的分支协作模型。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "为了在日常向 AI 编程助手提问时保持清晰一致的提示词结构，请编写一个结构化提示词模板拼接器类 `PromptBuilder`，具体要求如下：\n1. 类中包含四个字段：`role`（角色）、`task`（任务）、`constraints`（约束条件列表，类型为 `List<String>`）和 `outputFormat`（输出格式）。\n2. 提供支持链式调用的方法：`setRole(String role)`、`setTask(String task)`、`addConstraint(String constraint)`（忽略 `null` 或空白字符串）和 `setOutputFormat(String outputFormat)`。\n3. 提供 `build()` 方法，按以下格式拼接并返回完整提示词字符串：\n   - 第 1 行：`角色: <role>`\n   - 第 2 行：`任务: <task>`\n   - 第 3 行：`约束条件:`\n   - 后续行：若约束列表为空则输出 `- 无`，否则按 `1. ...`、`2. ...` 编号逐行输出\n   - 最后一行：`输出格式: <outputFormat>`\n4. 编写 `main` 方法，构造一个“Java 数组去重工具方法”的结构化提示词并打印到控制台。",
+    "answer": "```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class PromptBuilder {\n    private String role = \"\";\n    private String task = \"\";\n    private final List<String> constraints = new ArrayList<>();\n    private String outputFormat = \"\";\n\n    public PromptBuilder setRole(String role) {\n        this.role = role == null ? \"\" : role.trim();\n        return this;\n    }\n\n    public PromptBuilder setTask(String task) {\n        this.task = task == null ? \"\" : task.trim();\n        return this;\n    }\n\n    public PromptBuilder addConstraint(String constraint) {\n        if (constraint != null && !constraint.trim().isEmpty()) {\n            this.constraints.add(constraint.trim());\n        }\n        return this;\n    }\n\n    public PromptBuilder setOutputFormat(String outputFormat) {\n        this.outputFormat = outputFormat == null ? \"\" : outputFormat.trim();\n        return this;\n    }\n\n    public String build() {\n        StringBuilder sb = new StringBuilder();\n        sb.append(\"角色: \").append(role).append(\"\\n\");\n        sb.append(\"任务: \").append(task).append(\"\\n\");\n        sb.append(\"约束条件:\\n\");\n        if (constraints.isEmpty()) {\n            sb.append(\"- 无\\n\");\n        } else {\n            for (int i = 0; i < constraints.size(); i++) {\n                sb.append(i + 1).append(\". \").append(constraints.get(i)).append(\"\\n\");\n            }\n        }\n        sb.append(\"输出格式: \").append(outputFormat);\n        return sb.toString();\n    }\n\n    public static void main(String[] args) {\n        String prompt = new PromptBuilder()\n                .setRole(\"资深Java开发工程师\")\n                .setTask(\"编写一个整数数组去重工具方法\")\n                .addConstraint(\"使用Java 17标准库，不引入第三方依赖\")\n                .addConstraint(\"当输入数组为null时返回空数组\")\n                .setOutputFormat(\"完整可编译的Java类代码及简要注释\")\n                .build();\n        System.out.println(prompt);\n    }\n}\n```",
+    "explanation": "使用建造者（Builder）风格的链式 API 与 StringBuilder 拼接结构化提示词，既能防止空指针，又能保证提示词要素完整。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "在拿到 AI 生成的 Java 工具方法后，需要通过自动化断言快速验证其正确性。请编写一个轻量级断言验证器类 `SimpleAssertRunner`，具体要求如下：\n1. 维护两个实例计数器：`passed`（通过数）和 `failed`（失败数），初始值均为 0。\n2. 提供 `assertEquals(String caseName, int expected, int actual)` 方法：相等时 `passed++` 并打印 `[PASS] <caseName> (expected=..., actual=...)`，不等时 `failed++` 并打印 `[FAIL] <caseName> (expected=..., actual=...)`。\n3. 提供 `assertTrue(String caseName, boolean condition)` 方法：为 `true` 时 `passed++` 并打印 `[PASS] <caseName>`，否则 `failed++` 并打印 `[FAIL] <caseName>`。\n4. 提供 `printSummary()` 方法，打印 `测试汇总: 总计=..., 通过=..., 失败=...`。\n5. 在类中实现静态方法 `max(int a, int b)` 返回两数较大值，并在 `main` 方法中编写至少 4 个正常/边界用例和 1 个故意失败的演示用例，最后输出测试汇总。",
+    "answer": "```java\npublic class SimpleAssertRunner {\n    private int passed = 0;\n    private int failed = 0;\n\n    public void assertEquals(String caseName, int expected, int actual) {\n        if (expected == actual) {\n            passed++;\n            System.out.println(\"[PASS] \" + caseName + \" (expected=\" + expected + \", actual=\" + actual + \")\");\n        } else {\n            failed++;\n            System.out.println(\"[FAIL] \" + caseName + \" (expected=\" + expected + \", actual=\" + actual + \")\");\n        }\n    }\n\n    public void assertTrue(String caseName, boolean condition) {\n        if (condition) {\n            passed++;\n            System.out.println(\"[PASS] \" + caseName);\n        } else {\n            failed++;\n            System.out.println(\"[FAIL] \" + caseName);\n        }\n    }\n\n    public void printSummary() {\n        int total = passed + failed;\n        System.out.println(\"测试汇总: 总计=\" + total + \", 通过=\" + passed + \", 失败=\" + failed);\n    }\n\n    public static int max(int a, int b) {\n        return a >= b ? a : b;\n    }\n\n    public static void main(String[] args) {\n        SimpleAssertRunner runner = new SimpleAssertRunner();\n        runner.assertEquals(\"正数比较\", 10, max(3, 10));\n        runner.assertEquals(\"负数比较\", -2, max(-5, -2));\n        runner.assertEquals(\"相等边界\", 7, max(7, 7));\n        runner.assertTrue(\"结果不小于输入\", max(4, 9) >= 4);\n        runner.assertEquals(\"故意失败示例\", 5, max(4, 9));\n        runner.printSummary();\n    }\n}\n```",
+    "explanation": "无需引入外部测试框架即可通过轻量断言器验证 AI 生成代码的行为，直观展示通过与失败统计。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "为规范团队的 Git 提交信息（Commit Message），请编写一个提交规范校验器类 `CommitMsgValidator`，具体要求如下：\n1. 提供静态方法 `boolean isValid(String message)`，判断提交信息是否同时满足以下三条基础规则：\n   - `message` 不能为 `null`；\n   - 去除首尾空白后，必须以 `feat: `、`fix: `、`docs: `、`refactor: ` 或 `test: ` 之一开头（注意冒号后有一个空格）；\n   - 去掉前缀并去除首尾空白后的描述内容长度必须在 4 到 50 个字符之间（含 4 和 50）。\n2. 编写 `main` 方法，测试至少 5 条示例提交信息（包含合法与不合法用例），逐条打印校验结果（格式如 `<信息> -> 合法` 或 `<信息> -> 不合法`）。",
+    "answer": "```java\npublic class CommitMsgValidator {\n    private static final String[] VALID_PREFIXES = {\n            \"feat: \", \"fix: \", \"docs: \", \"refactor: \", \"test: \"\n    };\n\n    public static boolean isValid(String message) {\n        if (message == null) {\n            return false;\n        }\n        String trimmed = message.trim();\n        for (String prefix : VALID_PREFIXES) {\n            if (trimmed.startsWith(prefix)) {\n                String desc = trimmed.substring(prefix.length()).trim();\n                return desc.length() >= 4 && desc.length() <= 50;\n            }\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        String[] samples = {\n                \"feat: 新增学生成绩统计功能\",\n                \"fix: 修复空指针异常\",\n                \"docs: 更新README说明\",\n                \"update: 修改代码\",\n                \"fix: bug\"\n        };\n        for (String msg : samples) {\n            System.out.println(msg + \" -> \" + (isValid(msg) ? \"合法\" : \"不合法\"));\n        }\n    }\n}\n```",
+    "explanation": "通过前缀白名单与描述长度范围校验，可以快速检查提交信息是否符合约定式提交（Conventional Commits）的基础规范。",
+    "defaultScore": 10,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
+  },
+  {
+    "type": "PROGRAMMING",
+    "chapter": "第14章 AI辅助编程与Git",
+    "difficulty": "EASY",
+    "content": "规范的 Git 提交信息可以用于自动生成版本发布变更日志（Changelog）。请编写一个简易变更日志生成器类 `SimpleChangelogTool`，具体要求如下：\n1. 提供静态方法 `String generate(String version, String[] commits)`，接收版本号和提交信息数组。\n2. 遍历 `commits` 数组（需兼容 `commits` 为 `null` 或元素为 `null` 的情况），按前缀分别归类提取描述文本：\n   - 以 `feat: ` 开头归入“新功能 (feat)”分组；\n   - 以 `fix: ` 开头归入“问题修复 (fix)”分组；\n   - 以 `docs: ` 开头归入“文档更新 (docs)”分组；\n   - 其他前缀或格式不合法的提交记录直接忽略。\n3. 输出 Markdown 格式字符串：首行为 `## <version>`，随后依次输出非空分组（分组标题为 `### <分组名>`，每条记录以 `- <描述>` 单独占一行）。\n4. 编写 `main` 方法，传入包含 `feat:`、`fix:`、`docs:` 以及其他忽略项的 6 条示例提交记录，生成 `v1.0.0` 的变更日志并打印输出。",
+    "answer": "```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class SimpleChangelogTool {\n    public static String generate(String version, String[] commits) {\n        List<String> feats = new ArrayList<>();\n        List<String> fixes = new ArrayList<>();\n        List<String> docs = new ArrayList<>();\n\n        if (commits != null) {\n            for (String commit : commits) {\n                if (commit == null) {\n                    continue;\n                }\n                String trimmed = commit.trim();\n                if (trimmed.startsWith(\"feat: \")) {\n                    String desc = trimmed.substring(\"feat: \".length()).trim();\n                    if (!desc.isEmpty()) {\n                        feats.add(desc);\n                    }\n                } else if (trimmed.startsWith(\"fix: \")) {\n                    String desc = trimmed.substring(\"fix: \".length()).trim();\n                    if (!desc.isEmpty()) {\n                        fixes.add(desc);\n                    }\n                } else if (trimmed.startsWith(\"docs: \")) {\n                    String desc = trimmed.substring(\"docs: \".length()).trim();\n                    if (!desc.isEmpty()) {\n                        docs.add(desc);\n                    }\n                }\n            }\n        }\n\n        StringBuilder sb = new StringBuilder();\n        sb.append(\"## \").append(version).append(\"\\n\");\n        appendSection(sb, \"新功能 (feat)\", feats);\n        appendSection(sb, \"问题修复 (fix)\", fixes);\n        appendSection(sb, \"文档更新 (docs)\", docs);\n        return sb.toString().trim();\n    }\n\n    private static void appendSection(StringBuilder sb, String title, List<String> items) {\n        if (items.isEmpty()) {\n            return;\n        }\n        sb.append(\"\\n### \").append(title).append(\"\\n\");\n        for (String item : items) {\n            sb.append(\"- \").append(item).append(\"\\n\");\n        }\n    }\n\n    public static void main(String[] args) {\n        String[] commits = {\n                \"feat: 添加用户登录校验\",\n                \"fix: 修复数组越界问题\",\n                \"docs: 补充项目启动命令\",\n                \"chore: 调整缩进格式\",\n                \"feat: 支持导出成绩单\",\n                \"invalid commit message\"\n        };\n        System.out.println(generate(\"v1.0.0\", commits));\n    }\n}\n```",
+    "explanation": "按约定式提交前缀对提交日志分类，再通过辅助方法统一拼装非空 Markdown 分组，是自动化生成发布日志的常见实现方式。",
+    "defaultScore": 15,
+    "source": "AI生成依据学生材料",
+    "projectPath": null,
+    "answerProjectPath": null
   }
 ]

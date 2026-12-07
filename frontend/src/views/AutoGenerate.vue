@@ -142,17 +142,30 @@
         <div>
           <el-switch
             v-model="form.specificProgrammingChapters"
-            active-text="分别指定每一道编程题的章节"
+            active-text="分别指定每一道编程题的章节与分值"
             style="--el-switch-on-color: #6dd49e;"
           />
-          <div style="margin-top:8px;color:#999;font-size:12px">开启后，可以为每一道编程题单独指定出题章节。</div>
+          <div style="margin-top:8px;color:#999;font-size:12px">开启后，可以为每一道编程题单独指定出题章节与分值（输入每题分值时以输入为准，留空则沿用统一或默认分值）。</div>
           
           <div v-if="form.specificProgrammingChapters && form.programmingCount > 0" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
-            <div v-for="i in form.programmingCount" :key="i" style="display: flex; align-items: center; gap: 12px;">
+            <div v-for="i in form.programmingCount" :key="i" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
               <span style="color:#bbb;font-size:14px;width:70px">第 {{ i }} 题:</span>
-              <el-select v-model="form.programmingQuestionChapters[i-1]" placeholder="选择章节" size="small" style="width: 150px">
+              <el-select v-model="form.programmingQuestionChapters[i-1]" placeholder="选择章节" size="small" style="width: 180px">
                 <el-option v-for="c in chapters" :key="c.id" :label="c.name" :value="c.name" />
               </el-select>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <el-input-number
+                  v-model="form.programmingQuestionScores[i-1]"
+                  :min="1"
+                  :max="100"
+                  :precision="0"
+                  :controls="false"
+                  size="small"
+                  placeholder="默认"
+                  style="width: 76px;"
+                />
+                <span style="color:#999;font-size:13px;">分</span>
+              </div>
             </div>
           </div>
         </div>
@@ -236,6 +249,7 @@ import { paperApi, questionApi, paperTemplateApi } from '../api'
 import { ElMessage } from 'element-plus'
 import PaperViewer from '../components/PaperViewer.vue'
 import TemplateManagerDialog from '../components/TemplateManagerDialog.vue'
+import { calcPaperTotalScore } from '../utils/paperScore'
 
 const chapters = ref([])
 const templates = ref([])
@@ -272,7 +286,7 @@ const form = reactive({
   fillBlankScore: 2, shortAnswerScore: 10, codeReadingScore: 5, programmingScore: undefined,
   chapters: [], maxChapter: 7, easyPercent: 30, mediumPercent: 50, hardPercent: 20,
   textbookPercent: 80, networkPercent: 20, mustIncludeProject: true,
-  specificProgrammingChapters: true, programmingQuestionChapters: []
+  specificProgrammingChapters: true, programmingQuestionChapters: [], programmingQuestionScores: []
 })
 
 watch(() => form.programmingCount, (newVal) => {
@@ -290,6 +304,15 @@ watch(() => form.programmingCount, (newVal) => {
     }
   } else if (newVal < currentLength) {
     form.programmingQuestionChapters.splice(newVal);
+  }
+
+  const currentScoreLength = form.programmingQuestionScores.length;
+  if (newVal > currentScoreLength) {
+    for (let i = currentScoreLength; i < newVal; i++) {
+      form.programmingQuestionScores.push(undefined);
+    }
+  } else if (newVal < currentScoreLength) {
+    form.programmingQuestionScores.splice(newVal);
   }
   
   // 如果从3题切换到4题，且第3题原本是第7章，自动改为第4章
@@ -311,25 +334,7 @@ watch(() => form.programmingCount, (newVal) => {
 const onTextbookChange = (val) => { form.networkPercent = Math.max(0, 100 - val) }
 const onNetworkChange = (val) => { form.textbookPercent = Math.max(0, 100 - val) }
 
-const currentTotalScore = computed(() => {
-  const pCount = form.programmingCount || 0;
-  let programmingScore = 0;
-  if (form.programmingScore) {
-    programmingScore = pCount * form.programmingScore;
-  } else {
-    if (pCount === 1) programmingScore = 20;
-    else if (pCount === 2) programmingScore = 30;
-    else if (pCount >= 3) programmingScore = 40 + (pCount - 2) * 10;
-  }
-
-  return (form.singleChoiceCount || 0) * (form.singleChoiceScore || 0) +
-         (form.multipleChoiceCount || 0) * (form.multipleChoiceScore || 0) +
-         (form.trueFalseCount || 0) * (form.trueFalseScore || 0) +
-         (form.fillBlankCount || 0) * (form.fillBlankScore || 0) +
-         (form.shortAnswerCount || 0) * (form.shortAnswerScore || 0) +
-         (form.codeReadingCount || 0) * (form.codeReadingScore || 0) +
-         programmingScore;
-})
+const currentTotalScore = computed(() => calcPaperTotalScore(form))
 
 const checkAll = ref(false)
 const isIndeterminate = computed(() => {
@@ -345,6 +350,17 @@ const handleChapterChange = (val) => {
 
 
 
+const normalizeProgrammingQuestionScores = () => {
+  const pCount = form.programmingCount || 0
+  return Array.from({ length: pCount }, (_, idx) => {
+    const val = form.programmingQuestionScores[idx]
+    const num = Number(val)
+    return val !== null && val !== undefined && val !== '' && Number.isFinite(num) && num > 0
+      ? Math.round(num)
+      : null
+  })
+}
+
 /** 组卷预览 (不保存) */
 const generate = async () => {
   if (!form.title) { ElMessage.warning('请输入试卷标题'); return }
@@ -353,10 +369,12 @@ const generate = async () => {
   try {
     const normalizedChapters = form.chapters.map(c => (typeof c === 'string' ? c : c?.name)).filter(Boolean)
     const normalizedProgChapters = form.programmingQuestionChapters.map(c => (typeof c === 'string' ? c : c?.name)).filter(Boolean)
+    const normalizedProgScores = form.specificProgrammingChapters ? normalizeProgrammingQuestionScores() : null
     const data = {
       ...form,
       chapters: normalizedChapters.length ? normalizedChapters : null,
-      programmingQuestionChapters: normalizedProgChapters
+      programmingQuestionChapters: normalizedProgChapters,
+      programmingQuestionScores: normalizedProgScores
     }
     previewData.value = (await paperApi.previewGenerate(data)).data
     ElMessage.success('组卷完成，请预览确认后点击"保存到数据库"')
@@ -467,7 +485,8 @@ const extractConfigFromForm = () => {
     networkPercent: form.networkPercent,
     mustIncludeProject: form.mustIncludeProject,
     specificProgrammingChapters: form.specificProgrammingChapters,
-    programmingQuestionChapters: normalizedProgChapters
+    programmingQuestionChapters: normalizedProgChapters,
+    programmingQuestionScores: normalizeProgrammingQuestionScores()
   }
 }
 
@@ -516,6 +535,13 @@ const applyTemplate = async (template, silent = false) => {
       incomingProgChapters.push(chapters.value[0]?.name || '')
     }
     form.programmingQuestionChapters = incomingProgChapters.slice(0, pCount)
+
+    const incomingProgScores = Array.isArray(cfg.programmingQuestionScores) ? cfg.programmingQuestionScores : []
+    form.programmingQuestionScores = Array.from({ length: pCount }, (_, idx) => {
+      const val = incomingProgScores[idx]
+      const num = Number(val)
+      return val !== null && val !== undefined && val !== '' && Number.isFinite(num) && num > 0 ? num : undefined
+    })
 
     await nextTick()
     if (!silent) {

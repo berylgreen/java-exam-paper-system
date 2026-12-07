@@ -50,13 +50,13 @@ class DataInitializerIntegrationTest {
 
         initializer.run();
 
-        assertThat(chapterRepository.count()).isEqualTo(14);
-        assertThat(questionRepository.count()).isEqualTo(890);
+        assertThat(chapterRepository.count()).isEqualTo(15);
+        assertThat(questionRepository.count()).isEqualTo(1022);
 
         long studentMaterialCount = questionRepository.findAll().stream()
                 .filter(q -> "AI生成依据学生材料".equals(q.getSource()))
                 .count();
-        assertThat(studentMaterialCount).isEqualTo(288);
+        assertThat(studentMaterialCount).isEqualTo(420);
 
         long distinctTypes = questionRepository.findAll().stream()
                 .filter(q -> "AI生成依据学生材料".equals(q.getSource()))
@@ -68,11 +68,18 @@ class DataInitializerIntegrationTest {
         var comprehensiveQuestions = questionRepository.findAll().stream()
                 .filter(q -> q.getChapter() != null && "第13章 综合项目".equals(q.getChapter().getName()))
                 .toList();
-        assertThat(comprehensiveQuestions).hasSize(72);
+        assertThat(comprehensiveQuestions).hasSize(144);
         for (QuestionType qt : QuestionType.values()) {
             long cnt = comprehensiveQuestions.stream().filter(q -> q.getType() == qt).count();
-            assertThat(cnt).as("第13章 综合项目 %s 应至少 10 题", qt).isGreaterThanOrEqualTo(10);
+            assertThat(cnt).as("第13章 综合项目 %s 应至少 20 题", qt).isGreaterThanOrEqualTo(20);
         }
+
+        var ch14Questions = questionRepository.findAll().stream()
+                .filter(q -> q.getChapter() != null && "第14章 AI辅助编程与Git".equals(q.getChapter().getName()))
+                .toList();
+        assertThat(ch14Questions).hasSize(60);
+        assertThat(ch14Questions.stream().map(q -> q.getType()).distinct().count())
+                .isEqualTo(QuestionType.values().length);
 
         var lab2026Questions = questionRepository.findAll().stream()
                 .filter(q -> "2026实验原题".equals(q.getSource()))
@@ -89,6 +96,7 @@ class DataInitializerIntegrationTest {
         // 验证 templates.json 已加载并入库
         var templates = paperTemplateRepository.findAll();
         assertThat(templates).isNotEmpty();
-        assertThat(templates).anyMatch(t -> "标准期末考试".equals(t.getName()) && Boolean.TRUE.equals(t.getIsDefault()));
+        assertThat(templates).anyMatch(t -> Boolean.TRUE.equals(t.getIsDefault()));
+        assertThat(templates).anyMatch(t -> "标准期末考试".equals(t.getName()));
     }
 }

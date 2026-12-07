@@ -100,4 +100,8 @@ public class PaperTemplateConfigDTO {
     /** 每道编程题对应的章节列表 */
     @Builder.Default
     private List<String> programmingQuestionChapters = new ArrayList<>();
+
+    /** 每道编程题对应的自定义分值列表（元素为 null 表示沿用默认/动态分值） */
+    @Builder.Default
+    private List<Integer> programmingQuestionScores = new ArrayList<>();
 }

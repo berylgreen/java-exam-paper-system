@@ -65,6 +65,9 @@ public class AutoGenerateRequest {
     /** 每一道编程题对应的章节列表 (长度应等于 programmingCount) */
     private List<String> programmingQuestionChapters;
 
+    /** 每一道编程题对应的自定义分值列表 (元素为空或 <=0 时回退统一/默认分值) */
+    private List<Integer> programmingQuestionScores;
+
     /** 难度比例: 简单/中等/困难 (百分比，总和应为100) */
     private Integer easyPercent = 30;
     private Integer mediumPercent = 50;
