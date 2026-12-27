@@ -8,10 +8,10 @@
       "singleChoiceCount" : 15,
       "multipleChoiceCount" : 0,
       "trueFalseCount" : 0,
-      "fillBlankCount" : 0,
+      "fillBlankCount" : 5,
       "shortAnswerCount" : 0,
       "codeReadingCount" : 2,
-      "programmingCount" : 3,
+      "programmingCount" : 2,
       "singleChoiceScore" : 2,
       "multipleChoiceScore" : 4,
       "trueFalseScore" : 2,
@@ -40,13 +40,11 @@
       "specificProgrammingChapters" : true,
       "programmingQuestionChapters" : [
         "第8章 输入输出流",
-        "第9章 图形用户界面",
-        "第10章 多线程"
+        "第9章 图形用户界面"
       ],
       "programmingQuestionScores" : [
-        null,
-        null,
-        null
+        20,
+        30
       ]
     }
   },

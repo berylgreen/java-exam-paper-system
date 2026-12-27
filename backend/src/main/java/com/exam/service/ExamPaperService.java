@@ -38,6 +38,7 @@ public class ExamPaperService {
     private final QuestionRepository questionRepository;
     private final QuestionService questionService;
     private final GradingRubricAiService gradingRubricAiService;
+    private final LibreOfficePdfConverter libreOfficePdfConverter;
 
     /** 获取所有试卷 (不含题目详情) */
     @Transactional(readOnly = true)
@@ -431,14 +432,14 @@ public class ExamPaperService {
         boolean exportPdf = types != null && types.contains("pdf");
         boolean exportDocx = types != null && types.contains("docx");
 
-        byte[] originalPdfBytes = null;
-        if (exportPdf) {
-            originalPdfBytes = generatePdfBytes(paper, false, projectPaths);
+        byte[] originalWordBytes = null;
+        if (exportDocx || exportPdf) {
+            originalWordBytes = generateWordBytes(paper, false, projectPaths);
         }
 
-        byte[] originalWordBytes = null;
-        if (exportDocx) {
-            originalWordBytes = generateWordBytes(paper, false, projectPaths);
+        byte[] originalPdfBytes = null;
+        if (exportPdf) {
+            originalPdfBytes = libreOfficePdfConverter.convertDocxToPdf(originalWordBytes);
         }
 
         byte[] answerSheetBytes = null;
@@ -514,6 +515,12 @@ public class ExamPaperService {
                     System.err.println("导出评分标准失败: " + e.getMessage());
                 }
             }
+            byte[] answerWordBytes = null;
+            if (withAnswer && (exportDocx || exportPdf)) {
+                Set<String> dummyPaths = new HashSet<>();
+                answerWordBytes = generateWordBytes(paper, true, dummyPaths);
+            }
+
             if (exportPdf) {
                 java.util.zip.ZipEntry pdfEntry = new java.util.zip.ZipEntry(paper.getTitle() + ".pdf");
                 zos.putNextEntry(pdfEntry);
@@ -521,8 +528,7 @@ public class ExamPaperService {
                 zos.closeEntry();
                 
                 if (withAnswer) {
-                    Set<String> dummyPaths = new HashSet<>();
-                    byte[] answerPdfBytes = generatePdfBytes(paper, true, dummyPaths);
+                    byte[] answerPdfBytes = libreOfficePdfConverter.convertDocxToPdf(answerWordBytes);
                     java.util.zip.ZipEntry answerPdfEntry = new java.util.zip.ZipEntry(paper.getTitle() + "_答案版.pdf");
                     zos.putNextEntry(answerPdfEntry);
                     zos.write(answerPdfBytes);
@@ -537,8 +543,6 @@ public class ExamPaperService {
                 zos.closeEntry();
                 
                 if (withAnswer) {
-                    Set<String> dummyPaths = new HashSet<>();
-                    byte[] answerWordBytes = generateWordBytes(paper, true, dummyPaths);
                     java.util.zip.ZipEntry answerDocxEntry = new java.util.zip.ZipEntry(paper.getTitle() + "_答案版.docx");
                     zos.putNextEntry(answerDocxEntry);
                     zos.write(answerWordBytes);
@@ -1034,30 +1038,7 @@ public class ExamPaperService {
 
     private byte[] generatePdfBytes(PaperDTO paper, boolean withAnswer, Set<String> projectPaths) throws IOException {
         byte[] wordBytes = generateWordBytes(paper, withAnswer, projectPaths);
-        java.io.File tempDocx = java.io.File.createTempFile("exam-", ".docx");
-        try {
-            java.nio.file.Files.write(tempDocx.toPath(), wordBytes);
-            ProcessBuilder pb = new ProcessBuilder(
-                    "libreoffice", "--headless", "--convert-to", "pdf",
-                    tempDocx.getAbsolutePath(), "--outdir", tempDocx.getParent()
-            );
-            Process process = pb.start();
-            process.waitFor();
-            
-            String pdfFileName = tempDocx.getName().replace(".docx", ".pdf");
-            java.io.File tempPdf = new java.io.File(tempDocx.getParent(), pdfFileName);
-            if (!tempPdf.exists()) {
-                throw new IOException("PDF conversion failed: output file not found");
-            }
-            byte[] pdfBytes = java.nio.file.Files.readAllBytes(tempPdf.toPath());
-            tempPdf.delete();
-            return pdfBytes;
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new IOException("PDF conversion interrupted", e);
-        } finally {
-            tempDocx.delete();
-        }
+        return libreOfficePdfConverter.convertDocxToPdf(wordBytes);
     }
 
     // ========== 自动组卷辅助方法 ==========
