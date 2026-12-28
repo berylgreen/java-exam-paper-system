@@ -11,6 +11,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class AiProperties {
     private String baseUrl;
     private String apiKey;
-    private String model = "gpt-5.4";
+    private String model = "gpt-5.6-terra";
     private long timeout = 60000;
 }

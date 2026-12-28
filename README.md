@@ -30,6 +30,7 @@
 ```
 
 > **说明**：
+>
 > - **PowerShell**：必须带 `.\` 前缀（如 `.\server.bat start`）。
 > - **CMD (命令提示符)**：可直接运行 `server.bat start`。
 > - 脚本会自动检测 JDK (17+)、Maven 及 Node.js/npm 环境。
@@ -83,14 +84,14 @@ npm run dev
 
 ## API 端点
 
-| 方法 | 路径 | 说明 |
-|---|---|---|
-| GET | `/api/questions?type=&chapter=&difficulty=&page=0&size=20` | 题库查询 |
-| POST | `/api/questions` | 新增题目 |
-| GET | `/api/papers` | 试卷列表 |
-| GET | `/api/papers/{id}` | 试卷详情 |
-| POST | `/api/papers/auto-generate` | 自动组卷 |
-| GET | `/api/papers/{id}/export` | 导出Word |
+| 方法 | 路径                                                         | 说明     |
+| ---- | ------------------------------------------------------------ | -------- |
+| GET  | `/api/questions?type=&chapter=&difficulty=&page=0&size=20` | 题库查询 |
+| POST | `/api/questions`                                           | 新增题目 |
+| GET  | `/api/papers`                                              | 试卷列表 |
+| GET  | `/api/papers/{id}`                                         | 试卷详情 |
+| POST | `/api/papers/auto-generate`                                | 自动组卷 |
+| GET  | `/api/papers/{id}/export`                                  | 导出Word |
 
 ## 数据库
 
