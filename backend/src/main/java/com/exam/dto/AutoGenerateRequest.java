@@ -1,5 +1,6 @@
 package com.exam.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 import java.util.List;
 
@@ -7,6 +8,7 @@ import java.util.List;
  * 自动组卷请求 DTO
  */
 @Data
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class AutoGenerateRequest {
     /** 试卷标题 */
     private String title;
@@ -27,13 +29,10 @@ public class AutoGenerateRequest {
     private Integer fillBlankCount = 5;
 
     /** 简答题数量 */
-    private Integer shortAnswerCount = 0;
+    private Integer shortAnswerCount = 2;
 
     /** 编程题数量 */
     private Integer programmingCount = 3;
-
-    /** 程序分析题数量 */
-    private Integer codeReadingCount = 1;
 
     /** 单选题每题分值 */
     private Integer singleChoiceScore;
@@ -49,9 +48,6 @@ public class AutoGenerateRequest {
 
     /** 简答题每题分值 */
     private Integer shortAnswerScore;
-
-    /** 程序分析题每题分值 */
-    private Integer codeReadingScore;
 
     /** 编程题每题分值（如果统一设置） */
     private Integer programmingScore;

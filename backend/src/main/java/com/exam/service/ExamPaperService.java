@@ -120,8 +120,7 @@ public class ExamPaperService {
                 (req.getTrueFalseCount() != null ? req.getTrueFalseCount() : 0) +
                 (req.getFillBlankCount() != null ? req.getFillBlankCount() : 0) +
                 (req.getShortAnswerCount() != null ? req.getShortAnswerCount() : 0) +
-                (req.getProgrammingCount() != null ? req.getProgrammingCount() : 0) +
-                (req.getCodeReadingCount() != null ? req.getCodeReadingCount() : 0);
+                (req.getProgrammingCount() != null ? req.getProgrammingCount() : 0);
 
         // 按题型依次抽取
         order = pickQuestions(selectedQuestions, QuestionType.SINGLE_CHOICE,
@@ -133,10 +132,7 @@ public class ExamPaperService {
         order = pickQuestions(selectedQuestions, QuestionType.FILL_BLANK,
                 req.getFillBlankCount(), req.getFillBlankScore(), 2, req, order, totalCount);
         order = pickQuestions(selectedQuestions, QuestionType.SHORT_ANSWER,
-                req.getShortAnswerCount(), req.getShortAnswerScore(), 10, req, order, totalCount);
-        // 为了确保项目题在最后抽出，先处理阅读题，再处理程序设计题
-        order = pickQuestions(selectedQuestions, QuestionType.CODE_READING,
-                req.getCodeReadingCount(), req.getCodeReadingScore(), 5, req, order, totalCount);
+                req.getShortAnswerCount(), req.getShortAnswerScore(), 5, req, order, totalCount);
         order = pickProgrammingQuestions(selectedQuestions, req.getProgrammingCount(), req, order, totalCount);
 
         // 计算总分
@@ -182,8 +178,7 @@ public class ExamPaperService {
                 (req.getTrueFalseCount() != null ? req.getTrueFalseCount() : 0) +
                 (req.getFillBlankCount() != null ? req.getFillBlankCount() : 0) +
                 (req.getShortAnswerCount() != null ? req.getShortAnswerCount() : 0) +
-                (req.getProgrammingCount() != null ? req.getProgrammingCount() : 0) +
-                (req.getCodeReadingCount() != null ? req.getCodeReadingCount() : 0);
+                (req.getProgrammingCount() != null ? req.getProgrammingCount() : 0);
 
         // 按题型依次抽取
         order = pickQuestions(selectedQuestions, QuestionType.SINGLE_CHOICE,
@@ -195,9 +190,7 @@ public class ExamPaperService {
         order = pickQuestions(selectedQuestions, QuestionType.FILL_BLANK,
                 req.getFillBlankCount(), req.getFillBlankScore(), 2, req, order, totalCount);
         order = pickQuestions(selectedQuestions, QuestionType.SHORT_ANSWER,
-                req.getShortAnswerCount(), req.getShortAnswerScore(), 10, req, order, totalCount);
-        order = pickQuestions(selectedQuestions, QuestionType.CODE_READING,
-                req.getCodeReadingCount(), req.getCodeReadingScore(), 5, req, order, totalCount);
+                req.getShortAnswerCount(), req.getShortAnswerScore(), 5, req, order, totalCount);
         order = pickProgrammingQuestions(selectedQuestions, req.getProgrammingCount(), req, order, totalCount);
 
         // 计算总分
@@ -731,7 +724,7 @@ public class ExamPaperService {
                 QuestionType[] typeOrder = {
                     QuestionType.SINGLE_CHOICE, QuestionType.MULTIPLE_CHOICE,
                     QuestionType.TRUE_FALSE, QuestionType.FILL_BLANK,
-                    QuestionType.SHORT_ANSWER, QuestionType.CODE_READING, QuestionType.PROGRAMMING
+                    QuestionType.SHORT_ANSWER, QuestionType.PROGRAMMING
                 };
                 Map<QuestionType, List<PaperDTO.PaperQuestionDTO>> grouped = paper.getQuestions().stream()
                         .collect(Collectors.groupingBy(
@@ -751,9 +744,7 @@ public class ExamPaperService {
                 for (QuestionType type : activeSections) {
                     List<PaperDTO.PaperQuestionDTO> questions = grouped.get(type);
                     int sectionScore = questions.stream().mapToInt(PaperDTO.PaperQuestionDTO::getScore).sum();
-                    String typeLabel = type == QuestionType.CODE_READING
-                            ? type.getLabel() + " （需要写出分析过程）"
-                            : type.getLabel();
+                    String typeLabel = type.getLabel();
 
                     // -- 1. 生成独立悬浮得分/评卷人小表格 --
                     if (scoreBoxCtTbl != null) {
@@ -835,7 +826,6 @@ public class ExamPaperService {
                             generateFillBlankAnswerArea(doc, questions, withAnswer);
                             break;
                         case SHORT_ANSWER:
-                        case CODE_READING:
                             generateWrittenAnswerArea(doc, questions, false, withAnswer);
                             break;
                         case PROGRAMMING:
@@ -944,7 +934,7 @@ public class ExamPaperService {
         doc.createParagraph(); // 留空
     }
 
-    /** 简答/程序分析/编程题答题区 */
+    /** 简答/编程题答题区 */
     private void generateWrittenAnswerArea(XWPFDocument doc, List<PaperDTO.PaperQuestionDTO> questions, boolean isProgramming, boolean withAnswer) {
         for (int i = 0; i < questions.size(); i++) {
             PaperDTO.PaperQuestionDTO pq = questions.get(i);
@@ -952,7 +942,7 @@ public class ExamPaperService {
             // 题号和分值
             XWPFParagraph qPara = doc.createParagraph();
             
-            // 给所有主观题小题（简答、程序分析、编程题）加上大纲级别1（对应标题2）
+            // 给所有主观题小题（简答、编程题）加上大纲级别1（对应标题2）
             if (qPara.getCTP().getPPr() == null) qPara.getCTP().addNewPPr();
             qPara.getCTP().getPPr().addNewOutlineLvl().setVal(java.math.BigInteger.valueOf(1));
 
@@ -1013,21 +1003,19 @@ public class ExamPaperService {
                         ansRun.setBold(true);
                         renderMarkdownBlocksToWord(doc, ansPara, ans, "FF0000");
                     }
-                    if (pq.getQuestion().getType() == QuestionType.CODE_READING) {
-                        String exp = pq.getQuestion().getExplanation();
-                        if (exp != null && !exp.trim().isEmpty()) {
-                            XWPFParagraph expPara = doc.createParagraph();
-                            XWPFRun expRun = expPara.createRun();
-                            expRun.setColor("0000FF"); // 蓝色
-                            expRun.setBold(true);
-                            expRun.setFontFamily("宋体");
-                            expRun.setFontSize(10.5);
-                            expRun.setText("【解析】：");
-                            renderMarkdownBlocksToWord(doc, expPara, exp, "0000FF");
-                        }
+                    String exp = pq.getQuestion().getExplanation();
+                    if (exp != null && !exp.trim().isEmpty()) {
+                        XWPFParagraph expPara = doc.createParagraph();
+                        XWPFRun expRun = expPara.createRun();
+                        expRun.setColor("0000FF"); // 蓝色
+                        expRun.setBold(true);
+                        expRun.setFontFamily("宋体");
+                        expRun.setFontSize(10.5);
+                        expRun.setText("【解析】：");
+                        renderMarkdownBlocksToWord(doc, expPara, exp, "0000FF");
                     }
                 } else {
-                    // 简答/程序分析：留8行空白
+                    // 简答题：留8行空白
                     for (int k = 0; k < 8; k++) {
                         doc.createParagraph();
                     }
@@ -1533,7 +1521,7 @@ public class ExamPaperService {
             QuestionType[] typeOrder = {
                 QuestionType.SINGLE_CHOICE, QuestionType.MULTIPLE_CHOICE,
                 QuestionType.TRUE_FALSE, QuestionType.FILL_BLANK,
-                QuestionType.SHORT_ANSWER, QuestionType.CODE_READING, QuestionType.PROGRAMMING
+                QuestionType.SHORT_ANSWER, QuestionType.PROGRAMMING
             };
 
             for (QuestionType type : typeOrder) {
@@ -1544,7 +1532,7 @@ public class ExamPaperService {
                 int sectionScore = questions.stream().mapToInt(PaperDTO.PaperQuestionDTO::getScore).sum();
                 XWPFParagraph sectionPara = doc.createParagraph();
                 XWPFRun sectionRun = sectionPara.createRun();
-                String typeLabel = type == QuestionType.CODE_READING ? type.getLabel() + " （需要写出分析过程）" : type.getLabel();
+                String typeLabel = type.getLabel();
                 sectionRun.setText(String.format("%s、%s（共%d题，共%d分）",
                         sectionIdx < sectionNums.length ? sectionNums[sectionIdx] : String.valueOf(sectionIdx + 1),
                         typeLabel, questions.size(), sectionScore));
@@ -1672,7 +1660,7 @@ public class ExamPaperService {
                         }
                         // doc.createParagraph().createRun().setText("");
                     } else {
-                        if (type == QuestionType.SHORT_ANSWER || type == QuestionType.CODE_READING || type == QuestionType.PROGRAMMING) {
+                        if (type == QuestionType.SHORT_ANSWER || type == QuestionType.PROGRAMMING) {
                             for (int i = 0; i < 0; i++) {
                                 doc.createParagraph().createRun().setText("");
                             }

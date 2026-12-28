@@ -84,7 +84,6 @@ public class ExamPaperServiceTest {
         request.setTrueFalseCount(0);
         request.setFillBlankCount(0);
         request.setShortAnswerCount(0);
-        request.setCodeReadingCount(0);
         request.setProgrammingCount(1);
         request.setEasyPercent(50);
         request.setMediumPercent(50);
@@ -156,7 +155,6 @@ public class ExamPaperServiceTest {
         request.setTrueFalseCount(0);
         request.setFillBlankCount(0);
         request.setShortAnswerCount(0);
-        request.setCodeReadingCount(0);
         request.setProgrammingCount(3);
         request.setProgrammingScore(15); // 统一分值应被单题自定义分值覆盖
         request.setMustIncludeProject(false);
@@ -208,7 +206,6 @@ public class ExamPaperServiceTest {
         request.setTrueFalseCount(0);
         request.setFillBlankCount(0);
         request.setShortAnswerCount(0);
-        request.setCodeReadingCount(0);
         request.setProgrammingCount(3);
         request.setProgrammingScore(null);
         request.setMustIncludeProject(false);

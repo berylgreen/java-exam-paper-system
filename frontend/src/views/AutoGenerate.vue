@@ -86,10 +86,6 @@
           <el-input-number v-model="form.shortAnswerCount" :min="0" :max="10" size="small"/>
         </div>
         <div class="config-item">
-          <label style="display:flex; align-items:center;">程序分析题数量 <span style="color:#888;font-size:12px;margin-left:4px;display:flex;align-items:center;">(<el-input-number v-model="form.codeReadingScore" :min="1" :max="100" size="small" :controls="false" style="width: 45px; margin: 0 4px;"/>分/题)</span></label>
-          <el-input-number v-model="form.codeReadingCount" :min="0" :max="5" size="small"/>
-        </div>
-        <div class="config-item">
           <label style="display:flex; align-items:center;">编程题数量 <span style="color:#888;font-size:12px;margin-left:4px;display:flex;align-items:center;">(<el-input-number v-model="form.programmingScore" :min="1" :max="100" size="small" :controls="false" style="width: 45px; margin: 0 4px;" placeholder="动态"/>分/题)</span></label>
           <el-input-number v-model="form.programmingCount" :min="0" :max="5" size="small"/>
         </div>
@@ -281,9 +277,9 @@ const generateDefaultTitle = () => {
 const form = reactive({
   title: generateDefaultTitle(), durationMinutes: 120,
   singleChoiceCount: 15, multipleChoiceCount: 0, trueFalseCount: 0,
-  fillBlankCount: 5, shortAnswerCount: 0, codeReadingCount: 2, programmingCount: 3,
+  fillBlankCount: 5, shortAnswerCount: 2, programmingCount: 3,
   singleChoiceScore: 2, multipleChoiceScore: 4, trueFalseScore: 2,
-  fillBlankScore: 2, shortAnswerScore: 10, codeReadingScore: 5, programmingScore: undefined,
+  fillBlankScore: 2, shortAnswerScore: 5, programmingScore: undefined,
   chapters: [], maxChapter: 7, easyPercent: 30, mediumPercent: 50, hardPercent: 20,
   textbookPercent: 80, networkPercent: 20, mustIncludeProject: true,
   specificProgrammingChapters: true, programmingQuestionChapters: [], programmingQuestionScores: []
@@ -467,14 +463,12 @@ const extractConfigFromForm = () => {
     trueFalseCount: form.trueFalseCount,
     fillBlankCount: form.fillBlankCount,
     shortAnswerCount: form.shortAnswerCount,
-    codeReadingCount: form.codeReadingCount,
     programmingCount: form.programmingCount,
     singleChoiceScore: form.singleChoiceScore,
     multipleChoiceScore: form.multipleChoiceScore,
     trueFalseScore: form.trueFalseScore,
     fillBlankScore: form.fillBlankScore,
     shortAnswerScore: form.shortAnswerScore,
-    codeReadingScore: form.codeReadingScore,
     programmingScore: form.programmingScore ?? null,
     maxChapter: form.maxChapter,
     chapters: normalizedChapters,
@@ -502,15 +496,13 @@ const applyTemplate = async (template, silent = false) => {
     form.trueFalseCount = cfg.trueFalseCount ?? 0
     form.fillBlankCount = cfg.fillBlankCount ?? 0
     form.shortAnswerCount = cfg.shortAnswerCount ?? 0
-    form.codeReadingCount = cfg.codeReadingCount ?? 0
     form.programmingCount = cfg.programmingCount ?? 0
 
     form.singleChoiceScore = cfg.singleChoiceScore ?? 2
     form.multipleChoiceScore = cfg.multipleChoiceScore ?? 4
     form.trueFalseScore = cfg.trueFalseScore ?? 2
     form.fillBlankScore = cfg.fillBlankScore ?? 2
-    form.shortAnswerScore = cfg.shortAnswerScore ?? 10
-    form.codeReadingScore = cfg.codeReadingScore ?? 5
+    form.shortAnswerScore = cfg.shortAnswerScore ?? 5
     form.programmingScore = cfg.programmingScore ?? undefined
 
     form.maxChapter = cfg.maxChapter ?? 7

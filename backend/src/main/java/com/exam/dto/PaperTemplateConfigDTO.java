@@ -1,5 +1,6 @@
 package com.exam.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,6 +16,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class PaperTemplateConfigDTO {
 
     /** 考试时长 (分钟) */
@@ -35,10 +37,7 @@ public class PaperTemplateConfigDTO {
     private Integer fillBlankCount = 5;
 
     @Builder.Default
-    private Integer shortAnswerCount = 0;
-
-    @Builder.Default
-    private Integer codeReadingCount = 2;
+    private Integer shortAnswerCount = 2;
 
     @Builder.Default
     private Integer programmingCount = 3;
@@ -57,10 +56,7 @@ public class PaperTemplateConfigDTO {
     private Integer fillBlankScore = 2;
 
     @Builder.Default
-    private Integer shortAnswerScore = 10;
-
-    @Builder.Default
-    private Integer codeReadingScore = 5;
+    private Integer shortAnswerScore = 5;
 
     private Integer programmingScore;
 

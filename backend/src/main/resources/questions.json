@@ -2916,7 +2916,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "MEDIUM",
     "content": "阅读以下代码片段：\n```java\nString s1 = new String(\"Hello\");\nString s2 = \"Hello\";\nString s3 = new String(\"Hello\");\n```\n如果在此段代码执行前常量池中没有任何字符串，这段代码执行完毕后，在**堆内存（不包含常量池）**中一共新建了多少个String对象？",
@@ -2928,7 +2928,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "HARD",
     "content": "阅读以下用于求数组最大值的代码：\n```java\npublic int findMax(int[] arr) {\n    int max = 0;\n    for (int num : arr) {\n        if (num > max) {\n            max = num;\n        }\n    }\n    return max;\n}\n```\n上述代码存在一个逻辑缺陷。请给出一个会导致该方法返回错误结果的**非空数组例子**（格式示例：[-1, -2]）。",
@@ -2940,7 +2940,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "MEDIUM",
     "content": "阅读以下二分查找的实现代码：\n```java\npublic int binarySearch(int[] arr, int target) {\n    int left = 0, right = arr.length - 1;\n    while (left <= right) {\n        int mid = left + (right - left) / 2;\n        if (arr[mid] == target) return mid;\n        if (arr[mid] < target) {\n            ____ // 空白处代码\n        } else {\n            right = mid - 1;\n        }\n    }\n    return -1;\n}\n```\n请写出上述代码空白处应该填写的单行语句（注意：只需要填关键语句，不需要写分号）。",
@@ -2952,7 +2952,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第6章 常用类与异常处理",
     "difficulty": "MEDIUM",
     "content": "阅读以下代码片段：\n```java\nObject obj = Integer.valueOf(100);\nString str = (String) obj;\nSystem.out.println(str);\n```\n将这段代码放入 `main` 方法执行时，程序不会打印 `100`，而是抛出 `ClassCastException`。请回答：\n\n问题：为什么这段代码能通过编译，却在运行期抛出 `ClassCastException`？",
@@ -2965,7 +2965,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第10章 多线程",
     "difficulty": "MEDIUM",
     "content": "阅读以下多线程并发代码：\n```java\npublic class Test {\n    static int count = 0;\n    public static void main(String[] args) throws Exception {\n        Runnable task = () -> {\n            for (int i = 0; i < 10000; i++) count++;\n        };\n        Thread t1 = new Thread(task);\n        Thread t2 = new Thread(task);\n        t1.start(); t2.start();\n        t1.join(); t2.join();\n        System.out.println(\"count=\" + count);\n    }\n}\n```\n多次运行该程序时，控制台输出的 `count` 往往小于 `20000` 且结果不稳定。请回答：\n\n问题：从原子性角度分析导致 `count` 小于 `20000` 的底层原因。",
@@ -2978,7 +2978,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第4章 面向对象的特性",
     "difficulty": "HARD",
     "content": "阅读以下关于内部类的代码：\n```java\npublic class Outer {\n    private int x = 10;\n    class Inner {\n        int x = 20;\n        public void printX() {\n            int x = 30;\n            System.out.println(____); // 需要填入代码\n        }\n    }\n}\n```\n如果希望在内部类的方法打印语句中输出外部类 Outer 的成员变量 x (即精确打印出 10)，则空白处应该填写的表达式是什么？",
@@ -2990,7 +2990,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "HARD",
     "content": "阅读以下关于单向链表节点引用的代码：\n```java\nclass Node {\n    int val;\n    Node next;\n    Node(int val) { this.val = val; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Node a = new Node(1);\n        Node b = new Node(2);\n        Node c = new Node(3);\n        a.next = b;\n        b.next = c;\n        a.next = a.next.next;\n    }\n}\n```\n请结合内存引用关系回答：\n\n问题：执行完最后一行 `a.next = a.next.next;` 后，从头节点 `a` 出发遍历还能访问到节点 `b` 吗？此时 `b.next` 是否变为 `null`？",
@@ -3003,7 +3003,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "MEDIUM",
     "content": "阅读以下 Java 方法：\n```java\npublic int calculate() {\n    int result = 0;\n    for (int i = 0; i < 1000; i++) {\n        if (i % 2 == 0) {\n            continue;\n        }\n        result += i;\n    }\n    return result;\n}\n```\n请分析代码并回答：\n\n问题：如果误将代码中的 `continue;` 改成了 `break;`，该方法的返回值会变成多少？请说明原因。",
@@ -3016,7 +3016,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第4章 面向对象的特性",
     "difficulty": "HARD",
     "content": "阅读以下 Java 代码：\n```java\nclass Father {\n    public void showName() {\n        System.out.print(\"Tom\");\n    }\n}\n\nclass Son extends Father {\n    public void showName() {\n        System.out.print(\"Jerry\");\n    }\n\n    public void printName() {\n        ____;\n    }\n}\n```\n在 `Son` 类的 `printName()` 方法中，如果想调用父类中的 `showName()` 方法，空白处应填写什么？",
@@ -3136,7 +3136,7 @@
     "answerProjectPath": "project-answer/generic-box-answer"
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "MEDIUM",
     "content": "某同学试图用 `while` 循环统计 `1` 到 `30`（不含 `30`）之间所有 `4` 的倍数个数，但程序运行后陷入了死循环：\n```java\nint count = 0;\nint i = 1;\nwhile (i < 30) {\n    if (i % 4 != 0) {\n        continue;\n    }\n    count++;\n    i++;\n}\n```\n\n问题：导致程序死循环的具体原因是什么？",
@@ -3149,7 +3149,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第6章 常用类与异常处理",
     "difficulty": "HARD",
     "content": "阅读以下异常处理代码：\n```java\npublic int process() {\n    try {\n        throw new NullPointerException(\"test\");\n    } catch (RuntimeException e) {\n        return 1;\n    } finally {\n        return 2;\n    }\n}\n```\n测试发现，调用 `process()` 最终返回的是 `2` 而不是 `1`。请分析：\n\n问题：为什么 `catch` 中的 `return 1` 没有生效？如果将 `catch` 块删去，调用该方法还会抛出 `NullPointerException` 吗？",
@@ -3162,7 +3162,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "MEDIUM",
     "content": "某同学希望用 `HashSet` 按学号 `id` 对学生去重，写了如下代码，但运行后发现 `set.size()` 为 `2`（重复学号的学生未被去重）：\n```java\nimport java.util.HashSet;\nimport java.util.Set;\n\nclass Student {\n    int id;\n    String name;\n    Student(int id, String name) {\n        this.id = id;\n        this.name = name;\n    }\n}\n\npublic class TestSet {\n    public static void main(String[] args) {\n        Set<Student> set = new HashSet<>();\n        set.add(new Student(101, \"张三\"));\n        set.add(new Student(101, \"张三\"));\n        System.out.println(set.size()); // 实际输出 2\n    }\n}\n```\n\n问题：结合 `HashSet` 底层判定重复的流程，解释为什么两个 `id` 相同的 `Student` 对象没有被去重？",
@@ -3175,7 +3175,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "MEDIUM",
     "content": "阅读以下面向对象代码：\n```java\nclass Parent {\n    void show() {\n        System.out.println(163);\n    }\n}\nclass Child extends Parent {\n    @Override\n    void show() {\n        System.out.println(173);\n    }\n    void extra() {\n        System.out.println(\"Child extra\");\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Parent obj = new Child();\n        obj.show(); // 控制台输出 173\n    }\n}\n```\n\n问题：`obj` 的声明类型是 `Parent`，为什么 `obj.show()` 最终执行的是 `Child` 类的方法？",
@@ -3188,7 +3188,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "EASY",
     "content": "阅读以下继承代码：\n```java\nclass Parent {\n    int val = 197;\n}\nclass Child extends Parent {\n    int val = 207;\n}\npublic class Test {\n    public static void main(String[] args) {\n        Parent obj = new Child();\n        System.out.println(obj.val); // 实际输出 197\n    }\n}\n```\n程序运行后输出的是 `197` 而不是 `207`。请回答：\n\n问题：为什么 `obj` 实际指向 `Child` 对象，访问 `obj.val` 却得到父类的 `197`？",
@@ -3201,7 +3201,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "EASY",
     "content": "某同学希望删除集合中所有的偶数，写了如下代码，但在运行时抛出了 `ConcurrentModificationException`：\n```java\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\n\npublic class RemoveDemo {\n    public static void main(String[] args) {\n        List<Integer> list = new ArrayList<>(Arrays.asList(10, 11, 12, 13));\n        for (Integer num : list) {\n            if (num % 2 == 0) {\n                list.remove(num);\n            }\n        }\n    }\n}\n```\n\n问题：为什么在增强 `for-each` 循环中调用 `list.remove(num)` 会抛出 `ConcurrentModificationException`？",
@@ -3214,7 +3214,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "MEDIUM",
     "content": "某同学试图用增强 `for-each` 循环将数组中每个能被 3 整除的元素翻倍，但运行后发现数组内容完全没有变化：\n```java\nimport java.util.Arrays;\n\npublic class DoubleDemo {\n    public static void main(String[] args) {\n        int[] arr = {5, 6, 11, 9};\n        for (int num : arr) {\n            if (num % 3 == 0) {\n                num = num * 2;\n            }\n        }\n        System.out.println(Arrays.toString(arr)); // 实际仍输出 [5, 6, 11, 9]\n    }\n}\n```\n请分析：\n\n问题：为什么循环里执行了 `num = num * 2;`，原数组 `arr` 的元素却没有任何改变？",
@@ -3227,7 +3227,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "EASY",
     "content": "阅读以下集合操作代码，运行时在第 2 行抛出了 `UnsupportedOperationException`：\n```java\nimport java.util.Arrays;\nimport java.util.List;\n\npublic class AsListDemo {\n    public static void main(String[] args) {\n        List<String> list = Arrays.asList(\"Java\", \"Python\");\n        list.add(\"Go\"); // 抛出 UnsupportedOperationException\n    }\n}\n```\n\n问题：`Arrays.asList(...)` 返回的也是 `List` 接口类型，为什么调用 `add()` 会抛出 `UnsupportedOperationException`？",
@@ -3240,7 +3240,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "EASY",
     "content": "阅读以下条件判断代码：\n```java\nint a = 2;\nint b = 10;\nint c = 1;\nif (a > b && ++c > 0) {\n    // do something\n}\n```\n调试发现，执行完该 `if` 语句后，变量 `c` 的值仍然是 `1`。请回答：\n\n问题：为什么右侧的 `++c` 没有被执行？如果把 `&&` 改为 `&`，程序行为有什么变化？",
@@ -3253,7 +3253,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "HARD",
     "content": "阅读以下 `switch` 评分加分代码：\n```java\nint level = 1;\nint bonus = 10;\nswitch (level) {\n    case 1:\n        bonus += 5;\n    case 2:\n        bonus += 3;\n        break;\n    case 3:\n        bonus += 1;\n}\n```\n预期当 `level = 1` 时仅加 `5` 分（即 `bonus` 为 `15`），但实际运行后 `bonus` 却变成了 `18`。请回答：\n\n问题：请指出导致结果错误的语法原因，并说明其执行流程。",
@@ -3266,7 +3266,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "MEDIUM",
     "content": "阅读以下关于 `HashMap` 的代码片段：\n```java\nMap<String, Integer> map = new HashMap<>();\nInteger r1 = map.put(\"KeyX\", 82);\nInteger r2 = map.put(\"KeyX\", 475);\n```\n运行发现 `map.size()` 为 `1`，原有值 `82` 被覆盖。请回答：\n\n问题：上述代码中 `r1` 和 `r2` 分别是什么值？`HashMap.put()` 的返回值代表什么语义？",
@@ -3279,7 +3279,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "MEDIUM",
     "content": "阅读以下使用可变对象作为 `HashSet` 元素的代码：\n```java\nimport java.util.HashSet;\nimport java.util.Objects;\nimport java.util.Set;\n\nclass User {\n    int id;\n    User(int id) { this.id = id; }\n    @Override\n    public boolean equals(Object o) {\n        return (o instanceof User) && ((User) o).id == this.id;\n    }\n    @Override\n    public int hashCode() { return Objects.hash(id); }\n}\n\npublic class TestMutableKey {\n    public static void main(String[] args) {\n        Set<User> set = new HashSet<>();\n        User u = new User(1);\n        set.add(u);\n        u.id = 2; // 存入后修改了参与 hashCode 计算的字段\n        System.out.println(set.contains(u)); // 实际输出 false\n        System.out.println(set.remove(u));   // 实际输出 false\n    }\n}\n```\n程序运行后 `set.contains(u)` 和 `set.remove(u)` 均返回 `false`，导致对象滞留在集合中无法删除。请回答：\n\n问题：结合 `HashSet` 的哈希桶定位机制，解释为什么修改 `u.id` 后找不到且删不掉 `u`？",
@@ -3292,7 +3292,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "MEDIUM",
     "content": "阅读以下重载方法代码：\n```java\npublic class OverloadTest {\n    public void process(int i) {\n        System.out.print(\"A\");\n    }\n    public void process(Integer i) {\n        System.out.print(\"B\");\n    }\n    public void process(Object o) {\n        System.out.print(\"C\");\n    }\n    public static void main(String[] args) {\n        new OverloadTest().process(Integer.valueOf(100));\n    }\n}\n```\n已知直接运行会输出 `B`；若删除 `process(Integer i)` 方法，同一调用会输出 `C` 还是 `A`？请分析：\n\n问题：结合 Java 编译期方法重载决议（Overload Resolution）的优先级，说明为什么删除 `process(Integer)` 后会匹配 `process(Object)` 而非 `process(int)`？",
@@ -3305,7 +3305,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第6章 常用类与异常处理",
     "difficulty": "MEDIUM",
     "content": "阅读以下异常处理代码，该代码在编译阶段直接报错：\n```java\npublic class CatchOrderDemo {\n    public static int divide(int a, int b) {\n        try {\n            return a / b;\n        } catch (Exception e) {\n            System.out.println(\"捕获通用异常\");\n            return -1;\n        } catch (ArithmeticException e) {\n            System.out.println(\"除数不能为0\");\n            return 0;\n        }\n    }\n}\n```\n\n问题：指出导致编译失败的原因，并说明应如何调整代码顺序。",
@@ -9082,7 +9082,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第1章 Java简介",
     "difficulty": "MEDIUM",
     "content": "某同学将如下代码保存在 `D:\\HelloWorld.java` 中，在 `D:\\` 目录下执行 `javac HelloWorld.java` 成功通过编译，但随后执行 `java HelloWorld` 时却报错：`错误: 找不到或无法加载主类 HelloWorld`。\n\n```java\nclass Hello {\n    public static void main(String[] args) {\n        System.out.print(\"Welcome to \");\n        System.out.println(\"Java!\");\n        System.out.println(\"Expt01 Done.\");\n    }\n}\n```\n\n问题：为什么文件名是 `HelloWorld.java` 而类名是 `Hello` 仍能编译通过？编译后生成的字节码文件名是什么？",
@@ -9095,7 +9095,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第1章 Java简介",
     "difficulty": "HARD",
     "content": "阅读保存在文件 `Expt01Demo.java` 中的如下代码：\n\n```java\npublic class expt01Demo {\n    public void main(String[] args) {\n        System.out.println(\"没有太晚的开始,不如就从今天行动\")\n    }\n}\n```\n\n请指出该程序在编译和运行阶段存在的全部 3 处错误，说明各自导致的问题（编译报错还是运行报错），并给出修改后的正确代码。",
@@ -9407,7 +9407,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "MEDIUM",
     "content": "阅读以下 Java 程序，已知运行后控制台依次输出 `15Hello`、`Hello78`、`x=7, y=12`、`-1`：\n\n```java\npublic class OperatorDemo {\n    public static void main(String[] args) {\n        System.out.println(8 + 7 + \"Hello\");\n        System.out.println(\"Hello\" + 7 + 8);\n        int x = 5;\n        int y = x++ + ++x;\n        System.out.println(\"x=\" + x + \", y=\" + y);\n        System.out.println(-10 % 3);\n    }\n}\n```\n\n请结合 Java 运算符规则逐一解释：\n\n问题：为什么第 1 行输出 `15Hello`，而第 2 行输出 `Hello78` 而不是 `Hello15`？若希望第 2 行输出 `Hello15` 应如何修改？",
@@ -9420,7 +9420,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "HARD",
     "content": "阅读以下包含冒泡排序与带标签跳转语句的 Java 程序（已知运行后输出 `12 28 62 88` 和 `sum=8`）：\n\n```java\npublic class ArrayLoopDemo {\n    public static void main(String[] args) {\n        int[] arr = {62, 12, 88, 28};\n        for (int i = 0; i < arr.length - 1; i++) {\n            for (int j = 0; j < arr.length - 1 - i; j++) {\n                if (arr[j] > arr[j + 1]) {\n                    int tmp = arr[j];\n                    arr[j] = arr[j + 1];\n                    arr[j + 1] = tmp;\n                }\n            }\n        }\n        // ... 省略数组打印代码 ...\n\n        int sum = 0;\n        Outer:\n        for (int r = 1; r <= 3; r++) {\n            for (int c = 1; c <= 3; c++) {\n                if (r == 2 && c == 2) {\n                    break Outer;\n                }\n                sum += r * c;\n            }\n        }\n        System.out.println(\"sum=\" + sum);\n    }\n}\n```\n\n问题：分别说明冒泡排序外层条件 `i < arr.length - 1` 和内层条件 `j < arr.length - 1 - i` 的设计依据（为何减 1、为何减 `i`）。",
@@ -9733,7 +9733,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "MEDIUM",
     "content": "阅读以下水池案例程序，已知运行后控制台依次输出第 1、2、3 轮后水量为 `2`、`1`、`0`：\n\n```java\nclass Pool {\n    public static int water = 3;\n\n    public void inWater() {\n        water += 2;\n    }\n\n    public static void outWater() {\n        if (water >= 3) {\n            water -= 3;\n        } else {\n            water = 0;\n        }\n    }\n}\n\npublic class TestPool {\n    public static void main(String[] args) {\n        Pool p1 = new Pool();\n        Pool p2 = new Pool();\n        int step = 1;\n        while (Pool.water > 0) {\n            p1.inWater();\n            Pool.outWater();\n            System.out.println(\"第\" + step + \"轮后水量：\" + p2.water);\n            step++;\n        }\n    }\n}\n```\n\n问题：代码中通过 `p1.inWater()` 注水，却通过 `p2.water` 读取水量，为什么二者操作的是同一份数据？",
@@ -9746,7 +9746,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "HARD",
     "content": "阅读以下包含静态代码块、构造代码块及构造方法重载调用的 Java 程序：\n\n```java\npublic class InitOrderDemo {\n    private static String tag = \"S\";\n    private String name;\n\n    static {\n        System.out.println(\"1. 静态代码块: \" + tag);\n    }\n\n    {\n        System.out.println(\"2. 构造代码块\");\n    }\n\n    public InitOrderDemo() {\n        this(\"默认名称\");\n        System.out.println(\"4. 无参构造方法结束\");\n    }\n\n    public InitOrderDemo(String name) {\n        this.name = name;\n        System.out.println(\"3. 有参构造方法: \" + this.name);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"--- 第一次创建 ---\");\n        InitOrderDemo d1 = new InitOrderDemo();\n        System.out.println(\"--- 第二次创建 ---\");\n        InitOrderDemo d2 = new InitOrderDemo(\"自定义\");\n    }\n}\n```\n\n已知运行后依次输出：\n`1. 静态代码块: S` → `--- 第一次创建 ---` → `2. 构造代码块` → `3. 有参构造方法: 默认名称` → `4. 无参构造方法结束` → `--- 第二次创建 ---` → `2. 构造代码块` → `3. 有参构造方法: 自定义`。\n\n请结合 JVM 初始化机制回答：\n\n问题：为什么“静态代码块”在 `--- 第一次创建 ---` 之前执行，且第二次创建对象时不再执行？",
@@ -10059,7 +10059,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第4章 面向对象的特性",
     "difficulty": "MEDIUM",
     "content": "阅读以下继承与方法重写代码：\n\n```java\nclass Bird {\n    protected String name;\n\n    public Bird(String name) {\n        this.name = name;\n        System.out.println(\"Bird构造：\" + name);\n    }\n\n    public void fly() {\n        System.out.println(name + \"：我要飞得更高！\");\n    }\n}\n\nclass Penguin extends Bird {\n    public Penguin(String name) {\n        super(name);\n        System.out.println(\"Penguin构造：\" + name);\n    }\n\n    @Override\n    public void fly() {\n        System.out.println(name + \"：想要飞，却飞呀飞不高！\");\n        super.fly();\n    }\n}\n```\n\n请分析代码结构并回答：\n\n问题：如果删除 `Penguin` 构造方法中的 `super(name);` 一行，程序能否通过编译？请说明原因。",
@@ -10072,7 +10072,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第4章 面向对象的特性",
     "difficulty": "HARD",
     "content": "阅读以下 Java 程序：\n\n```java\nclass Animal {\n    String tag = \"Animal\";\n\n    public void eat() {\n        System.out.println(\"动物吃食物\");\n    }\n\n    public static void info() {\n        System.out.println(\"静态方法：Animal\");\n    }\n}\n\nclass Cat extends Animal {\n    String tag = \"Cat\";\n\n    @Override\n    public void eat() {\n        System.out.println(\"猫吃猫粮\");\n    }\n\n    public static void info() {\n        System.out.println(\"静态方法：Cat\");\n    }\n\n    public void catchMice() {\n        System.out.println(\"猫抓老鼠\");\n    }\n}\n\npublic class TestPoly {\n    public static void main(String[] args) {\n        Animal a = new Cat();\n        System.out.println(a.tag);   // 输出: Animal\n        a.eat();                     // 输出: 猫吃猫粮\n        a.info();                    // 输出: 静态方法：Animal\n        if (a instanceof Cat) {\n            Cat c = (Cat) a;\n            System.out.println(c.tag); // 输出: Cat\n            c.catchMice();             // 输出: 猫抓老鼠\n        }\n    }\n}\n```\n\n请结合绑定机制分析并回答：\n\n问题：同样通过 `Animal a = new Cat();` 调用，为什么 `a.eat()` 执行了子类 `Cat` 的逻辑，而 `a.tag` 和 `a.info()` 却仍然指向父类 `Animal`？",
@@ -10385,7 +10385,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第5章 抽象类和接口",
     "difficulty": "MEDIUM",
     "content": "阅读以下基于模板方法模式与接口多态的 Java 程序：\n\n```java\nabstract class BusinessHandler {\n    public final void execute() {\n        System.out.println(\"1. 取号排队\");\n        handle();\n        System.out.println(\"3. 服务评价\");\n    }\n\n    public abstract void handle();\n}\n\nclass SaveMoneyHandler extends BusinessHandler {\n    @Override\n    public void handle() {\n        System.out.println(\"2. 办理存款业务\");\n    }\n}\n\ninterface USB {\n    void turnOn();\n}\n\npublic class TestPatternAndInterface {\n    public static void main(String[] args) {\n        BusinessHandler handler = new SaveMoneyHandler();\n        handler.execute();\n\n        USB device = () -> System.out.println(\"USB设备已通过Lambda启动\");\n        device.turnOn();\n    }\n}\n```\n\n请分析设计原理并回答：\n\n问题：在模板方法模式中，`BusinessHandler.execute()` 为什么使用 `final` 修饰，而 `handle()` 使用 `abstract` 修饰？",
@@ -10398,7 +10398,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第5章 抽象类和接口",
     "difficulty": "HARD",
     "content": "阅读以下包含成员内部类、静态内部类与匿名内部类的 Java 程序：\n\n```java\ninterface Greeting {\n    void say(String target);\n}\n\nclass Outer {\n    private String name = \"外部类\";\n    private static String tag = \"STATIC_TAG\";\n\n    class Inner {\n        private String name = \"内部类\";\n\n        public void show() {\n            String name = \"局部变量\";\n            System.out.println(name);\n            System.out.println(this.name);\n            System.out.println(Outer.this.name);\n        }\n    }\n\n    static class StaticInner {\n        public void printTag() {\n            System.out.println(\"静态内部类访问：\" + tag);\n        }\n    }\n}\n```\n\n请分析内部类机制并回答：\n\n问题：在 `Inner.show()` 中，`name`、`this.name`、`Outer.this.name` 分别访问的是哪三处变量？",
@@ -10711,7 +10711,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第6章 常用类与异常处理",
     "difficulty": "MEDIUM",
     "content": "阅读以下涉及 `String`、`StringBuilder` 与包装类的 Java 程序（已知运行输出依次为 `2025`、`2:EXAM`、`ello-World`、`true,false,true`）：\n\n```java\npublic class TestCommonClasses {\n    public static void main(String[] args) {\n        String raw = \"  Java_2025.exam  \";\n        String trimmed = raw.trim();\n        System.out.println(trimmed.substring(5, 9));\n\n        String[] parts = trimmed.split(\"\\\\.\");\n        System.out.println(parts.length + \":\" + parts[1].toUpperCase());\n\n        StringBuilder sb = new StringBuilder(\"Hello\");\n        sb.append(\"World\").insert(5, \"-\").delete(0, 1);\n        System.out.println(sb.toString());\n\n        Integer a = 100, b = 100;\n        Integer c = 200, d = 200;\n        System.out.println((a == b) + \",\" + (c == d) + \",\" + c.equals(d));\n    }\n}\n```\n\n请分析其中的核心机制并回答：\n\n问题：为什么 `trimmed.split(\"\\\\.\")` 必须对 `.` 进行转义？如果误写为 `trimmed.split(\".\")`，运行后会发生什么问题？",
@@ -10724,7 +10724,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第6章 常用类与异常处理",
     "difficulty": "HARD",
     "content": "阅读以下包含 `try-catch-finally` 与 `return` 语句的 Java 程序：\n\n```java\npublic class TestExceptionFlow {\n    public static int compute(int divisor) {\n        int result = 1;\n        try {\n            System.out.println(\"try开始\");\n            result = 10 / divisor;\n            return result;\n        } catch (ArithmeticException e) {\n            System.out.println(\"catch捕获：\" + e.getMessage());\n            result = -1;\n            return result;\n        } finally {\n            System.out.println(\"finally执行\");\n            result = 999;\n        }\n    }\n\n    public static void main(String[] args) {\n        int val = compute(0);\n        System.out.println(\"返回值：\" + val);\n    }\n}\n```\n\n已知调用 `compute(0)` 时，控制台依次输出 `try开始`、`catch捕获：/ by zero`、`finally执行`、`返回值：-1`。请分析：\n\n问题：`finally` 块确实在方法返回前执行了 `result = 999;`，为什么最终返回的仍然是 `-1` 而不是 `999`？",
@@ -11037,7 +11037,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "HARD",
     "content": "阅读以下使用自定义类作为 `HashMap` 键的 Java 程序：\n\n```java\nimport java.util.HashMap;\nimport java.util.Map;\nimport java.util.Objects;\n\nclass Vehicle {\n    private String code;\n    private String line;\n\n    public Vehicle(String code, String line) {\n        this.code = code;\n        this.line = line;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (o == null || getClass() != o.getClass()) return false;\n        Vehicle vehicle = (Vehicle) o;\n        return Objects.equals(code, vehicle.code);\n    }\n\n    @Override\n    public int hashCode() {\n        return Objects.hash(code);\n    }\n}\n\npublic class TestMapKey {\n    public static void main(String[] args) {\n        Map<Vehicle, Double> incomeMap = new HashMap<>();\n        Vehicle v1 = new Vehicle(\"BUS001\", \"1路\");\n        Vehicle v2 = new Vehicle(\"SUB001\", \"1号线\");\n        Vehicle v3 = new Vehicle(\"BUS001\", \"1路快线\");\n\n        incomeMap.put(v1, incomeMap.getOrDefault(v1, 0.0) + 1.0);\n        incomeMap.put(v2, incomeMap.getOrDefault(v2, 0.0) + 6.0);\n        incomeMap.put(v3, incomeMap.getOrDefault(v3, 0.0) + 2.0);\n\n        System.out.println(\"车辆数: \" + incomeMap.size());\n        System.out.println(\"BUS001收入: \" + incomeMap.get(new Vehicle(\"BUS001\", \"任意路线\")));\n    }\n}\n```\n\n已知程序运行后输出 `车辆数: 2`、`BUS001收入: 3.0`。请分析并回答：\n\n问题：`v1` 和 `v3` 是两个不同的对象且 `line` 字段不同，为什么二者的收入会被合并为 `3.0`？",
@@ -11050,7 +11050,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "MEDIUM",
     "content": "阅读以下使用 `TreeSet` 定制排序的 Java 程序：\n\n```java\nimport java.util.Comparator;\nimport java.util.TreeSet;\n\nclass Student {\n    String name;\n    int age;\n\n    public Student(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n\n    @Override\n    public String toString() {\n        return name + \":\" + age;\n    }\n}\n\npublic class TestTreeSetComp {\n    public static void main(String[] args) {\n        TreeSet<Student> set = new TreeSet<>(new Comparator<Student>() {\n            @Override\n            public int compare(Student s1, Student s2) {\n                return s2.age - s1.age;\n            }\n        });\n        set.add(new Student(\"张三\", 20));\n        set.add(new Student(\"李四\", 22));\n        set.add(new Student(\"王五\", 19));\n        set.add(new Student(\"赵六\", 20));\n        System.out.println(\"个数: \" + set.size());\n    }\n}\n```\n\n程序向 `TreeSet` 添加了 4 个不同姓名的学生，但运行后发现 `set.size()` 仅为 `3`，且“赵六:20”丢失了。请回答：\n\n问题：请解释“赵六”被丢弃的根本原因。",
@@ -11363,7 +11363,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第8章 输入输出流",
     "difficulty": "HARD",
     "content": "阅读以下使用字符内存流与 `LineNumberReader` 的 Java 程序：\n\n```java\nimport java.io.CharArrayReader;\nimport java.io.IOException;\nimport java.io.LineNumberReader;\n\npublic class TestLineNumber {\n    public static void main(String[] args) throws IOException {\n        String text = \"Java IO\\nBufferedReader\\nFileWriter\";\n        char[] chars = text.toCharArray();\n        try (LineNumberReader lnr = new LineNumberReader(new CharArrayReader(chars))) {\n            lnr.setLineNumber(10);\n            String line;\n            while ((line = lnr.readLine()) != null) {\n                System.out.println(lnr.getLineNumber() + \":\" + line);\n            }\n        }\n    }\n}\n```\n\n运行后发现，虽然代码调用了 `lnr.setLineNumber(10)`，但第一行输出的却是 `11:Java IO` 而不是 `10:Java IO`。请分析并回答：\n\n问题：为什么第一行输出的行号是 `11`？如果希望第一行输出的行号恰好为 `10`，应如何调整？",
@@ -11376,7 +11376,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第8章 输入输出流",
     "difficulty": "HARD",
     "content": "阅读以下使用字节数组缓冲区进行数据拷贝的 Java 程序：\n\n```java\nimport java.io.ByteArrayInputStream;\nimport java.io.ByteArrayOutputStream;\nimport java.io.IOException;\n\npublic class TestBufferBug {\n    public static void main(String[] args) throws IOException {\n        byte[] source = \"ABCDEFG\".getBytes();\n        ByteArrayInputStream bis = new ByteArrayInputStream(source);\n        ByteArrayOutputStream bos = new ByteArrayOutputStream();\n\n        byte[] buf = new byte[4];\n        int len;\n        while ((len = bis.read(buf)) != -1) {\n            bos.write(buf); // 存在 Bug 的写入语句\n        }\n        System.out.println(\"实际写入长度: \" + bos.size());\n        System.out.println(\"输出内容: \" + bos.toString());\n    }\n}\n```\n\n运行后发现：源数据 `\"ABCDEFG\"` 长度仅 7 字节，但实际写入长度变成了 `8`，输出内容变成了 `ABCDEFGD`（末尾多出一个脏字符 `'D'`）。请回答：\n\n问题：请追踪两次 `bis.read(buf)` 后数组 `buf` 中元素的具体变化，解释末尾 `'D'` 是如何产生的。",
@@ -11689,7 +11689,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第9章 图形用户界面",
     "difficulty": "MEDIUM",
     "content": "阅读以下 Swing 界面代码：\n\n```java\nimport javax.swing.*;\nimport java.awt.*;\n\npublic class ClickCounterDemo {\n    private static int count = 0;\n\n    public static void main(String[] args) {\n        JFrame frame = new JFrame(\"计数器\");\n        frame.setLayout(new BorderLayout());\n\n        JLabel label = new JLabel(\"点击次数: 0\", SwingConstants.CENTER);\n        JButton btn = new JButton(\"点我加2\");\n\n        btn.addActionListener(e -> {\n            count += 2;\n            label.setText(\"点击次数: \" + count);\n        });\n\n        frame.add(label);\n        frame.add(btn, BorderLayout.SOUTH);\n        frame.setSize(300, 150);\n        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n        frame.setVisible(true);\n    }\n}\n```\n\n请分析代码中的布局与语法机制并回答：\n\n问题：`frame.add(label)` 未指定布局约束参数，该标签默认会被放置到 `BorderLayout` 的哪个区域？如果在它后面再添加一行 `frame.add(new JLabel(\"第二标签\"));`（同样不传约束），界面上会发生什么现象？",
@@ -11702,7 +11702,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第9章 图形用户界面",
     "difficulty": "HARD",
     "content": "阅读以下使用 `JComboBox` 和 `ItemListener` 的 Swing 代码：\n\n```java\nimport javax.swing.*;\nimport java.awt.*;\nimport java.awt.event.ItemEvent;\nimport java.awt.event.ItemListener;\n\npublic class ComboDemo {\n    public static void main(String[] args) {\n        JFrame frame = new JFrame(\"课程选择\");\n        frame.setLayout(new FlowLayout());\n\n        String[] courses = {\"Java\", \"Python\", \"C++\"};\n        JComboBox<String> comboBox = new JComboBox<>(courses);\n        comboBox.addItemListener(new ItemListener() {\n            @Override\n            public void itemStateChanged(ItemEvent e) {\n                if (e.getStateChange() == ItemEvent.SELECTED) {\n                    System.out.println(\"当前选中: \" + e.getItem());\n                }\n            }\n        });\n\n        frame.add(comboBox);\n        frame.setSize(260, 120);\n        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n        frame.setVisible(true);\n    }\n}\n```\n\n调试中发现：如果删去 `if (e.getStateChange() == ItemEvent.SELECTED)` 判断，当用户将下拉框从 `\"Java\"` 切换为 `\"Python\"` 时，控制台竟会打印 **2 次**日志（先打印 `\"Java\"`，再打印 `\"Python\"`）。请回答：\n\n问题：请解释为什么单次选项切换会触发两次 `itemStateChanged` 回调？",
@@ -12015,7 +12015,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第10章 多线程",
     "difficulty": "MEDIUM",
     "content": "阅读以下模拟多平台预售商品的 Java 程序，回答问题：\n```java\npublic class PresaleBugDemo {\n    static class SaleTask implements Runnable {\n        private int stock = 5;\n\n        @Override\n        public void run() {\n            while (true) {\n                Object lock = new Object();\n                synchronized (lock) {\n                    if (stock <= 0) {\n                        break;\n                    }\n                    try {\n                        Thread.sleep(50);\n                    } catch (InterruptedException e) {\n                        Thread.currentThread().interrupt();\n                    }\n                    stock--;\n                    System.out.println(Thread.currentThread().getName() + \" 售出1件，剩余：\" + stock);\n                }\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        SaleTask task = new SaleTask();\n        new Thread(task, \"京东\").start();\n        new Thread(task, \"淘宝\").start();\n        new Thread(task, \"拼多多\").start();\n    }\n}\n```\n\n问题：该程序运行时会出现什么并发安全问题？",
@@ -12028,7 +12028,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第10章 多线程",
     "difficulty": "HARD",
     "content": "阅读以下多线程程序，分析其运行行为并回答问题：\n```java\npublic class DeadLockDemo {\n    private static final Object LOCK_A = new Object();\n    private static final Object LOCK_B = new Object();\n\n    public static void main(String[] args) {\n        Thread t1 = new Thread(() -> {\n            synchronized (LOCK_A) {\n                System.out.println(\"线程1已获取 LOCK_A，等待 LOCK_B...\");\n                try { Thread.sleep(100); } catch (InterruptedException e) {}\n                synchronized (LOCK_B) {\n                    System.out.println(\"线程1同时获取了 LOCK_A 和 LOCK_B\");\n                }\n            }\n        });\n\n        Thread t2 = new Thread(() -> {\n            synchronized (LOCK_B) {\n                System.out.println(\"线程2已获取 LOCK_B，等待 LOCK_A...\");\n                try { Thread.sleep(100); } catch (InterruptedException e) {}\n                synchronized (LOCK_A) {\n                    System.out.println(\"线程2同时获取了 LOCK_B 和 LOCK_A\");\n                }\n            }\n        });\n\n        t1.start();\n        t2.start();\n    }\n}\n```\n\n问题：该程序运行时最可能出现什么现象？控制台会输出哪些内容？",
@@ -12341,7 +12341,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第11章 网络编程",
     "difficulty": "MEDIUM",
     "content": "阅读以下 UDP 接收端与发送端核心代码片段：\n```java\n// 接收端\nDatagramSocket receiver = new DatagramSocket(8090);\nbyte[] buf = new byte[1024];\nDatagramPacket dp = new DatagramPacket(buf, buf.length);\nreceiver.receive(dp);\nString msg1 = new String(dp.getData(), 0, dp.getLength(), \"UTF-8\");\nString msg2 = new String(dp.getData(), \"UTF-8\");\nSystem.out.println(\"msg1长度=\" + msg1.length() + \", 内容=\" + msg1);\nSystem.out.println(\"msg2长度=\" + msg2.length());\nreceiver.close();\n\n// 发送端\nDatagramSocket sender = new DatagramSocket();\nbyte[] data = \"HelloUDP\".getBytes(\"UTF-8\");\nDatagramPacket sendPacket = new DatagramPacket(\n        data, data.length, InetAddress.getByName(\"127.0.0.1\"), 8090);\nsender.send(sendPacket);\nsender.close();\n```\n正常运行时，接收端控制台打印：`msg1长度=8, 内容=HelloUDP` 和 `msg2长度=1024`，且 `msg2.equals(\"HelloUDP\")` 返回 `false`。请回答：\n\n问题：接收端与发送端必须按什么顺序启动？如果先启动发送端再启动接收端，会发生什么现象（结合 UDP 协议特性说明）？",
@@ -12354,7 +12354,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第11章 网络编程",
     "difficulty": "HARD",
     "content": "阅读以下 TCP 服务端与客户端代码片段，回答问题：\n```java\n// 服务端\nServerSocket ss = new ServerSocket(9090);\nSocket s = ss.accept();\nInputStream is = s.getInputStream();\nbyte[] b = new byte[1024];\nint len;\nwhile ((len = is.read(b)) != -1) {\n    System.out.print(new String(b, 0, len, \"UTF-8\"));\n}\nOutputStream os = s.getOutputStream();\nos.write(\"服务器已收到\".getBytes(\"UTF-8\"));\ns.close();\nss.close();\n\n// 客户端\nSocket cs = new Socket(\"127.0.0.1\", 9090);\nOutputStream cos = cs.getOutputStream();\ncos.write(\"这是客户端发的消息\".getBytes(\"UTF-8\"));\nInputStream cis = cs.getInputStream();\nbyte[] cb = new byte[1024];\nint clen;\nwhile ((clen = cis.read(cb)) != -1) {\n    System.out.print(new String(cb, 0, clen, \"UTF-8\"));\n}\ncs.close();\n```\n\n问题：先启动服务端再启动客户端后，程序会出现什么运行现象？",
@@ -12667,7 +12667,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第12章 数据库编程",
     "difficulty": "MEDIUM",
     "content": "阅读以下使用 `PreparedStatement` 查询 `employees` 表的 JDBC 代码，找出其中的 **3 处错误**并给出正确的修改方式：\n```java\nString sql = \"SELECT id, name, position, salary FROM employees WHERE position = ?\";\ntry (Connection conn = DriverManager.getConnection(\n        \"jdbc:mysql://localhost:3306/mydatabase\", \"root\", \"root\");\n     PreparedStatement pst = conn.prepareStatement(sql)) {\n    pst.setString(0, \"Engineer\");\n    try (ResultSet rs = pst.executeQuery(sql)) {\n        System.out.println(rs.getInt(\"id\") + \" - \" + rs.getString(\"name\"));\n    }\n}\n```",
@@ -12679,7 +12679,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第12章 数据库编程",
     "difficulty": "HARD",
     "content": "阅读以下模拟用户登录校验的 JDBC 代码片段（表 `t_user` 包含 `id, name, password` 字段，已存在记录 `('Tony', '123456')`）：\n```java\npublic static boolean login(Connection conn, String username, String password) throws SQLException {\n    Statement stmt = conn.createStatement();\n    String sql = \"SELECT * FROM t_user WHERE name = '\" + username\n            + \"' AND password = '\" + password + \"'\";\n    ResultSet rs = stmt.executeQuery(sql);\n    boolean success = rs.next();\n    return success;\n}\n```\n\n问题：当传入 `username = \"' OR '1'='1\"`、`password = \"任意错误密码\"` 时，拼接出的 SQL 是什么？方法返回值是什么？",
@@ -15212,7 +15212,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读下面的推箱子玩家移动坐标处理程序（假设游戏地图为 `6 × 6` 网格，合法坐标范围均为 `0` 到 `5`）：\n```java\npublic class PlayerMoveDemo {\n    public static void main(String[] args) {\n        int x = 0;\n        int y = 0;\n        String[] keys = {\"UP\", \"LEFT\", \"RIGHT\", \"DOWN\"};\n        for (String key : keys) {\n            if (key.equals(\"UP\")) {\n                y = y - 1;\n            } else if (key.equals(\"DOWN\")) {\n                y = y + 1;\n            } else if (key.equals(\"LEFT\")) {\n                x = x - 1;\n            } else if (key.equals(\"RIGHT\")) {\n                x = x + 1;\n            }\n        }\n    }\n}\n```\n请结合推箱子项目坐标系与健壮性要求回答：\n\n问题：在 Java Swing 绘图及二维数组 `map[y][x]` 坐标系中，为什么玩家按 `\"UP\"`（向上移动）对应的是 `y = y - 1` 而不是 `y = y + 1`？",
@@ -15225,7 +15225,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读下面统计推箱子二维地图元素的程序（约定：`1` 代表墙，`2` 代表箱子，`0` 代表空地，`4` 代表目的地，`5` 代表已到达目的地的箱子）：\n```java\npublic class MapCountDemo {\n    public static void main(String[] args) {\n        int[][] map = {\n            {1, 1, 1, 1, 1},\n            {1, 0, 2, 4, 1},\n            {1, 5, 0, 0, 1},\n            {1, 1, 1, 1, 1}\n        };\n        int wallCount = 0;\n        int boxCount = 0;\n        for (int i = 0; i < map.length; i++) {\n            for (int j = 0; j < map[i].length; j++) {\n                if (map[i][j] == 1) wallCount++;\n                else if (map[i][j] == 2) boxCount++;\n            }\n        }\n    }\n}\n```\n请分析代码并回答：\n\n问题：内层循环条件为什么必须写成 `j < map[i].length` 而不是 `j < map.length`？本题 `4 × 5` 地图若误写成 `j < map.length` 会导致什么后果？",
@@ -15238,7 +15238,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读下面的单行地图向右移动与撞墙判断代码（约定：`1` 代表墙，`0` 代表空地）：\n```java\npublic class WallCheckDemo {\n    public static void main(String[] args) {\n        int[] row = {1, 0, 0, 1};\n        int playerX = 1;\n        for (int step = 1; step <= 2; step++) {\n            int nextX = playerX + 1;\n            if (row[nextX] == 1) {\n                System.out.println(\"第\" + step + \"步:撞墙，留在\" + playerX);\n            } else {\n                playerX = nextX;\n                System.out.println(\"第\" + step + \"步:移动到\" + playerX);\n            }\n        }\n    }\n}\n```\n请分析代码的边界安全性并回答：\n\n问题：如果关卡设计人员误将最右侧围墙遗漏（即 `row` 改为 `{1, 0, 0, 0}`），且玩家尝试向右走 `3` 步，程序在第 3 步会发生什么异常？原因是什么？",
@@ -15251,7 +15251,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读下面用于判断推箱子关卡是否通关的代码：\n```java\npublic class WinCheckDemo {\n    public static boolean isLevelFinished(boolean[] arrived) {\n        boolean finish = true;\n        for (boolean status : arrived) {\n            if (!status) {\n                finish = false;\n                break;\n            }\n        }\n        return finish;\n    }\n}\n```\n请分析该算法的逻辑边界并回答：\n\n问题：循环体内发现 `!status` 后立即执行 `break;` 有什么意义？如果误将初始值写为 `boolean finish = false;` 并在 `if (status)` 时设为 `finish = true;`，逻辑语义会变成什么错误？",
@@ -15264,7 +15264,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "MEDIUM",
     "content": "阅读下面将数字地图转换为字符图形并逐行打印的代码：\n```java\npublic class PrintMapDemo {\n    public static void main(String[] args) {\n        int[][] map = {\n            {1, 1, 1, 1},\n            {1, 3, 2, 1},\n            {1, 1, 1, 1}\n        };\n        for (int i = 0; i < map.length; i++) {\n            StringBuilder line = new StringBuilder();\n            for (int j = 0; j < map[i].length; j++) {\n                if (map[i][j] == 1) line.append('#');\n                else if (map[i][j] == 2) line.append('B');\n                else if (map[i][j] == 3) line.append('P');\n                else line.append('.');\n            }\n            System.out.println(line.toString());\n        }\n    }\n}\n```\n请分析代码性能与作用域问题并回答：\n\n问题：为什么在循环中使用 `StringBuilder` 拼接字符，而不推荐直接写 `String line = \"\"; line += '#';`？",
@@ -15277,7 +15277,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "MEDIUM",
     "content": "阅读下面模拟玩家向右推箱子的简化代码（约定：`1` 代表墙，`4` 代表目的地，`0` 代表空地）：\n```java\npublic class PushBoxDemo {\n    public static void main(String[] args) {\n        int[] map = {1, 0, 0, 4, 1};\n        int playerX = 1;\n        int boxX = 2;\n        int next1 = playerX + 1;\n        int next2 = playerX + 2;\n        if (next1 == boxX && map[next2] != 1) {\n            boxX = next2;\n            playerX = next1;\n        }\n        boolean arrived = (map[boxX] == 4);\n    }\n}\n```\n请结合真实多箱子关卡的需求分析代码缺陷与扩展方案：\n\n问题：在多箱子关卡中，若地图上同时存在多个箱子，仅用 `map[next2] != 1` 判断箱子前方能否被推动，会出现什么严重逻辑 Bug？正确的可推进条件应如何完善？",
@@ -15986,7 +15986,7 @@
     "answerProjectPath": null
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小王让 AI 写了一段计算数组成绩总分的 Java 代码，如下所示：\n```java\npublic class ScoreSumDemo {\n    public static void main(String[] args) {\n        int[] scores = {80, 90, 85};\n        int sum = 0;\n        for (int i = 0; i <= scores.length; i++) {\n            sum += scores[i];\n        }\n        System.out.println(\"总分: \" + sum);\n    }\n}\n```\n请分析代码并回答：\n\n问题：指出这段代码在运行时存在什么异常？分析产生该错误的根因。",
@@ -15999,7 +15999,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "MEDIUM",
     "content": "小李用 AI 生成了一段判断用户名是否为 `\"admin\"` 的代码，但运行后发现控制台意外输出了“登录失败”：\n```java\npublic class LoginCheckDemo {\n    public static void main(String[] args) {\n        String input = new String(\"admin\");\n        if (input == \"admin\") {\n            System.out.println(\"登录成功\");\n        } else {\n            System.out.println(\"登录失败\");\n        }\n    }\n}\n```\n\n问题：为什么 `input` 的内容明明是 `\"admin\"`，程序却输出了“登录失败”？",
@@ -16012,7 +16012,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "阅读以下在空项目目录中依次执行的 Git 命令：\n```bash\ngit init\ngit add Main.java\ngit commit -m \"init: 添加主程序\"\ngit status\n```\n假设执行前目录下已新建好文件 Main.java，且提交后没有再修改任何文件。请回答：\n\n问题：前三条命令分别完成了什么操作？",
@@ -16025,7 +16025,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "MEDIUM",
     "content": "阅读以下在已有 main 分支的 Git 仓库中依次执行的命令：\n```bash\ngit branch feature-login\ngit checkout feature-login\ngit add Login.java\ngit commit -m \"feat: 完成登录模块\"\ngit checkout main\ngit merge feature-login\n```\n\n问题：执行完第 2 条命令后，当前所在的分支名称是什么？",
@@ -16527,7 +16527,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子项目 `MainFrame` 面板切换方法代码：\n```java\npublic void setPanel(JPanel panel) {\n    Container c = getContentPane();\n    c.removeAll();\n    c.add(panel, BorderLayout.CENTER);\n    validate();\n    ________; // 空白处\n}\n```\n\n问题：方法体中 `c.removeAll();` 的作用是什么？",
@@ -16540,7 +16540,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "某同学想在不修改 `StarPanel` 的前提下，让推箱子主窗体启动时标题显示版本号，于是修改了 `MainFrame` 构造方法如下，但运行后发现标题依然是 `\"推箱子游戏\"`，没有变成带版本号的标题：\n```java\npublic MainFrame() {\n    setTitle(\"推箱子游戏 - v1.2\"); // ① 同学修改了这里\n    setResizable(false);\n    setSize(width, height);\n    setPanel(new StarPanel(this)); // ② 内部执行了 this.frame.setTitle(\"推箱子游戏\")\n    GameMapUtil.clearCustomMap();\n}\n```\n\n问题：为什么第 ① 行设置的 `\"推箱子游戏 - v1.2\"` 没有生效？",
@@ -16553,7 +16553,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "某同学想在推箱子游戏界面左上角显示当前关卡号，将绘制文字的代码写在了 `GamePanel.paintComponent` 的如下位置，运行后发现左上角完全看不到文字：\n```java\n@Override\nprotected void paintComponent(Graphics g) {\n    super.paintComponent(g);\n    paintImage();\n    g.setColor(Color.YELLOW);\n    g.drawString(\"关卡: \" + level, 18, 27); // 同学写在了这里\n    g.drawImage(image, 0, 0, this);        // 绘制 600x600 离屏地图画面\n}\n```\n\n问题：为什么左上角看不到 `\"关卡: ...\"` 文字？",
@@ -16566,7 +16566,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "某同学想在推箱子开始界面 `StarPanel` 添加一个“游戏说明”按钮，把添加按钮的代码写进了 `paintComponent` 方法中：\n```java\n@Override\nprotected void paintComponent(Graphics g) {\n    super.paintComponent(g);\n    JButton helpBtn = new JButton(\"游戏说明\");\n    this.add(helpBtn);\n    g.drawImage(image, 0, 0, this);\n}\n```\n请分析：\n\n问题：把 `this.add(helpBtn)` 写在 `paintComponent` 中会导致什么严重问题？",
@@ -16579,7 +16579,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子项目 `GamePanel` 中支持方向键与 `W/A/S/D` 移动的 `switch` 代码片段：\n```java\nswitch (key) {\n    case KeyEvent.VK_W:\n    case KeyEvent.VK_UP:\n        moveThePlayer(x, y - 1, x, y - 2);\n        break;\n    case KeyEvent.VK_R:\n        ________; // 空白处：重新开始当前第 level 关\n        break;\n}\n```\n\n问题：为什么 `case KeyEvent.VK_W:` 后面没有写 `break;` 却能正确实现按 `W` 键向上移动？",
@@ -16592,7 +16592,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "某同学想在推箱子 `GamePanel.moveThePlayer` 方法中添加“撞墙发出蜂鸣提示”的功能，写了如下代码，结果在 IDE 中直接报编译错误：\n```java\nif (data[xNext1][yNext1] instanceof Wall) {\n    return;\n    java.awt.Toolkit.getDefaultToolkit().beep(); // 编译报错\n}\n```\n\n问题：为什么 `beep()` 这一行会直接编译报错？",
@@ -16605,7 +16605,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子 `GamePanel.moveThePlayer` 中处理箱子推入与离开目的地的代码片段：\n```java\nif (data[xNext2][yNext2] instanceof Destination) {\n    box.arrive();\n    // 位置 A\n} else if (box.isArrived()) {\n    box.leave();\n    // 位置 B\n}\nbox.x = xNext2;\nbox.y = yNext2;\n```\n\n问题：如果希望仅在“箱子刚推入目的地”时在控制台打印 `\"箱子已就位！\"`，打印语句应放在位置 A 还是位置 B？",
@@ -16618,7 +16618,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子切关方法 `gotoAnotherLevel(int level)` 的代码片段：\n```java\nif (level > GameMapUtil.getLevelCount()) {\n    frame.setPanel(new StarPanel(frame));\n    JOptionPane.showMessageDialog(frame, \"恭喜通关！\", \"通关祝贺\", JOptionPane.INFORMATION_MESSAGE);\n} else {\n    frame.setPanel(new GamePanel(frame, level));\n}\n```\n\n问题：假设游戏共有 7 个内置关卡（第 1~7 关），当第 7 关过关调用 `gotoAnotherLevel(8)` 时，会进入 `if` 还是 `else` 分支？界面会发生什么变化？",
@@ -16631,7 +16631,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下关卡编辑器 `MapEditPanel` 中“一键铺设四周边界墙”的按钮回调代码：\n```java\nborderWall.addActionListener(e -> {\n    for (int i = 0; i < data.length; i++) {\n        for (int j = 0; j < data[i].length; j++) {\n            if (________________) { // 空白处：判断是否为四周边界格子\n                data[i][j] = new Wall();\n            }\n        }\n    }\n    repaint();\n});\n```\n\n问题：请写出空白处的布尔条件表达式，使其只选中二维数组 `data` 的最上、最下、最左、最右四条边。",
@@ -16644,7 +16644,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子关卡编辑器保存前的元素校验代码：\n```java\nint playerCnt = 0, boxCnt = 0, destCnt = 0;\nfor (int i = 0; i < data.length; i++) {\n    for (int j = 0; j < data[i].length; j++) {\n        if (data[i][j] instanceof Player) playerCnt++;\n        else if (data[i][j] instanceof Box) boxCnt++;\n        else if (data[i][j] instanceof Destination) destCnt++;\n    }\n}\nif (playerCnt != 1 || boxCnt == 0 || boxCnt != destCnt) {\n    System.out.println(\"[地图警告] 关卡配置不合法！\");\n}\n```\n\n问题：代码中 `instanceof` 运算符的作用是什么？",
@@ -16657,7 +16657,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子 `GameMapUtil.readMap(String mapName)` 的部分代码：\n```java\npublic static Map readMap(String mapName) {\n    File f = new File(MAP_PATH, mapName);\n    if (!f.exists()) {\n        System.err.println(\"关卡不存在:\" + mapName);\n        return null;\n    }\n    RigidBody[][] data = new RigidBody[20][20];\n    try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(f)))) {\n        // ... 逐行读取并解析字符为对象 ...\n    } catch (IOException e) {\n        e.printStackTrace();\n    }\n    // 位置 X\n    return new Map(data);\n}\n```\n\n问题：为什么把“关卡加载成功日志”放在位置 X，而不放在 `if (!f.exists())` 之前？",
@@ -16670,7 +16670,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子 `GameImageUtil` 加载 6 张游戏图片并统计耗时的代码：\n```java\npublic class GameImageUtil {\n    public static BufferedImage playerImage, boxImage1, boxImage2, wallImage, destinationImage, backgroundImage;\n    static {\n        try {\n            long start = System.currentTimeMillis();\n            playerImage = ImageIO.read(new File(IMAGE_PATH, \"player.png\"));\n            // ... 其余 5 张图片读取略 ...\n            long cost = System.currentTimeMillis() - start;\n            System.out.println(\"[资源加载] 耗时 \" + cost + \" ms\");\n        } catch (IOException e) {\n            e.printStackTrace();\n        }\n    }\n}\n```\n\n问题：图片加载逻辑写在 `static { ... }` 静态代码块中，程序运行期间这 6 张图片会被从磁盘读取几次？",
@@ -16683,7 +16683,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小张写了一段连接数据库的 Java 代码，程序报错后他打算直接把下面整段代码复制发给公共 AI 平台求助：\n```java\nString url = \"jdbc:mysql://192.168.1.10:3306/school\";\nString user = \"root\";\nString password = \"MyRealPassword@2026\";\nString apiKey = \"sk-live-9876543210abcdef\";\nConnection conn = DriverManager.getConnection(url, user, password);\n```\n\n问题：直接把这段代码发给公共 AI 存在什么安全风险？具体涉及哪两行信息？",
@@ -16696,7 +16696,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小李让 AI 写了一段统计数组中及格人数（`>= 60`）的代码，本地运行时发现传入 `null` 会直接抛出 `NullPointerException`：\n```java\npublic static int countPass(int[] scores) {\n    int count = 0;\n    for (int s : scores) {\n        if (s >= 60) count++;\n    }\n    return count;\n}\n```\n\n问题：为什么传入 `scores = null` 时代码会抛出 `NullPointerException`？",
@@ -16709,7 +16709,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小王让 AI 帮写一段“求 3 门课平均分（保留小数）”的代码，AI 给出了如下实现，但运行后小王发现 `(80 + 85 + 91) / 3` 算出的结果是 `85.0` 而不是精确的 `85.333...`：\n```java\npublic class AvgDemo {\n    public static void main(String[] args) {\n        int a = 80, b = 85, c = 91;\n        double avg = (a + b + c) / 3;\n        System.out.println(\"平均分: \" + avg);\n    }\n}\n```\n\n问题：导致小数部分丢失的原因是什么？",
@@ -16722,7 +16722,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "阅读以下一个 Java 项目根目录下的 `.gitignore` 文件内容：\n```text\n*.class\ntarget/\nout/\n.idea/\n*.java\n```\n\n问题：该 `.gitignore` 文件中有一行配置存在严重错误，请指出是哪一行，并说明它会导致什么后果？",
@@ -16735,7 +16735,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小赵写完 Java 作业后，依次执行了以下 Git 命令想把代码推送到 Gitee 远程仓库，但发现远程网站上并没有出现新提交的代码：\n```bash\ngit status\ngit add .\ngit push\n```\n\n问题：小赵漏掉了哪一个关键步骤（写出完整命令格式）？",
@@ -16748,7 +16748,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "阅读以下在已有本地仓库中执行的 Git 命令序列，其中第 2 步留有一处空白：\n```bash\ngit branch feature-ui\n________             # 空白处：切换到新建的 feature-ui 分支\ngit add MainFrame.java\ngit commit -m \"feat: 优化主窗体界面\"\n```\n\n问题：空白处应填写什么 Git 命令（写出一种常见写法即可）？",
@@ -16761,7 +16761,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小陈换了一台新电脑继续写小组的 Java 推箱子项目，先在桌面上新建空文件夹并依次执行了以下命令：\n```bash\ngit clone https://gitee.com/team/sokoban.git\ncd sokoban\ngit log\n```\n\n问题：第 1 条 `git clone` 命令完成了什么操作？执行后是否还需要再手动执行 `git init`？",
@@ -16774,7 +16774,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "某同学在学习 Java 时向 AI 提问如下：\n> “我的 Java 程序报错了，帮我修一下。”\n\nAI 回复称无法定位问题，需要补充更多信息。请结合第 14 章“向 AI 高效排错求助”的规范，分析该提问存在哪 3 处明显缺陷，并说明应补充哪些具体内容。",
@@ -16787,7 +16787,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第6章 常用类与异常处理",
     "difficulty": "MEDIUM",
     "content": "阅读以下代码片段：\n```java\nObject obj = Integer.valueOf(100);\nString str = (String) obj;\nSystem.out.println(str);\n```\n将这段代码放入 `main` 方法执行时，程序不会打印 `100`，而是抛出 `ClassCastException`。请回答：\n\n问题：如果希望避免转型异常并安全地获取字符串内容，请给出两种合理的修改写法。",
@@ -16800,7 +16800,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第10章 多线程",
     "difficulty": "MEDIUM",
     "content": "阅读以下多线程并发代码：\n```java\npublic class Test {\n    static int count = 0;\n    public static void main(String[] args) throws Exception {\n        Runnable task = () -> {\n            for (int i = 0; i < 10000; i++) count++;\n        };\n        Thread t1 = new Thread(task);\n        Thread t2 = new Thread(task);\n        t1.start(); t2.start();\n        t1.join(); t2.join();\n        System.out.println(\"count=\" + count);\n    }\n}\n```\n多次运行该程序时，控制台输出的 `count` 往往小于 `20000` 且结果不稳定。请回答：\n\n问题：给出两种线程安全的修改方案，保证程序每次运行结果都严格等于 `20000`。",
@@ -16813,7 +16813,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "HARD",
     "content": "阅读以下关于单向链表节点引用的代码：\n```java\nclass Node {\n    int val;\n    Node next;\n    Node(int val) { this.val = val; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Node a = new Node(1);\n        Node b = new Node(2);\n        Node c = new Node(3);\n        a.next = b;\n        b.next = c;\n        a.next = a.next.next;\n    }\n}\n```\n请结合内存引用关系回答：\n\n问题：在 JDK 标准库（如 `LinkedList`）删除节点时，为什么除了修改前驱指针外，通常还会显式将待删节点的 `next` 置为 `null`？",
@@ -16826,7 +16826,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "MEDIUM",
     "content": "阅读以下 Java 方法：\n```java\npublic int calculate() {\n    int result = 0;\n    for (int i = 0; i < 1000; i++) {\n        if (i % 2 == 0) {\n            continue;\n        }\n        result += i;\n    }\n    return result;\n}\n```\n请分析代码并回答：\n\n问题：若业务需求改为“计算 0 到 999 之间所有能被 3 整除、但不能被 2 整除的整数之和”，应如何修改 `if` 判断条件？",
@@ -16839,7 +16839,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "MEDIUM",
     "content": "某同学试图用 `while` 循环统计 `1` 到 `30`（不含 `30`）之间所有 `4` 的倍数个数，但程序运行后陷入了死循环：\n```java\nint count = 0;\nint i = 1;\nwhile (i < 30) {\n    if (i % 4 != 0) {\n        continue;\n    }\n    count++;\n    i++;\n}\n```\n\n问题：请给出两种正确的修改方式（保留 `while` 或改用 `for` 循环均可）。",
@@ -16852,7 +16852,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第6章 常用类与异常处理",
     "difficulty": "HARD",
     "content": "阅读以下异常处理代码：\n```java\npublic int process() {\n    try {\n        throw new NullPointerException(\"test\");\n    } catch (RuntimeException e) {\n        return 1;\n    } finally {\n        return 2;\n    }\n}\n```\n测试发现，调用 `process()` 最终返回的是 `2` 而不是 `1`。请分析：\n\n问题：为什么《阿里巴巴 Java 开发手册》等工程规范严禁在 `finally` 块中使用 `return`？应如何重构？",
@@ -16865,7 +16865,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "MEDIUM",
     "content": "某同学希望用 `HashSet` 按学号 `id` 对学生去重，写了如下代码，但运行后发现 `set.size()` 为 `2`（重复学号的学生未被去重）：\n```java\nimport java.util.HashSet;\nimport java.util.Set;\n\nclass Student {\n    int id;\n    String name;\n    Student(int id, String name) {\n        this.id = id;\n        this.name = name;\n    }\n}\n\npublic class TestSet {\n    public static void main(String[] args) {\n        Set<Student> set = new HashSet<>();\n        set.add(new Student(101, \"张三\"));\n        set.add(new Student(101, \"张三\"));\n        System.out.println(set.size()); // 实际输出 2\n    }\n}\n```\n\n问题：请写出需要在 `Student` 类中重写的两个方法实现（仅基于 `id` 判重）。",
@@ -16878,7 +16878,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "MEDIUM",
     "content": "阅读以下面向对象代码：\n```java\nclass Parent {\n    void show() {\n        System.out.println(163);\n    }\n}\nclass Child extends Parent {\n    @Override\n    void show() {\n        System.out.println(173);\n    }\n    void extra() {\n        System.out.println(\"Child extra\");\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Parent obj = new Child();\n        obj.show(); // 控制台输出 173\n    }\n}\n```\n\n问题：如果在 `obj.show();` 之后直接添加一行 `obj.extra();`，能否通过编译？为什么？应如何安全地调用 `extra()`？",
@@ -16891,7 +16891,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "EASY",
     "content": "阅读以下继承代码：\n```java\nclass Parent {\n    int val = 197;\n}\nclass Child extends Parent {\n    int val = 207;\n}\npublic class Test {\n    public static void main(String[] args) {\n        Parent obj = new Child();\n        System.out.println(obj.val); // 实际输出 197\n    }\n}\n```\n程序运行后输出的是 `197` 而不是 `207`。请回答：\n\n问题：在良好的面向对象封装设计中，如果希望通过 `Parent` 引用获取到子类各自对应的属性值，应当如何改造这两个类？",
@@ -16904,7 +16904,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "EASY",
     "content": "某同学希望删除集合中所有的偶数，写了如下代码，但在运行时抛出了 `ConcurrentModificationException`：\n```java\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\n\npublic class RemoveDemo {\n    public static void main(String[] args) {\n        List<Integer> list = new ArrayList<>(Arrays.asList(10, 11, 12, 13));\n        for (Integer num : list) {\n            if (num % 2 == 0) {\n                list.remove(num);\n            }\n        }\n    }\n}\n```\n\n问题：请给出两种安全删除集合元素的正确写法。",
@@ -16917,7 +16917,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "MEDIUM",
     "content": "某同学试图用增强 `for-each` 循环将数组中每个能被 3 整除的元素翻倍，但运行后发现数组内容完全没有变化：\n```java\nimport java.util.Arrays;\n\npublic class DoubleDemo {\n    public static void main(String[] args) {\n        int[] arr = {5, 6, 11, 9};\n        for (int num : arr) {\n            if (num % 3 == 0) {\n                num = num * 2;\n            }\n        }\n        System.out.println(Arrays.toString(arr)); // 实际仍输出 [5, 6, 11, 9]\n    }\n}\n```\n请分析：\n\n问题：请写出能正确原地修改数组元素的循环代码。",
@@ -16930,7 +16930,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "EASY",
     "content": "阅读以下集合操作代码，运行时在第 2 行抛出了 `UnsupportedOperationException`：\n```java\nimport java.util.Arrays;\nimport java.util.List;\n\npublic class AsListDemo {\n    public static void main(String[] args) {\n        List<String> list = Arrays.asList(\"Java\", \"Python\");\n        list.add(\"Go\"); // 抛出 UnsupportedOperationException\n    }\n}\n```\n\n问题：如果希望基于已有元素初始化一个支持增删操作的可变 `List`，请写出正确的创建代码。",
@@ -16943,7 +16943,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "EASY",
     "content": "阅读以下条件判断代码：\n```java\nint a = 2;\nint b = 10;\nint c = 1;\nif (a > b && ++c > 0) {\n    // do something\n}\n```\n调试发现，执行完该 `if` 语句后，变量 `c` 的值仍然是 `1`。请回答：\n\n问题：请举一个日常 Java 开发中利用 `&&` 短路特性避免 `NullPointerException` 的典型代码写法。",
@@ -16956,7 +16956,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "HARD",
     "content": "阅读以下 `switch` 评分加分代码：\n```java\nint level = 1;\nint bonus = 10;\nswitch (level) {\n    case 1:\n        bonus += 5;\n    case 2:\n        bonus += 3;\n        break;\n    case 3:\n        bonus += 1;\n}\n```\n预期当 `level = 1` 时仅加 `5` 分（即 `bonus` 为 `15`），但实际运行后 `bonus` 却变成了 `18`。请回答：\n\n问题：Java 14 及以上版本提供的箭头 `switch`（`->`）语法如何从根源上避免 `case` 漏写 `break` 导致的穿透错误？请用箭头语法改写上述 `switch`。",
@@ -16969,7 +16969,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "MEDIUM",
     "content": "阅读以下关于 `HashMap` 的代码片段：\n```java\nMap<String, Integer> map = new HashMap<>();\nInteger r1 = map.put(\"KeyX\", 82);\nInteger r2 = map.put(\"KeyX\", 475);\n```\n运行发现 `map.size()` 为 `1`，原有值 `82` 被覆盖。请回答：\n\n问题：若业务需求为：① “仅当键不存在时才存入，避免覆盖已有数据”；② “当键已存在时将新旧值相加合并”，分别应改用 `Map` 接口中的哪个方法（写出调用代码）？",
@@ -16982,7 +16982,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "MEDIUM",
     "content": "阅读以下使用可变对象作为 `HashSet` 元素的代码：\n```java\nimport java.util.HashSet;\nimport java.util.Objects;\nimport java.util.Set;\n\nclass User {\n    int id;\n    User(int id) { this.id = id; }\n    @Override\n    public boolean equals(Object o) {\n        return (o instanceof User) && ((User) o).id == this.id;\n    }\n    @Override\n    public int hashCode() { return Objects.hash(id); }\n}\n\npublic class TestMutableKey {\n    public static void main(String[] args) {\n        Set<User> set = new HashSet<>();\n        User u = new User(1);\n        set.add(u);\n        u.id = 2; // 存入后修改了参与 hashCode 计算的字段\n        System.out.println(set.contains(u)); // 实际输出 false\n        System.out.println(set.remove(u));   // 实际输出 false\n    }\n}\n```\n程序运行后 `set.contains(u)` 和 `set.remove(u)` 均返回 `false`，导致对象滞留在集合中无法删除。请回答：\n\n问题：在工程实践中，设计作为 `HashSet` 元素或 `HashMap` 键（Key）的类时应遵循什么原则？",
@@ -16995,7 +16995,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "MEDIUM",
     "content": "阅读以下重载方法代码：\n```java\npublic class OverloadTest {\n    public void process(int i) {\n        System.out.print(\"A\");\n    }\n    public void process(Integer i) {\n        System.out.print(\"B\");\n    }\n    public void process(Object o) {\n        System.out.print(\"C\");\n    }\n    public static void main(String[] args) {\n        new OverloadTest().process(Integer.valueOf(100));\n    }\n}\n```\n已知直接运行会输出 `B`；若删除 `process(Integer i)` 方法，同一调用会输出 `C` 还是 `A`？请分析：\n\n问题：如果在保留全部三个方法的前提下再新增一个 `public void process(String s)`，然后调用 `new OverloadTest().process(null);`，编译时会出现什么结果？为什么？",
@@ -17008,7 +17008,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第6章 常用类与异常处理",
     "difficulty": "MEDIUM",
     "content": "阅读以下异常处理代码，该代码在编译阶段直接报错：\n```java\npublic class CatchOrderDemo {\n    public static int divide(int a, int b) {\n        try {\n            return a / b;\n        } catch (Exception e) {\n            System.out.println(\"捕获通用异常\");\n            return -1;\n        } catch (ArithmeticException e) {\n            System.out.println(\"除数不能为0\");\n            return 0;\n        }\n    }\n}\n```\n\n问题：`ArithmeticException` 属于受检异常（Checked Exception）还是非受检异常（Unchecked Exception）？如果方法内不加 `try-catch`，方法签名上是否必须声明 `throws ArithmeticException`？",
@@ -17021,7 +17021,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第1章 Java简介",
     "difficulty": "MEDIUM",
     "content": "某同学将如下代码保存在 `D:\\HelloWorld.java` 中，在 `D:\\` 目录下执行 `javac HelloWorld.java` 成功通过编译，但随后执行 `java HelloWorld` 时却报错：`错误: 找不到或无法加载主类 HelloWorld`。\n\n```java\nclass Hello {\n    public static void main(String[] args) {\n        System.out.print(\"Welcome to \");\n        System.out.println(\"Java!\");\n        System.out.println(\"Expt01 Done.\");\n    }\n}\n```\n\n问题：应执行什么命令才能正常运行该程序？",
@@ -17034,7 +17034,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第1章 Java简介",
     "difficulty": "MEDIUM",
     "content": "某同学将如下代码保存在 `D:\\HelloWorld.java` 中，在 `D:\\` 目录下执行 `javac HelloWorld.java` 成功通过编译，但随后执行 `java HelloWorld` 时却报错：`错误: 找不到或无法加载主类 HelloWorld`。\n\n```java\nclass Hello {\n    public static void main(String[] args) {\n        System.out.print(\"Welcome to \");\n        System.out.println(\"Java!\");\n        System.out.println(\"Expt01 Done.\");\n    }\n}\n```\n\n问题：如果给 `class Hello` 加上 `public` 修饰符（即 `public class Hello`），执行 `javac HelloWorld.java` 会发生什么？应如何解决？",
@@ -17047,7 +17047,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "MEDIUM",
     "content": "阅读以下 Java 程序，已知运行后控制台依次输出 `15Hello`、`Hello78`、`x=7, y=12`、`-1`：\n\n```java\npublic class OperatorDemo {\n    public static void main(String[] args) {\n        System.out.println(8 + 7 + \"Hello\");\n        System.out.println(\"Hello\" + 7 + 8);\n        int x = 5;\n        int y = x++ + ++x;\n        System.out.println(\"x=\" + x + \", y=\" + y);\n        System.out.println(-10 % 3);\n    }\n}\n```\n\n请结合 Java 运算符规则逐一解释：\n\n问题：逐步拆解 `int y = x++ + ++x;` 的求值过程，说明为何最终 `x=7` 且 `y=12`。",
@@ -17060,7 +17060,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "MEDIUM",
     "content": "阅读以下 Java 程序，已知运行后控制台依次输出 `15Hello`、`Hello78`、`x=7, y=12`、`-1`：\n\n```java\npublic class OperatorDemo {\n    public static void main(String[] args) {\n        System.out.println(8 + 7 + \"Hello\");\n        System.out.println(\"Hello\" + 7 + 8);\n        int x = 5;\n        int y = x++ + ++x;\n        System.out.println(\"x=\" + x + \", y=\" + y);\n        System.out.println(-10 % 3);\n    }\n}\n```\n\n请结合 Java 运算符规则逐一解释：\n\n问题：为什么 `-10 % 3` 的结果是 `-1` 而不是数学上常见的正余数 `2`？",
@@ -17073,7 +17073,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "HARD",
     "content": "阅读以下包含冒泡排序与带标签跳转语句的 Java 程序（已知运行后输出 `12 28 62 88` 和 `sum=8`）：\n\n```java\npublic class ArrayLoopDemo {\n    public static void main(String[] args) {\n        int[] arr = {62, 12, 88, 28};\n        for (int i = 0; i < arr.length - 1; i++) {\n            for (int j = 0; j < arr.length - 1 - i; j++) {\n                if (arr[j] > arr[j + 1]) {\n                    int tmp = arr[j];\n                    arr[j] = arr[j + 1];\n                    arr[j + 1] = tmp;\n                }\n            }\n        }\n        // ... 省略数组打印代码 ...\n\n        int sum = 0;\n        Outer:\n        for (int r = 1; r <= 3; r++) {\n            for (int c = 1; c <= 3; c++) {\n                if (r == 2 && c == 2) {\n                    break Outer;\n                }\n                sum += r * c;\n            }\n        }\n        System.out.println(\"sum=\" + sum);\n    }\n}\n```\n\n问题：若传入的数组本身已经有序，当前冒泡排序仍会执行全部轮次。请说明如何引入一个布尔标志位进行提前结束优化。",
@@ -17086,7 +17086,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第2章 Java编程基础",
     "difficulty": "HARD",
     "content": "阅读以下包含冒泡排序与带标签跳转语句的 Java 程序（已知运行后输出 `12 28 62 88` 和 `sum=8`）：\n\n```java\npublic class ArrayLoopDemo {\n    public static void main(String[] args) {\n        int[] arr = {62, 12, 88, 28};\n        for (int i = 0; i < arr.length - 1; i++) {\n            for (int j = 0; j < arr.length - 1 - i; j++) {\n                if (arr[j] > arr[j + 1]) {\n                    int tmp = arr[j];\n                    arr[j] = arr[j + 1];\n                    arr[j + 1] = tmp;\n                }\n            }\n        }\n        // ... 省略数组打印代码 ...\n\n        int sum = 0;\n        Outer:\n        for (int r = 1; r <= 3; r++) {\n            for (int c = 1; c <= 3; c++) {\n                if (r == 2 && c == 2) {\n                    break Outer;\n                }\n                sum += r * c;\n            }\n        }\n        System.out.println(\"sum=\" + sum);\n    }\n}\n```\n\n问题：若将 `break Outer;` 改为不带标签的普通 `break;`，循环控制流会发生什么变化？",
@@ -17099,7 +17099,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "MEDIUM",
     "content": "阅读以下水池案例程序，已知运行后控制台依次输出第 1、2、3 轮后水量为 `2`、`1`、`0`：\n\n```java\nclass Pool {\n    public static int water = 3;\n\n    public void inWater() {\n        water += 2;\n    }\n\n    public static void outWater() {\n        if (water >= 3) {\n            water -= 3;\n        } else {\n            water = 0;\n        }\n    }\n}\n\npublic class TestPool {\n    public static void main(String[] args) {\n        Pool p1 = new Pool();\n        Pool p2 = new Pool();\n        int step = 1;\n        while (Pool.water > 0) {\n            p1.inWater();\n            Pool.outWater();\n            System.out.println(\"第\" + step + \"轮后水量：\" + p2.water);\n            step++;\n        }\n    }\n}\n```\n\n问题：如果去掉 `water` 字段上的 `static` 修饰符，程序在编译阶段哪些位置会直接报错？请指出具体原因。",
@@ -17112,7 +17112,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "MEDIUM",
     "content": "阅读以下水池案例程序，已知运行后控制台依次输出第 1、2、3 轮后水量为 `2`、`1`、`0`：\n\n```java\nclass Pool {\n    public static int water = 3;\n\n    public void inWater() {\n        water += 2;\n    }\n\n    public static void outWater() {\n        if (water >= 3) {\n            water -= 3;\n        } else {\n            water = 0;\n        }\n    }\n}\n\npublic class TestPool {\n    public static void main(String[] args) {\n        Pool p1 = new Pool();\n        Pool p2 = new Pool();\n        int step = 1;\n        while (Pool.water > 0) {\n            p1.inWater();\n            Pool.outWater();\n            System.out.println(\"第\" + step + \"轮后水量：\" + p2.water);\n            step++;\n        }\n    }\n}\n```\n\n问题：从代码规范角度看，第 25 行写作 `p2.water` 虽然能编译，但为什么不推荐这样写？",
@@ -17125,7 +17125,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "HARD",
     "content": "阅读以下包含静态代码块、构造代码块及构造方法重载调用的 Java 程序：\n\n```java\npublic class InitOrderDemo {\n    private static String tag = \"S\";\n    private String name;\n\n    static {\n        System.out.println(\"1. 静态代码块: \" + tag);\n    }\n\n    {\n        System.out.println(\"2. 构造代码块\");\n    }\n\n    public InitOrderDemo() {\n        this(\"默认名称\");\n        System.out.println(\"4. 无参构造方法结束\");\n    }\n\n    public InitOrderDemo(String name) {\n        this.name = name;\n        System.out.println(\"3. 有参构造方法: \" + this.name);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"--- 第一次创建 ---\");\n        InitOrderDemo d1 = new InitOrderDemo();\n        System.out.println(\"--- 第二次创建 ---\");\n        InitOrderDemo d2 = new InitOrderDemo(\"自定义\");\n    }\n}\n```\n\n已知运行后依次输出：\n`1. 静态代码块: S` → `--- 第一次创建 ---` → `2. 构造代码块` → `3. 有参构造方法: 默认名称` → `4. 无参构造方法结束` → `--- 第二次创建 ---` → `2. 构造代码块` → `3. 有参构造方法: 自定义`。\n\n请结合 JVM 初始化机制回答：\n\n问题：第一次 `new InitOrderDemo()` 先后经过无参和有参两个构造方法，为什么“构造代码块”只执行了一次？",
@@ -17138,7 +17138,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第3章 面向对象编程",
     "difficulty": "HARD",
     "content": "阅读以下包含静态代码块、构造代码块及构造方法重载调用的 Java 程序：\n\n```java\npublic class InitOrderDemo {\n    private static String tag = \"S\";\n    private String name;\n\n    static {\n        System.out.println(\"1. 静态代码块: \" + tag);\n    }\n\n    {\n        System.out.println(\"2. 构造代码块\");\n    }\n\n    public InitOrderDemo() {\n        this(\"默认名称\");\n        System.out.println(\"4. 无参构造方法结束\");\n    }\n\n    public InitOrderDemo(String name) {\n        this.name = name;\n        System.out.println(\"3. 有参构造方法: \" + this.name);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"--- 第一次创建 ---\");\n        InitOrderDemo d1 = new InitOrderDemo();\n        System.out.println(\"--- 第二次创建 ---\");\n        InitOrderDemo d2 = new InitOrderDemo(\"自定义\");\n    }\n}\n```\n\n已知运行后依次输出：\n`1. 静态代码块: S` → `--- 第一次创建 ---` → `2. 构造代码块` → `3. 有参构造方法: 默认名称` → `4. 无参构造方法结束` → `--- 第二次创建 ---` → `2. 构造代码块` → `3. 有参构造方法: 自定义`。\n\n请结合 JVM 初始化机制回答：\n\n问题：如果把无参构造方法中的 `this(\"默认名称\");` 移到 `System.out.println(\"4. 无参构造方法结束\");` 之后，编译会发生什么？",
@@ -17151,7 +17151,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第4章 面向对象的特性",
     "difficulty": "MEDIUM",
     "content": "阅读以下继承与方法重写代码：\n\n```java\nclass Bird {\n    protected String name;\n\n    public Bird(String name) {\n        this.name = name;\n        System.out.println(\"Bird构造：\" + name);\n    }\n\n    public void fly() {\n        System.out.println(name + \"：我要飞得更高！\");\n    }\n}\n\nclass Penguin extends Bird {\n    public Penguin(String name) {\n        super(name);\n        System.out.println(\"Penguin构造：\" + name);\n    }\n\n    @Override\n    public void fly() {\n        System.out.println(name + \"：想要飞，却飞呀飞不高！\");\n        super.fly();\n    }\n}\n```\n\n请分析代码结构并回答：\n\n问题：在 `Penguin.fly()` 中，如果误将 `super.fly();` 写成了 `fly();`，运行时会发生什么严重问题（写出具体错误/异常类名及原因）？",
@@ -17164,7 +17164,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第4章 面向对象的特性",
     "difficulty": "HARD",
     "content": "阅读以下 Java 程序：\n\n```java\nclass Animal {\n    String tag = \"Animal\";\n\n    public void eat() {\n        System.out.println(\"动物吃食物\");\n    }\n\n    public static void info() {\n        System.out.println(\"静态方法：Animal\");\n    }\n}\n\nclass Cat extends Animal {\n    String tag = \"Cat\";\n\n    @Override\n    public void eat() {\n        System.out.println(\"猫吃猫粮\");\n    }\n\n    public static void info() {\n        System.out.println(\"静态方法：Cat\");\n    }\n\n    public void catchMice() {\n        System.out.println(\"猫抓老鼠\");\n    }\n}\n\npublic class TestPoly {\n    public static void main(String[] args) {\n        Animal a = new Cat();\n        System.out.println(a.tag);   // 输出: Animal\n        a.eat();                     // 输出: 猫吃猫粮\n        a.info();                    // 输出: 静态方法：Animal\n        if (a instanceof Cat) {\n            Cat c = (Cat) a;\n            System.out.println(c.tag); // 输出: Cat\n            c.catchMice();             // 输出: 猫抓老鼠\n        }\n    }\n}\n```\n\n请结合绑定机制分析并回答：\n\n问题：如果去掉 `if (a instanceof Cat)` 判断而直接写 `Cat c = (Cat) a;`，当 `a` 实际指向另一个子类 `Dog` 对象时会引发什么问题？",
@@ -17177,7 +17177,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第4章 面向对象的特性",
     "difficulty": "HARD",
     "content": "阅读以下 Java 程序：\n\n```java\nclass Animal {\n    String tag = \"Animal\";\n\n    public void eat() {\n        System.out.println(\"动物吃食物\");\n    }\n\n    public static void info() {\n        System.out.println(\"静态方法：Animal\");\n    }\n}\n\nclass Cat extends Animal {\n    String tag = \"Cat\";\n\n    @Override\n    public void eat() {\n        System.out.println(\"猫吃猫粮\");\n    }\n\n    public static void info() {\n        System.out.println(\"静态方法：Cat\");\n    }\n\n    public void catchMice() {\n        System.out.println(\"猫抓老鼠\");\n    }\n}\n\npublic class TestPoly {\n    public static void main(String[] args) {\n        Animal a = new Cat();\n        System.out.println(a.tag);   // 输出: Animal\n        a.eat();                     // 输出: 猫吃猫粮\n        a.info();                    // 输出: 静态方法：Animal\n        if (a instanceof Cat) {\n            Cat c = (Cat) a;\n            System.out.println(c.tag); // 输出: Cat\n            c.catchMice();             // 输出: 猫抓老鼠\n        }\n    }\n}\n```\n\n请结合绑定机制分析并回答：\n\n问题：为什么不能直接通过 `a.catchMice()` 调用该方法，必须先转型为 `Cat`？",
@@ -17190,7 +17190,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第5章 抽象类和接口",
     "difficulty": "MEDIUM",
     "content": "阅读以下基于模板方法模式与接口多态的 Java 程序：\n\n```java\nabstract class BusinessHandler {\n    public final void execute() {\n        System.out.println(\"1. 取号排队\");\n        handle();\n        System.out.println(\"3. 服务评价\");\n    }\n\n    public abstract void handle();\n}\n\nclass SaveMoneyHandler extends BusinessHandler {\n    @Override\n    public void handle() {\n        System.out.println(\"2. 办理存款业务\");\n    }\n}\n\ninterface USB {\n    void turnOn();\n}\n\npublic class TestPatternAndInterface {\n    public static void main(String[] args) {\n        BusinessHandler handler = new SaveMoneyHandler();\n        handler.execute();\n\n        USB device = () -> System.out.println(\"USB设备已通过Lambda启动\");\n        device.turnOn();\n    }\n}\n```\n\n请分析设计原理并回答：\n\n问题：`USB` 接口为什么可以直接使用 Lambda 表达式实例化？如果在 `USB` 中再新增一个抽象方法 `void turnOff();`，Lambda 表达式处会出现什么编译问题？如果新增的是 `default void check() {}` 呢？",
@@ -17203,7 +17203,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第5章 抽象类和接口",
     "difficulty": "HARD",
     "content": "阅读以下包含成员内部类、静态内部类与匿名内部类的 Java 程序：\n\n```java\ninterface Greeting {\n    void say(String target);\n}\n\nclass Outer {\n    private String name = \"外部类\";\n    private static String tag = \"STATIC_TAG\";\n\n    class Inner {\n        private String name = \"内部类\";\n\n        public void show() {\n            String name = \"局部变量\";\n            System.out.println(name);\n            System.out.println(this.name);\n            System.out.println(Outer.this.name);\n        }\n    }\n\n    static class StaticInner {\n        public void printTag() {\n            System.out.println(\"静态内部类访问：\" + tag);\n        }\n    }\n}\n```\n\n请分析内部类机制并回答：\n\n问题：如果在 `StaticInner.printTag()` 中尝试直接访问外部类的实例成员 `name`，能否通过编译？为什么？",
@@ -17216,7 +17216,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第5章 抽象类和接口",
     "difficulty": "HARD",
     "content": "阅读以下包含成员内部类、静态内部类与匿名内部类的 Java 程序：\n\n```java\ninterface Greeting {\n    void say(String target);\n}\n\nclass Outer {\n    private String name = \"外部类\";\n    private static String tag = \"STATIC_TAG\";\n\n    class Inner {\n        private String name = \"内部类\";\n\n        public void show() {\n            String name = \"局部变量\";\n            System.out.println(name);\n            System.out.println(this.name);\n            System.out.println(Outer.this.name);\n        }\n    }\n\n    static class StaticInner {\n        public void printTag() {\n            System.out.println(\"静态内部类访问：\" + tag);\n        }\n    }\n}\n```\n\n请分析内部类机制并回答：\n\n问题：对比成员内部类 `Inner` 与静态内部类 `StaticInner` 在实例化方式以及“是否持有外部类实例引用”方面的区别（提示：说明潜在内存泄漏风险）。",
@@ -17229,7 +17229,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第6章 常用类与异常处理",
     "difficulty": "MEDIUM",
     "content": "阅读以下涉及 `String`、`StringBuilder` 与包装类的 Java 程序（已知运行输出依次为 `2025`、`2:EXAM`、`ello-World`、`true,false,true`）：\n\n```java\npublic class TestCommonClasses {\n    public static void main(String[] args) {\n        String raw = \"  Java_2025.exam  \";\n        String trimmed = raw.trim();\n        System.out.println(trimmed.substring(5, 9));\n\n        String[] parts = trimmed.split(\"\\\\.\");\n        System.out.println(parts.length + \":\" + parts[1].toUpperCase());\n\n        StringBuilder sb = new StringBuilder(\"Hello\");\n        sb.append(\"World\").insert(5, \"-\").delete(0, 1);\n        System.out.println(sb.toString());\n\n        Integer a = 100, b = 100;\n        Integer c = 200, d = 200;\n        System.out.println((a == b) + \",\" + (c == d) + \",\" + c.equals(d));\n    }\n}\n```\n\n请分析其中的核心机制并回答：\n\n问题：为什么 `a == b`（值为 100）结果是 `true`，而 `c == d`（值为 200）结果却是 `false`？实际工程中比较两个 `Integer` 对象应遵循什么规范？",
@@ -17242,7 +17242,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第6章 常用类与异常处理",
     "difficulty": "HARD",
     "content": "阅读以下包含 `try-catch-finally` 与 `return` 语句的 Java 程序：\n\n```java\npublic class TestExceptionFlow {\n    public static int compute(int divisor) {\n        int result = 1;\n        try {\n            System.out.println(\"try开始\");\n            result = 10 / divisor;\n            return result;\n        } catch (ArithmeticException e) {\n            System.out.println(\"catch捕获：\" + e.getMessage());\n            result = -1;\n            return result;\n        } finally {\n            System.out.println(\"finally执行\");\n            result = 999;\n        }\n    }\n\n    public static void main(String[] args) {\n        int val = compute(0);\n        System.out.println(\"返回值：\" + val);\n    }\n}\n```\n\n已知调用 `compute(0)` 时，控制台依次输出 `try开始`、`catch捕获：/ by zero`、`finally执行`、`返回值：-1`。请分析：\n\n问题：如果把返回值类型从基本类型 `int` 改为可变引用类型 `StringBuilder`（在 `catch` 中 `return sb;` 而在 `finally` 中调用 `sb.append(\"_finally\");`），调用方拿到的字符串内容是否会包含 `\"_finally\"`？请解释原因。",
@@ -17255,7 +17255,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "HARD",
     "content": "阅读以下使用自定义类作为 `HashMap` 键的 Java 程序：\n\n```java\nimport java.util.HashMap;\nimport java.util.Map;\nimport java.util.Objects;\n\nclass Vehicle {\n    private String code;\n    private String line;\n\n    public Vehicle(String code, String line) {\n        this.code = code;\n        this.line = line;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (o == null || getClass() != o.getClass()) return false;\n        Vehicle vehicle = (Vehicle) o;\n        return Objects.equals(code, vehicle.code);\n    }\n\n    @Override\n    public int hashCode() {\n        return Objects.hash(code);\n    }\n}\n\npublic class TestMapKey {\n    public static void main(String[] args) {\n        Map<Vehicle, Double> incomeMap = new HashMap<>();\n        Vehicle v1 = new Vehicle(\"BUS001\", \"1路\");\n        Vehicle v2 = new Vehicle(\"SUB001\", \"1号线\");\n        Vehicle v3 = new Vehicle(\"BUS001\", \"1路快线\");\n\n        incomeMap.put(v1, incomeMap.getOrDefault(v1, 0.0) + 1.0);\n        incomeMap.put(v2, incomeMap.getOrDefault(v2, 0.0) + 6.0);\n        incomeMap.put(v3, incomeMap.getOrDefault(v3, 0.0) + 2.0);\n\n        System.out.println(\"车辆数: \" + incomeMap.size());\n        System.out.println(\"BUS001收入: \" + incomeMap.get(new Vehicle(\"BUS001\", \"任意路线\")));\n    }\n}\n```\n\n已知程序运行后输出 `车辆数: 2`、`BUS001收入: 3.0`。请分析并回答：\n\n问题：如果开发者只重写了 `Vehicle.equals()` 而忘记重写 `hashCode()`，上述两行打印的结果会变成什么？请结合 `HashMap` 查找原理说明原因。",
@@ -17268,7 +17268,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第7章 集合框架",
     "difficulty": "MEDIUM",
     "content": "阅读以下使用 `TreeSet` 定制排序的 Java 程序：\n\n```java\nimport java.util.Comparator;\nimport java.util.TreeSet;\n\nclass Student {\n    String name;\n    int age;\n\n    public Student(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n\n    @Override\n    public String toString() {\n        return name + \":\" + age;\n    }\n}\n\npublic class TestTreeSetComp {\n    public static void main(String[] args) {\n        TreeSet<Student> set = new TreeSet<>(new Comparator<Student>() {\n            @Override\n            public int compare(Student s1, Student s2) {\n                return s2.age - s1.age;\n            }\n        });\n        set.add(new Student(\"张三\", 20));\n        set.add(new Student(\"李四\", 22));\n        set.add(new Student(\"王五\", 19));\n        set.add(new Student(\"赵六\", 20));\n        System.out.println(\"个数: \" + set.size());\n    }\n}\n```\n\n程序向 `TreeSet` 添加了 4 个不同姓名的学生，但运行后发现 `set.size()` 仅为 `3`，且“赵六:20”丢失了。请回答：\n\n问题：若需求要求“按年龄降序排列；当年龄相同时，按姓名升序排列并保留不同姓名的学生”，请写出修改后的 `compare` 方法实现。",
@@ -17281,7 +17281,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第8章 输入输出流",
     "difficulty": "HARD",
     "content": "阅读以下使用字符内存流与 `LineNumberReader` 的 Java 程序：\n\n```java\nimport java.io.CharArrayReader;\nimport java.io.IOException;\nimport java.io.LineNumberReader;\n\npublic class TestLineNumber {\n    public static void main(String[] args) throws IOException {\n        String text = \"Java IO\\nBufferedReader\\nFileWriter\";\n        char[] chars = text.toCharArray();\n        try (LineNumberReader lnr = new LineNumberReader(new CharArrayReader(chars))) {\n            lnr.setLineNumber(10);\n            String line;\n            while ((line = lnr.readLine()) != null) {\n                System.out.println(lnr.getLineNumber() + \":\" + line);\n            }\n        }\n    }\n}\n```\n\n运行后发现，虽然代码调用了 `lnr.setLineNumber(10)`，但第一行输出的却是 `11:Java IO` 而不是 `10:Java IO`。请分析并回答：\n\n问题：代码中 `try (LineNumberReader lnr = new LineNumberReader(new CharArrayReader(chars)))` 使用了什么 Java 语法特性？退出 `try` 块时，内层被包装的 `CharArrayReader` 是否会自动关闭？",
@@ -17294,7 +17294,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第8章 输入输出流",
     "difficulty": "HARD",
     "content": "阅读以下使用字节数组缓冲区进行数据拷贝的 Java 程序：\n\n```java\nimport java.io.ByteArrayInputStream;\nimport java.io.ByteArrayOutputStream;\nimport java.io.IOException;\n\npublic class TestBufferBug {\n    public static void main(String[] args) throws IOException {\n        byte[] source = \"ABCDEFG\".getBytes();\n        ByteArrayInputStream bis = new ByteArrayInputStream(source);\n        ByteArrayOutputStream bos = new ByteArrayOutputStream();\n\n        byte[] buf = new byte[4];\n        int len;\n        while ((len = bis.read(buf)) != -1) {\n            bos.write(buf); // 存在 Bug 的写入语句\n        }\n        System.out.println(\"实际写入长度: \" + bos.size());\n        System.out.println(\"输出内容: \" + bos.toString());\n    }\n}\n```\n\n运行后发现：源数据 `\"ABCDEFG\"` 长度仅 7 字节，但实际写入长度变成了 `8`，输出内容变成了 `ABCDEFGD`（末尾多出一个脏字符 `'D'`）。请回答：\n\n问题：为避免末尾多出脏字符 `'D'`，请给出修复后的正确写入代码。",
@@ -17307,7 +17307,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第9章 图形用户界面",
     "difficulty": "MEDIUM",
     "content": "阅读以下 Swing 界面代码：\n\n```java\nimport javax.swing.*;\nimport java.awt.*;\n\npublic class ClickCounterDemo {\n    private static int count = 0;\n\n    public static void main(String[] args) {\n        JFrame frame = new JFrame(\"计数器\");\n        frame.setLayout(new BorderLayout());\n\n        JLabel label = new JLabel(\"点击次数: 0\", SwingConstants.CENTER);\n        JButton btn = new JButton(\"点我加2\");\n\n        btn.addActionListener(e -> {\n            count += 2;\n            label.setText(\"点击次数: \" + count);\n        });\n\n        frame.add(label);\n        frame.add(btn, BorderLayout.SOUTH);\n        frame.setSize(300, 150);\n        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n        frame.setVisible(true);\n    }\n}\n```\n\n请分析代码中的布局与语法机制并回答：\n\n问题：如果将类静态变量 `private static int count = 0;` 删除，改为在 `main` 方法内部声明普通局部变量 `int count = 0;`，Lambda 表达式内的 `count += 2;` 为什么会直接编译报错？",
@@ -17320,7 +17320,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第9章 图形用户界面",
     "difficulty": "HARD",
     "content": "阅读以下使用 `JComboBox` 和 `ItemListener` 的 Swing 代码：\n\n```java\nimport javax.swing.*;\nimport java.awt.*;\nimport java.awt.event.ItemEvent;\nimport java.awt.event.ItemListener;\n\npublic class ComboDemo {\n    public static void main(String[] args) {\n        JFrame frame = new JFrame(\"课程选择\");\n        frame.setLayout(new FlowLayout());\n\n        String[] courses = {\"Java\", \"Python\", \"C++\"};\n        JComboBox<String> comboBox = new JComboBox<>(courses);\n        comboBox.addItemListener(new ItemListener() {\n            @Override\n            public void itemStateChanged(ItemEvent e) {\n                if (e.getStateChange() == ItemEvent.SELECTED) {\n                    System.out.println(\"当前选中: \" + e.getItem());\n                }\n            }\n        });\n\n        frame.add(comboBox);\n        frame.setSize(260, 120);\n        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n        frame.setVisible(true);\n    }\n}\n```\n\n调试中发现：如果删去 `if (e.getStateChange() == ItemEvent.SELECTED)` 判断，当用户将下拉框从 `\"Java\"` 切换为 `\"Python\"` 时，控制台竟会打印 **2 次**日志（先打印 `\"Java\"`，再打印 `\"Python\"`）。请回答：\n\n问题：如果监听器中不是简单打印日志，而是根据选中的课程去查询数据库或发起网络请求，漏写该状态判断会导致什么实际问题？",
@@ -17333,7 +17333,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第10章 多线程",
     "difficulty": "MEDIUM",
     "content": "阅读以下模拟多平台预售商品的 Java 程序，回答问题：\n```java\npublic class PresaleBugDemo {\n    static class SaleTask implements Runnable {\n        private int stock = 5;\n\n        @Override\n        public void run() {\n            while (true) {\n                Object lock = new Object();\n                synchronized (lock) {\n                    if (stock <= 0) {\n                        break;\n                    }\n                    try {\n                        Thread.sleep(50);\n                    } catch (InterruptedException e) {\n                        Thread.currentThread().interrupt();\n                    }\n                    stock--;\n                    System.out.println(Thread.currentThread().getName() + \" 售出1件，剩余：\" + stock);\n                }\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        SaleTask task = new SaleTask();\n        new Thread(task, \"京东\").start();\n        new Thread(task, \"淘宝\").start();\n        new Thread(task, \"拼多多\").start();\n    }\n}\n```\n\n问题：该程序运行时会出现超卖与重复售出同一库存号的并发安全问题，请指出导致该问题的根本原因，并给出正确的修改方案。",
@@ -17346,7 +17346,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第10章 多线程",
     "difficulty": "HARD",
     "content": "阅读以下多线程程序，分析其运行行为并回答问题：\n```java\npublic class DeadLockDemo {\n    private static final Object LOCK_A = new Object();\n    private static final Object LOCK_B = new Object();\n\n    public static void main(String[] args) {\n        Thread t1 = new Thread(() -> {\n            synchronized (LOCK_A) {\n                System.out.println(\"线程1已获取 LOCK_A，等待 LOCK_B...\");\n                try { Thread.sleep(100); } catch (InterruptedException e) {}\n                synchronized (LOCK_B) {\n                    System.out.println(\"线程1同时获取了 LOCK_A 和 LOCK_B\");\n                }\n            }\n        });\n\n        Thread t2 = new Thread(() -> {\n            synchronized (LOCK_B) {\n                System.out.println(\"线程2已获取 LOCK_B，等待 LOCK_A...\");\n                try { Thread.sleep(100); } catch (InterruptedException e) {}\n                synchronized (LOCK_A) {\n                    System.out.println(\"线程2同时获取了 LOCK_B 和 LOCK_A\");\n                }\n            }\n        });\n\n        t1.start();\n        t2.start();\n    }\n}\n```\n\n问题：该程序运行时极易发生死锁并永久挂起，请解释产生死锁的原因，并提出至少两种避免死锁的方法。",
@@ -17359,7 +17359,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第11章 网络编程",
     "difficulty": "MEDIUM",
     "content": "阅读以下 UDP 接收端与发送端核心代码片段：\n```java\n// 接收端\nDatagramSocket receiver = new DatagramSocket(8090);\nbyte[] buf = new byte[1024];\nDatagramPacket dp = new DatagramPacket(buf, buf.length);\nreceiver.receive(dp);\nString msg1 = new String(dp.getData(), 0, dp.getLength(), \"UTF-8\");\nString msg2 = new String(dp.getData(), \"UTF-8\");\nSystem.out.println(\"msg1长度=\" + msg1.length() + \", 内容=\" + msg1);\nSystem.out.println(\"msg2长度=\" + msg2.length());\nreceiver.close();\n\n// 发送端\nDatagramSocket sender = new DatagramSocket();\nbyte[] data = \"HelloUDP\".getBytes(\"UTF-8\");\nDatagramPacket sendPacket = new DatagramPacket(\n        data, data.length, InetAddress.getByName(\"127.0.0.1\"), 8090);\nsender.send(sendPacket);\nsender.close();\n```\n正常运行时，接收端控制台打印：`msg1长度=8, 内容=HelloUDP` 和 `msg2长度=1024`，且 `msg2.equals(\"HelloUDP\")` 返回 `false`。请回答：\n\n问题：为什么 `msg2.length()` 是 `1024` 且 `msg2.equals(\"HelloUDP\")` 为 `false`？实际开发中应采用哪种解码写法？",
@@ -17372,7 +17372,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第11章 网络编程",
     "difficulty": "HARD",
     "content": "阅读以下 TCP 服务端与客户端代码片段，回答问题：\n```java\n// 服务端\nServerSocket ss = new ServerSocket(9090);\nSocket s = ss.accept();\nInputStream is = s.getInputStream();\nbyte[] b = new byte[1024];\nint len;\nwhile ((len = is.read(b)) != -1) {\n    System.out.print(new String(b, 0, len, \"UTF-8\"));\n}\nOutputStream os = s.getOutputStream();\nos.write(\"服务器已收到\".getBytes(\"UTF-8\"));\ns.close();\nss.close();\n\n// 客户端\nSocket cs = new Socket(\"127.0.0.1\", 9090);\nOutputStream cos = cs.getOutputStream();\ncos.write(\"这是客户端发的消息\".getBytes(\"UTF-8\"));\nInputStream cis = cs.getInputStream();\nbyte[] cb = new byte[1024];\nint clen;\nwhile ((clen = cis.read(cb)) != -1) {\n    System.out.print(new String(cb, 0, clen, \"UTF-8\"));\n}\ncs.close();\n```\n\n问题：先启动服务端再启动客户端后，服务端打印消息但双方都会永久阻塞卡住、无法正常退出，请分析产生该阻塞现象的原因，并给出两种可行的修改方案。",
@@ -17385,7 +17385,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第12章 数据库编程",
     "difficulty": "HARD",
     "content": "阅读以下模拟用户登录校验的 JDBC 代码片段（表 `t_user` 包含 `id, name, password` 字段，已存在记录 `('Tony', '123456')`）：\n```java\npublic static boolean login(Connection conn, String username, String password) throws SQLException {\n    Statement stmt = conn.createStatement();\n    String sql = \"SELECT * FROM t_user WHERE name = '\" + username\n            + \"' AND password = '\" + password + \"'\";\n    ResultSet rs = stmt.executeQuery(sql);\n    boolean success = rs.next();\n    return success;\n}\n```\n\n问题：该方法在 JDBC 数据库连接等资源管理上存在什么隐患？",
@@ -17398,7 +17398,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第12章 数据库编程",
     "difficulty": "HARD",
     "content": "阅读以下模拟用户登录校验的 JDBC 代码片段（表 `t_user` 包含 `id, name, password` 字段，已存在记录 `('Tony', '123456')`）：\n```java\npublic static boolean login(Connection conn, String username, String password) throws SQLException {\n    Statement stmt = conn.createStatement();\n    String sql = \"SELECT * FROM t_user WHERE name = '\" + username\n            + \"' AND password = '\" + password + \"'\";\n    ResultSet rs = stmt.executeQuery(sql);\n    boolean success = rs.next();\n    return success;\n}\n```\n\n问题：请使用 `PreparedStatement` 和 `try-with-resources` 重写该方法。",
@@ -17411,7 +17411,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读下面的推箱子玩家移动坐标处理程序（假设游戏地图为 `6 × 6` 网格，合法坐标范围均为 `0` 到 `5`）：\n```java\npublic class PlayerMoveDemo {\n    public static void main(String[] args) {\n        int x = 0;\n        int y = 0;\n        String[] keys = {\"UP\", \"LEFT\", \"RIGHT\", \"DOWN\"};\n        for (String key : keys) {\n            if (key.equals(\"UP\")) {\n                y = y - 1;\n            } else if (key.equals(\"DOWN\")) {\n                y = y + 1;\n            } else if (key.equals(\"LEFT\")) {\n                x = x - 1;\n            } else if (key.equals(\"RIGHT\")) {\n                x = x + 1;\n            }\n        }\n    }\n}\n```\n请结合推箱子项目坐标系与健壮性要求回答：\n\n问题：当玩家初始位置在 `(0, 0)` 时，上述代码直接处理 `\"UP\"` 和 `\"LEFT\"` 存在什么逻辑缺陷？请修改代码加入防越界边界校验（保证 `0 <= x <= 5` 且 `0 <= y <= 5`）。",
@@ -17424,7 +17424,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读下面统计推箱子二维地图元素的程序（约定：`1` 代表墙，`2` 代表箱子，`0` 代表空地，`4` 代表目的地，`5` 代表已到达目的地的箱子）：\n```java\npublic class MapCountDemo {\n    public static void main(String[] args) {\n        int[][] map = {\n            {1, 1, 1, 1, 1},\n            {1, 0, 2, 4, 1},\n            {1, 5, 0, 0, 1},\n            {1, 1, 1, 1, 1}\n        };\n        int wallCount = 0;\n        int boxCount = 0;\n        for (int i = 0; i < map.length; i++) {\n            for (int j = 0; j < map[i].length; j++) {\n                if (map[i][j] == 1) wallCount++;\n                else if (map[i][j] == 2) boxCount++;\n            }\n        }\n    }\n}\n```\n请分析代码并回答：\n\n问题：关卡加载器需要校验“总箱子数必须等于总目的地数”才算合法地图。考虑到状态 `5` 同时代表“箱子 + 目的地”，请写出正确的 `totalBoxes` 与 `totalTargets` 统计逻辑。",
@@ -17437,7 +17437,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读下面的单行地图向右移动与撞墙判断代码（约定：`1` 代表墙，`0` 代表空地）：\n```java\npublic class WallCheckDemo {\n    public static void main(String[] args) {\n        int[] row = {1, 0, 0, 1};\n        int playerX = 1;\n        for (int step = 1; step <= 2; step++) {\n            int nextX = playerX + 1;\n            if (row[nextX] == 1) {\n                System.out.println(\"第\" + step + \"步:撞墙，留在\" + playerX);\n            } else {\n                playerX = nextX;\n                System.out.println(\"第\" + step + \"步:移动到\" + playerX);\n            }\n        }\n    }\n}\n```\n请分析代码的边界安全性并回答：\n\n问题：请修改 `if` 条件，在检测 `row[nextX] == 1` 之前加入越界防护，并说明为什么两个条件的先后顺序不能互换。",
@@ -17450,7 +17450,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读下面用于判断推箱子关卡是否通关的代码：\n```java\npublic class WinCheckDemo {\n    public static boolean isLevelFinished(boolean[] arrived) {\n        boolean finish = true;\n        for (boolean status : arrived) {\n            if (!status) {\n                finish = false;\n                break;\n            }\n        }\n        return finish;\n    }\n}\n```\n请分析该算法的逻辑边界并回答：\n\n问题：当传入空数组 `new boolean[0]`（表示异常关卡中 0 个箱子）时，当前方法会返回 `true`（误判通关）。请修改代码，使 `arrived` 为 `null` 或空数组时安全返回 `false`。",
@@ -17463,7 +17463,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "MEDIUM",
     "content": "阅读下面将数字地图转换为字符图形并逐行打印的代码：\n```java\npublic class PrintMapDemo {\n    public static void main(String[] args) {\n        int[][] map = {\n            {1, 1, 1, 1},\n            {1, 3, 2, 1},\n            {1, 1, 1, 1}\n        };\n        for (int i = 0; i < map.length; i++) {\n            StringBuilder line = new StringBuilder();\n            for (int j = 0; j < map[i].length; j++) {\n                if (map[i][j] == 1) line.append('#');\n                else if (map[i][j] == 2) line.append('B');\n                else if (map[i][j] == 3) line.append('P');\n                else line.append('.');\n            }\n            System.out.println(line.toString());\n        }\n    }\n}\n```\n请分析代码性能与作用域问题并回答：\n\n问题：如果开发者为了“复用对象”，将 `StringBuilder line = new StringBuilder();` 移到了外层 `for` 循环之外，但忘记在每行末尾清空，渲染出的地图会出现什么显示缺陷？应调用哪个方法清空它？",
@@ -17476,7 +17476,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "MEDIUM",
     "content": "阅读下面模拟玩家向右推箱子的简化代码（约定：`1` 代表墙，`4` 代表目的地，`0` 代表空地）：\n```java\npublic class PushBoxDemo {\n    public static void main(String[] args) {\n        int[] map = {1, 0, 0, 4, 1};\n        int playerX = 1;\n        int boxX = 2;\n        int next1 = playerX + 1;\n        int next2 = playerX + 2;\n        if (next1 == boxX && map[next2] != 1) {\n            boxX = next2;\n            playerX = next1;\n        }\n        boolean arrived = (map[boxX] == 4);\n    }\n}\n```\n请结合真实多箱子关卡的需求分析代码缺陷与扩展方案：\n\n问题：当前代码只支持向右移动（`+1`、`+2`）。如果希望用同一套逻辑同时支持向左（`-1`）和向右（`+1`）推箱子，应如何引入方向偏移量 `dx` 进行重构？",
@@ -17489,7 +17489,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小王让 AI 写了一段计算数组成绩总分的 Java 代码，如下所示：\n```java\npublic class ScoreSumDemo {\n    public static void main(String[] args) {\n        int[] scores = {80, 90, 85};\n        int sum = 0;\n        for (int i = 0; i <= scores.length; i++) {\n            sum += scores[i];\n        }\n        System.out.println(\"总分: \" + sum);\n    }\n}\n```\n请分析代码并回答：\n\n问题：上述代码运行时会抛出数组下标越界异常，应如何修改循环条件才能修复该错误？",
@@ -17502,7 +17502,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小王让 AI 写了一段计算数组成绩总分的 Java 代码，如下所示：\n```java\npublic class ScoreSumDemo {\n    public static void main(String[] args) {\n        int[] scores = {80, 90, 85};\n        int sum = 0;\n        for (int i = 0; i <= scores.length; i++) {\n            sum += scores[i];\n        }\n        System.out.println(\"总分: \" + sum);\n    }\n}\n```\n请分析代码并回答：\n\n问题：在 AI 辅助编程实践中，如果将该逻辑封装为 `sumScores(int[] scores)` 方法，除常规数组外，你还应设计哪两类边界测试用例来验证 AI 生成代码的健壮性？",
@@ -17515,7 +17515,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "MEDIUM",
     "content": "小李用 AI 生成了一段判断用户名是否为 `\"admin\"` 的代码，但运行后发现控制台意外输出了“登录失败”：\n```java\npublic class LoginCheckDemo {\n    public static void main(String[] args) {\n        String input = new String(\"admin\");\n        if (input == \"admin\") {\n            System.out.println(\"登录成功\");\n        } else {\n            System.out.println(\"登录失败\");\n        }\n    }\n}\n```\n\n问题：应如何修改判断条件？并说明为什么工程规范更推荐写成 `\"admin\".equals(input)` 而不是 `input.equals(\"admin\")`？",
@@ -17528,7 +17528,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "阅读以下在空项目目录中依次执行的 Git 命令：\n```bash\ngit init\ngit add Main.java\ngit commit -m \"init: 添加主程序\"\ngit status\n```\n假设执行前目录下已新建好文件 Main.java，且提交后没有再修改任何文件。请回答：\n\n问题：执行最后一条 git status 后，Git 会提示工作区处于什么状态？",
@@ -17541,7 +17541,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "MEDIUM",
     "content": "阅读以下在已有 main 分支的 Git 仓库中依次执行的命令：\n```bash\ngit branch feature-login\ngit checkout feature-login\ngit add Login.java\ngit commit -m \"feat: 完成登录模块\"\ngit checkout main\ngit merge feature-login\n```\n\n问题：第 4 条命令提交的 Login.java 最初保存在哪个分支上？",
@@ -17554,7 +17554,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "MEDIUM",
     "content": "阅读以下在已有 main 分支的 Git 仓库中依次执行的命令：\n```bash\ngit branch feature-login\ngit checkout feature-login\ngit add Login.java\ngit commit -m \"feat: 完成登录模块\"\ngit checkout main\ngit merge feature-login\n```\n\n问题：最后两条命令执行完成后，main 分支中是否已经包含 Login.java 的修改？",
@@ -17567,7 +17567,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子项目 `MainFrame` 面板切换方法代码：\n```java\npublic void setPanel(JPanel panel) {\n    Container c = getContentPane();\n    c.removeAll();\n    c.add(panel, BorderLayout.CENTER);\n    validate();\n    ________; // 空白处\n}\n```\n\n问题：空白处应填写哪一条语句，以确保切换新面板后窗口画面立即刷新重绘？",
@@ -17580,7 +17580,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "某同学想在不修改 `StarPanel` 的前提下，让推箱子主窗体启动时标题显示版本号，于是修改了 `MainFrame` 构造方法如下，但运行后发现标题依然是 `\"推箱子游戏\"`，没有变成带版本号的标题：\n```java\npublic MainFrame() {\n    setTitle(\"推箱子游戏 - v1.2\"); // ① 同学修改了这里\n    setResizable(false);\n    setSize(width, height);\n    setPanel(new StarPanel(this)); // ② 内部执行了 this.frame.setTitle(\"推箱子游戏\")\n    GameMapUtil.clearCustomMap();\n}\n```\n\n问题：应将 `setTitle(\"推箱子游戏 - v1.2\");` 移动到代码的哪个位置才能生效？",
@@ -17593,7 +17593,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "某同学想在推箱子游戏界面左上角显示当前关卡号，将绘制文字的代码写在了 `GamePanel.paintComponent` 的如下位置，运行后发现左上角完全看不到文字：\n```java\n@Override\nprotected void paintComponent(Graphics g) {\n    super.paintComponent(g);\n    paintImage();\n    g.setColor(Color.YELLOW);\n    g.drawString(\"关卡: \" + level, 18, 27); // 同学写在了这里\n    g.drawImage(image, 0, 0, this);        // 绘制 600x600 离屏地图画面\n}\n```\n\n问题：应如何调整代码顺序才能让关卡文字正常显示在地图画面上方？",
@@ -17606,7 +17606,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "某同学想在推箱子开始界面 `StarPanel` 添加一个“游戏说明”按钮，把添加按钮的代码写进了 `paintComponent` 方法中：\n```java\n@Override\nprotected void paintComponent(Graphics g) {\n    super.paintComponent(g);\n    JButton helpBtn = new JButton(\"游戏说明\");\n    this.add(helpBtn);\n    g.drawImage(image, 0, 0, this);\n}\n```\n请分析：\n\n问题：创建并添加按钮的代码应该移到 `StarPanel` 的哪个方法中？",
@@ -17619,7 +17619,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子项目 `GamePanel` 中支持方向键与 `W/A/S/D` 移动的 `switch` 代码片段：\n```java\nswitch (key) {\n    case KeyEvent.VK_W:\n    case KeyEvent.VK_UP:\n        moveThePlayer(x, y - 1, x, y - 2);\n        break;\n    case KeyEvent.VK_R:\n        ________; // 空白处：重新开始当前第 level 关\n        break;\n}\n```\n\n问题：按 `R` 键需要重新开始当前第 `level` 关，空白处应调用什么方法（填完整调用语句）？为什么不能只修改 `level` 变量？",
@@ -17632,7 +17632,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "某同学想在推箱子 `GamePanel.moveThePlayer` 方法中添加“撞墙发出蜂鸣提示”的功能，写了如下代码，结果在 IDE 中直接报编译错误：\n```java\nif (data[xNext1][yNext1] instanceof Wall) {\n    return;\n    java.awt.Toolkit.getDefaultToolkit().beep(); // 编译报错\n}\n```\n\n问题：应如何修改才能正常编译并在撞墙时发出蜂鸣提示？",
@@ -17645,7 +17645,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子 `GamePanel.moveThePlayer` 中处理箱子推入与离开目的地的代码片段：\n```java\nif (data[xNext2][yNext2] instanceof Destination) {\n    box.arrive();\n    // 位置 A\n} else if (box.isArrived()) {\n    box.leave();\n    // 位置 B\n}\nbox.x = xNext2;\nbox.y = yNext2;\n```\n\n问题：`else if (box.isArrived())` 分支什么时候会被执行？它起到什么作用？",
@@ -17658,7 +17658,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子切关方法 `gotoAnotherLevel(int level)` 的代码片段：\n```java\nif (level > GameMapUtil.getLevelCount()) {\n    frame.setPanel(new StarPanel(frame));\n    JOptionPane.showMessageDialog(frame, \"恭喜通关！\", \"通关祝贺\", JOptionPane.INFORMATION_MESSAGE);\n} else {\n    frame.setPanel(new GamePanel(frame, level));\n}\n```\n\n问题：为什么“全部通关”提示对话框要放在这个 `if` 分支里，而不能放在 `paintComponent` 每次过关判定处？",
@@ -17671,7 +17671,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下关卡编辑器 `MapEditPanel` 中“一键铺设四周边界墙”的按钮回调代码：\n```java\nborderWall.addActionListener(e -> {\n    for (int i = 0; i < data.length; i++) {\n        for (int j = 0; j < data[i].length; j++) {\n            if (________________) { // 空白处：判断是否为四周边界格子\n                data[i][j] = new Wall();\n            }\n        }\n    }\n    repaint();\n});\n```\n\n问题：循环结束后调用 `repaint();` 的作用是什么？",
@@ -17684,7 +17684,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子关卡编辑器保存前的元素校验代码：\n```java\nint playerCnt = 0, boxCnt = 0, destCnt = 0;\nfor (int i = 0; i < data.length; i++) {\n    for (int j = 0; j < data[i].length; j++) {\n        if (data[i][j] instanceof Player) playerCnt++;\n        else if (data[i][j] instanceof Box) boxCnt++;\n        else if (data[i][j] instanceof Destination) destCnt++;\n    }\n}\nif (playerCnt != 1 || boxCnt == 0 || boxCnt != destCnt) {\n    System.out.println(\"[地图警告] 关卡配置不合法！\");\n}\n```\n\n问题：结合 `if` 判断条件，说明一个合法的推箱子自定义关卡必须同时满足哪 3 个数量条件？",
@@ -17697,7 +17697,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子 `GameMapUtil.readMap(String mapName)` 的部分代码：\n```java\npublic static Map readMap(String mapName) {\n    File f = new File(MAP_PATH, mapName);\n    if (!f.exists()) {\n        System.err.println(\"关卡不存在:\" + mapName);\n        return null;\n    }\n    RigidBody[][] data = new RigidBody[20][20];\n    try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(f)))) {\n        // ... 逐行读取并解析字符为对象 ...\n    } catch (IOException e) {\n        e.printStackTrace();\n    }\n    // 位置 X\n    return new Map(data);\n}\n```\n\n问题：`try (...)` 圆括号中声明的 `BufferedReader` 在方法退出后是否需要手动写 `br.close()`？为什么？",
@@ -17710,7 +17710,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第13章 综合项目",
     "difficulty": "EASY",
     "content": "阅读以下推箱子 `GameImageUtil` 加载 6 张游戏图片并统计耗时的代码：\n```java\npublic class GameImageUtil {\n    public static BufferedImage playerImage, boxImage1, boxImage2, wallImage, destinationImage, backgroundImage;\n    static {\n        try {\n            long start = System.currentTimeMillis();\n            playerImage = ImageIO.read(new File(IMAGE_PATH, \"player.png\"));\n            // ... 其余 5 张图片读取略 ...\n            long cost = System.currentTimeMillis() - start;\n            System.out.println(\"[资源加载] 耗时 \" + cost + \" ms\");\n        } catch (IOException e) {\n            e.printStackTrace();\n        }\n    }\n}\n```\n\n问题：如果把 `ImageIO.read(...)` 误写进 `GamePanel.paintComponent()` 中，会导致什么性能问题？",
@@ -17723,7 +17723,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小张写了一段连接数据库的 Java 代码，程序报错后他打算直接把下面整段代码复制发给公共 AI 平台求助：\n```java\nString url = \"jdbc:mysql://192.168.1.10:3306/school\";\nString user = \"root\";\nString password = \"MyRealPassword@2026\";\nString apiKey = \"sk-live-9876543210abcdef\";\nConnection conn = DriverManager.getConnection(url, user, password);\n```\n\n问题：向 AI 提问前应如何对这段代码做脱敏处理？",
@@ -17736,7 +17736,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小李让 AI 写了一段统计数组中及格人数（`>= 60`）的代码，本地运行时发现传入 `null` 会直接抛出 `NullPointerException`：\n```java\npublic static int countPass(int[] scores) {\n    int count = 0;\n    for (int s : scores) {\n        if (s >= 60) count++;\n    }\n    return count;\n}\n```\n\n问题：请在方法开头补写 3 行以内的防御代码，使 `scores` 为 `null` 时安全返回 `0`。",
@@ -17749,7 +17749,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小王让 AI 帮写一段“求 3 门课平均分（保留小数）”的代码，AI 给出了如下实现，但运行后小王发现 `(80 + 85 + 91) / 3` 算出的结果是 `85.0` 而不是精确的 `85.333...`：\n```java\npublic class AvgDemo {\n    public static void main(String[] args) {\n        int a = 80, b = 85, c = 91;\n        double avg = (a + b + c) / 3;\n        System.out.println(\"平均分: \" + avg);\n    }\n}\n```\n\n问题：应如何修改第 4 行代码，才能得到精确的浮点平均分？",
@@ -17762,7 +17762,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "阅读以下一个 Java 项目根目录下的 `.gitignore` 文件内容：\n```text\n*.class\ntarget/\nout/\n.idea/\n*.java\n```\n\n问题：请说明上述 `.gitignore` 中的 `*.class`、`target/`、`out/`、`.idea/` 这四行配置为什么应该被 Git 忽略？",
@@ -17775,7 +17775,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小赵写完 Java 作业后，依次执行了以下 Git 命令想把代码推送到 Gitee 远程仓库，但发现远程网站上并没有出现新提交的代码：\n```bash\ngit status\ngit add .\ngit push\n```\n\n问题：小赵仅执行了 `git add .` 就直接执行 `git push`（跳过了 `git commit`），请简要说明为什么这样无法把本次修改推送到远程仓库？",
@@ -17788,7 +17788,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "阅读以下在已有本地仓库中执行的 Git 命令序列，其中第 2 步留有一处空白：\n```bash\ngit branch feature-ui\n________             # 空白处：切换到新建的 feature-ui 分支\ngit add MainFrame.java\ngit commit -m \"feat: 优化主窗体界面\"\n```\n\n问题：如果漏掉第 2 步直接执行第 3、4 步，本次 `MainFrame.java` 的提交会被保存到哪个分支上？",
@@ -17801,7 +17801,7 @@
     "answerProjectPath": ""
   },
   {
-    "type": "CODE_READING",
+    "type": "SHORT_ANSWER",
     "chapter": "第14章 AI辅助编程与Git",
     "difficulty": "EASY",
     "content": "小陈换了一台新电脑继续写小组的 Java 推箱子项目，先在桌面上新建空文件夹并依次执行了以下命令：\n```bash\ngit clone https://gitee.com/team/sokoban.git\ncd sokoban\ngit log\n```\n\n问题：第 3 条 `git log` 命令的作用是什么？如果第二天队友推送了新代码，小陈在这台电脑上同步队友最新代码应改用哪一条 Git 命令？",

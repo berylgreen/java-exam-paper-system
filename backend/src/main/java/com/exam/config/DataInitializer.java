@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 import java.io.InputStream;
@@ -32,11 +33,72 @@ public class DataInitializer implements CommandLineRunner {
     private final PaperTemplateRepository paperTemplateRepository;
     private final ObjectMapper objectMapper;
     private final MetadataConfig metadataConfig;
+    private final JdbcTemplate jdbcTemplate;
 
     @Override
     public void run(String... args) {
+        migrateLegacyCodeReadingData();
         initQuestionBankIfEmpty();
         initDefaultTemplatesIfEmpty();
+    }
+
+    /**
+     * 幂等迁移历史数据：将持久化库中的 CODE_READING 题型转为 SHORT_ANSWER，
+     * 并清洗 paper_template 中遗留的 codeReadingCount / codeReadingScore 配置。
+     */
+    private void migrateLegacyCodeReadingData() {
+        try {
+            int updatedQuestions = jdbcTemplate.update(
+                    "UPDATE question SET type = 'SHORT_ANSWER' WHERE type = 'CODE_READING'");
+            if (updatedQuestions > 0) {
+                log.info("已将持久化题库中 {} 道程序分析题迁移为简答题", updatedQuestions);
+            }
+
+            List<Map<String, Object>> rows = jdbcTemplate.queryForList(
+                    "SELECT id, description, config_json FROM paper_template");
+            int updatedTemplates = 0;
+            for (Map<String, Object> row : rows) {
+                Long id = ((Number) row.get("id")).longValue();
+                String description = (String) row.get("description");
+                String configJson = (String) row.get("config_json");
+                boolean changed = false;
+
+                String newDesc = description;
+                if (newDesc != null && newDesc.contains("程序分析")) {
+                    newDesc = newDesc.replace("程序分析", "简答");
+                    changed = true;
+                }
+
+                String newConfigJson = configJson;
+                if (configJson != null && (configJson.contains("codeReadingCount") || configJson.contains("codeReadingScore"))) {
+                    Map<String, Object> cfg = objectMapper.readValue(configJson, new TypeReference<>() {});
+                    Object crCountObj = cfg.remove("codeReadingCount");
+                    Object crScoreObj = cfg.remove("codeReadingScore");
+                    int crCount = crCountObj instanceof Number ? ((Number) crCountObj).intValue() : 0;
+                    int saCount = cfg.get("shortAnswerCount") instanceof Number ? ((Number) cfg.get("shortAnswerCount")).intValue() : 0;
+                    if (crCount > 0) {
+                        cfg.put("shortAnswerCount", saCount + crCount);
+                        if (saCount == 0 && crScoreObj instanceof Number) {
+                            cfg.put("shortAnswerScore", ((Number) crScoreObj).intValue());
+                        }
+                    }
+                    newConfigJson = objectMapper.writeValueAsString(cfg);
+                    changed = true;
+                }
+
+                if (changed) {
+                    jdbcTemplate.update(
+                            "UPDATE paper_template SET description = ?, config_json = ? WHERE id = ?",
+                            newDesc, newConfigJson, id);
+                    updatedTemplates++;
+                }
+            }
+            if (updatedTemplates > 0) {
+                log.info("已迁移 {} 个包含程序分析题配置的组卷模板", updatedTemplates);
+            }
+        } catch (Exception e) {
+            log.warn("迁移历史程序分析题数据时跳过异常: {}", e.getMessage());
+        }
     }
 
     private void initQuestionBankIfEmpty() {

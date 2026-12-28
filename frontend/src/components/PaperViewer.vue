@@ -16,7 +16,7 @@
     <template v-if="paper">
       <div v-for="(section, idx) in sections" :key="idx">
         <div class="section-title">
-          {{ sectionNum(idx) }}、{{ section.type === 'CODE_READING' ? section.typeLabel + ' （需要写出分析过程）' : section.typeLabel }}
+          {{ sectionNum(idx) }}、{{ section.typeLabel }}
           <span v-if="allowAdjustCount" style="display:inline-block; margin-left: 8px;">
             (共 <el-input-number size="small" :model-value="section.questions.length" @change="(newVal) => handleCountChange(section.type, section.questions.length, newVal)" :min="0" :max="100" style="width: 100px;"></el-input-number> 题，共{{ section.totalScore }}分)
           </span>
@@ -315,8 +315,8 @@ const props = defineProps({
   }
 })
 
-const typeOrder = ['SINGLE_CHOICE','MULTIPLE_CHOICE','TRUE_FALSE','FILL_BLANK','SHORT_ANSWER','CODE_READING','PROGRAMMING']
-const typeLabels = { SINGLE_CHOICE:'单选题', MULTIPLE_CHOICE:'多选题', TRUE_FALSE:'判断题', FILL_BLANK:'填空题', SHORT_ANSWER:'简答题', CODE_READING:'程序分析题', PROGRAMMING:'编程题' }
+const typeOrder = ['SINGLE_CHOICE','MULTIPLE_CHOICE','TRUE_FALSE','FILL_BLANK','SHORT_ANSWER','PROGRAMMING']
+const typeLabels = { SINGLE_CHOICE:'单选题', MULTIPLE_CHOICE:'多选题', TRUE_FALSE:'判断题', FILL_BLANK:'填空题', SHORT_ANSWER:'简答题', PROGRAMMING:'编程题' }
 const sectionNums = ['一','二','三','四','五','六','七']
 const sectionNum = (i) => i < sectionNums.length ? sectionNums[i] : String(i + 1)
 const parseOpts = (s) => {

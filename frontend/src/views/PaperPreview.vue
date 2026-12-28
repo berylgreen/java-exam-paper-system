@@ -65,7 +65,7 @@ const sources = ref([])
 const types = [
   {value:'SINGLE_CHOICE',label:'单选题'},{value:'MULTIPLE_CHOICE',label:'多选题'},
   {value:'TRUE_FALSE',label:'判断题'},{value:'FILL_BLANK',label:'填空题'},
-  {value:'SHORT_ANSWER',label:'简答题'},{value:'CODE_READING',label:'程序分析题'},{value:'PROGRAMMING',label:'编程题'}
+  {value:'SHORT_ANSWER',label:'简答题'},{value:'PROGRAMMING',label:'编程题'}
 ]
 
 const handleExportClick = () => {

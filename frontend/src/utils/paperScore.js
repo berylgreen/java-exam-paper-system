@@ -65,6 +65,5 @@ export function calcPaperTotalScore(cfg) {
          (cfg.trueFalseCount || 0) * (cfg.trueFalseScore || 0) +
          (cfg.fillBlankCount || 0) * (cfg.fillBlankScore || 0) +
          (cfg.shortAnswerCount || 0) * (cfg.shortAnswerScore || 0) +
-         (cfg.codeReadingCount || 0) * (cfg.codeReadingScore || 0) +
          calcProgrammingTotalScore(cfg)
 }

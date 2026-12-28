@@ -136,7 +136,6 @@ const calcTotalCount = (cfg) => {
          (cfg.trueFalseCount || 0) +
          (cfg.fillBlankCount || 0) +
          (cfg.shortAnswerCount || 0) +
-         (cfg.codeReadingCount || 0) +
          (cfg.programmingCount || 0)
 }
 
