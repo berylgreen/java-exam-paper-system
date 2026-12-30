@@ -19,6 +19,10 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class PaperTemplateConfigDTO {
 
+    /** 考试科目名称（答题纸展示） */
+    @Builder.Default
+    private String subjectName = "";
+
     /** 考试时长 (分钟) */
     @Builder.Default
     private Integer durationMinutes = 120;

@@ -9,6 +9,7 @@ import java.util.List;
 @Data
 public class CreatePaperRequest {
     private String title;
+    private String subjectName;
     private Integer durationMinutes;
     private String description;
     private List<PaperQuestionItem> questions;

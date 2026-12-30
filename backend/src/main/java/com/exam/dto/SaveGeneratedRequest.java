@@ -13,6 +13,9 @@ public class SaveGeneratedRequest {
     /** 试卷标题 */
     private String title;
 
+    /** 考试科目名称 */
+    private String subjectName;
+
     /** 考试时长 (分钟) */
     private Integer durationMinutes;
 

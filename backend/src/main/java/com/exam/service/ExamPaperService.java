@@ -83,6 +83,7 @@ public class ExamPaperService {
 
         ExamPaper paper = ExamPaper.builder()
                 .title(request.getTitle())
+                .subjectName(normalizeSubjectName(request.getSubjectName()))
                 .totalScore(totalScore)
                 .durationMinutes(request.getDurationMinutes())
                 .description(request.getDescription())
@@ -146,6 +147,7 @@ public class ExamPaperService {
 
         ExamPaper paper = ExamPaper.builder()
                 .title(title)
+                .subjectName(normalizeSubjectName(req.getSubjectName()))
                 .totalScore(totalScore)
                 .durationMinutes(req.getDurationMinutes())
                 .description("自动组卷生成")
@@ -204,6 +206,7 @@ public class ExamPaperService {
 
         PaperDTO dto = new PaperDTO();
         dto.setTitle(title);
+        dto.setSubjectName(normalizeSubjectName(req.getSubjectName()));
         dto.setTotalScore(totalScore);
         dto.setDurationMinutes(req.getDurationMinutes());
         dto.setDescription("自动组卷生成");
@@ -232,6 +235,7 @@ public class ExamPaperService {
 
         ExamPaper paper = ExamPaper.builder()
                 .title(req.getTitle())
+                .subjectName(normalizeSubjectName(req.getSubjectName()))
                 .totalScore(totalScore)
                 .durationMinutes(req.getDurationMinutes())
                 .description(req.getDescription() != null ? req.getDescription() : "自动组卷生成")
@@ -381,6 +385,38 @@ public class ExamPaperService {
         paper.setTitle(newTitle);
         paperRepository.save(paper);
         return toFullDTO(paper);
+    }
+
+    /** 更新试卷考试科目 */
+    @Transactional
+    public PaperDTO updateSubjectName(Long paperId, String subjectName) {
+        ExamPaper paper = paperRepository.findById(paperId)
+                .orElseThrow(() -> new RuntimeException("试卷不存在: " + paperId));
+        paper.setSubjectName(normalizeSubjectName(subjectName));
+        paperRepository.save(paper);
+        return toFullDTO(paper);
+    }
+
+    private String normalizeSubjectName(String subjectName) {
+        if (subjectName == null) return null;
+        String trimmed = subjectName.trim();
+        return trimmed.isEmpty() ? null : trimmed;
+    }
+
+    /** 解析答题纸使用的考试科目：优先使用试卷配置的 subjectName，否则尝试从标题书名号《...》中提取 */
+    String resolveSubjectName(PaperDTO paper) {
+        if (paper == null) return null;
+        String direct = normalizeSubjectName(paper.getSubjectName());
+        if (direct != null) {
+            return direct;
+        }
+        if (paper.getTitle() != null) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("《([^》]+)》").matcher(paper.getTitle());
+            if (m.find()) {
+                return normalizeSubjectName(m.group(1));
+            }
+        }
+        return null;
     }
 
     /** 重新排序题目 */
@@ -593,7 +629,7 @@ public class ExamPaperService {
     /**
      * 根据试卷内容动态生成答题纸 — 保留原模板的页眉、密封线、考生信息栏，动态替换题目区域
      */
-    private byte[] generateAnswerSheetBytes(PaperDTO paper, boolean withAnswer) {
+    byte[] generateAnswerSheetBytes(PaperDTO paper, boolean withAnswer) {
         try {
             org.springframework.core.io.Resource resource = new org.springframework.core.io.ClassPathResource("学号_姓名_答题纸A卷.docx");
             if (!resource.exists()) {
@@ -602,30 +638,38 @@ public class ExamPaperService {
             try (java.io.InputStream is = resource.getInputStream();
                  XWPFDocument doc = new XWPFDocument(is)) {
 
-                // 1. 提取题目中的学年和年级信息并替换模板中的占位内容，以及替换答题纸主标题
+                // 1. 提取学年、年级与考试科目信息并替换模板中的占位内容，以及替换答题纸主标题
                 String yearRegex = "\\d{4}[-—－]\\d{4}\\s*学年第[一二]学期";
                 String gradeRegex = "\\d{4}\\s*级";
                 String targetYear = null;
-                java.util.regex.Matcher yearMatcher = java.util.regex.Pattern.compile(yearRegex).matcher(paper.getTitle());
-                if (yearMatcher.find()) {
-                    targetYear = yearMatcher.group();
+                if (paper.getTitle() != null) {
+                    java.util.regex.Matcher yearMatcher = java.util.regex.Pattern.compile(yearRegex).matcher(paper.getTitle());
+                    if (yearMatcher.find()) {
+                        targetYear = yearMatcher.group();
+                    }
                 }
                 String targetGrade = null;
-                java.util.regex.Matcher gradeMatcher = java.util.regex.Pattern.compile(gradeRegex).matcher(paper.getTitle());
-                if (gradeMatcher.find()) {
-                    targetGrade = gradeMatcher.group();
+                if (paper.getTitle() != null) {
+                    java.util.regex.Matcher gradeMatcher = java.util.regex.Pattern.compile(gradeRegex).matcher(paper.getTitle());
+                    if (gradeMatcher.find()) {
+                        targetGrade = gradeMatcher.group();
+                    }
                 }
+                String targetSubject = resolveSubjectName(paper);
 
                 for (XWPFParagraph p : doc.getParagraphs()) {
                     String text = p.getText();
                     if (text == null) continue;
                     
-                    // 替换学年和年级
+                    // 替换学年、年级和考试科目
                     if (targetYear != null) {
                         replacePatternInParagraph(p, yearRegex, targetYear);
                     }
                     if (targetGrade != null) {
                         replacePatternInParagraph(p, gradeRegex, targetGrade);
+                    }
+                    if (targetSubject != null) {
+                        replacePatternInParagraph(p, "面向对象程序设计", targetSubject);
                     }
 
                     if (text.contains("答题纸") && (text.contains("A卷") || text.contains("卷"))) {
@@ -1387,6 +1431,7 @@ public class ExamPaperService {
         PaperDTO dto = new PaperDTO();
         dto.setId(paper.getId());
         dto.setTitle(paper.getTitle());
+        dto.setSubjectName(paper.getSubjectName());
         dto.setTotalScore(paper.getTotalScore());
         dto.setDurationMinutes(paper.getDurationMinutes());
         dto.setDescription(paper.getDescription());
@@ -1418,6 +1463,7 @@ public class ExamPaperService {
         PaperDTO dto = new PaperDTO();
         dto.setId(paper.getId());
         dto.setTitle(paper.getTitle());
+        dto.setSubjectName(paper.getSubjectName());
         dto.setTotalScore(paper.getTotalScore());
         dto.setDurationMinutes(paper.getDurationMinutes());
         dto.setDescription(paper.getDescription());

@@ -55,6 +55,9 @@
         <el-form-item label="试卷标题">
           <el-input v-model="form.title" placeholder="例：Java期末考试A卷"/>
         </el-form-item>
+        <el-form-item label="考试科目">
+          <el-input v-model="form.subjectName" placeholder="用于答题纸显示，例：交互媒体应用开发 / Java程序设计（留空则尝试从标题《...》提取）"/>
+        </el-form-item>
         <el-form-item label="考试时长(分)">
           <div style="display:flex;align-items:center;gap:20px;">
             <el-input-number v-model="form.durationMinutes" :min="30" :max="300" :step="10"/>
@@ -275,7 +278,7 @@ const generateDefaultTitle = () => {
 }
 
 const form = reactive({
-  title: generateDefaultTitle(), durationMinutes: 120,
+  title: generateDefaultTitle(), subjectName: '', durationMinutes: 120,
   singleChoiceCount: 15, multipleChoiceCount: 0, trueFalseCount: 0,
   fillBlankCount: 5, shortAnswerCount: 2, programmingCount: 3,
   singleChoiceScore: 2, multipleChoiceScore: 4, trueFalseScore: 2,
@@ -388,6 +391,7 @@ const savePaper = async () => {
     // 从预览数据构建保存请求
     const saveReq = {
       title: previewData.value.title,
+      subjectName: previewData.value.subjectName ?? form.subjectName,
       durationMinutes: previewData.value.durationMinutes,
       description: previewData.value.description,
       questions: previewData.value.questions.map(pq => ({
@@ -457,6 +461,7 @@ const extractConfigFromForm = () => {
   const normalizedChapters = form.chapters.map(c => (typeof c === 'string' ? c : c?.name)).filter(Boolean)
   const normalizedProgChapters = form.programmingQuestionChapters.map(c => (typeof c === 'string' ? c : c?.name)).filter(Boolean)
   return {
+    subjectName: form.subjectName || '',
     durationMinutes: form.durationMinutes,
     singleChoiceCount: form.singleChoiceCount,
     multipleChoiceCount: form.multipleChoiceCount,
@@ -490,6 +495,7 @@ const applyTemplate = async (template, silent = false) => {
   isApplyingTemplate.value = true
   try {
     selectedTemplateId.value = template.id
+    form.subjectName = cfg.subjectName ?? ''
     form.durationMinutes = cfg.durationMinutes ?? 120
     form.singleChoiceCount = cfg.singleChoiceCount ?? 0
     form.multipleChoiceCount = cfg.multipleChoiceCount ?? 0

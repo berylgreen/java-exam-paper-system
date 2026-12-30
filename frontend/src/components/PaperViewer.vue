@@ -10,7 +10,29 @@
         @keyup.enter="finishEditTitle"
         ref="titleInputRef"
       />
-      <p>总分: {{ paper.totalScore }}分 &nbsp;|&nbsp; 时间: {{ paper.durationMinutes }}分钟 &nbsp;|&nbsp; 共{{ paper.questions ? paper.questions.length : 0 }}题</p>
+      <p>
+        <span>
+          考试科目:
+          <span
+            v-if="!isEditingSubject"
+            @dblclick="startEditSubject"
+            @click="allowEdit && !paper.subjectName ? startEditSubject() : null"
+            :style="allowEdit ? 'cursor: pointer; border-bottom: 1px dashed #999; padding-bottom: 1px;' : ''"
+            :title="allowEdit ? '双击修改考试科目（用于答题纸）' : ''"
+          >{{ paper.subjectName || '未设置（双击填写）' }}</span>
+          <el-input
+            v-else
+            v-model="editSubjectValue"
+            size="small"
+            style="width: 220px; display: inline-flex;"
+            placeholder="输入考试科目名称"
+            @blur="finishEditSubject"
+            @keyup.enter="finishEditSubject"
+            ref="subjectInputRef"
+          />
+        </span>
+        &nbsp;|&nbsp; 总分: {{ paper.totalScore }}分 &nbsp;|&nbsp; 时间: {{ paper.durationMinutes }}分钟 &nbsp;|&nbsp; 共{{ paper.questions ? paper.questions.length : 0 }}题
+      </p>
     </div>
 
     <template v-if="paper">
@@ -211,7 +233,7 @@ const renderMarkdown = (text) => {
   return marked.parse(text)
 }
 
-const emit = defineEmits(['replace-question', 'edit-question', 'reorder', 'update-title', 'add-questions', 'remove-questions', 'remove-specific-question'])
+const emit = defineEmits(['replace-question', 'edit-question', 'reorder', 'update-title', 'update-subject', 'add-questions', 'remove-questions', 'remove-specific-question'])
 
 const handleCountChange = (type, oldVal, newVal) => {
   if (newVal > oldVal) {
@@ -228,6 +250,10 @@ const downloadProject = (id, type = 'project') => {
 const isEditingTitle = ref(false)
 const editTitleValue = ref('')
 const titleInputRef = ref(null)
+
+const isEditingSubject = ref(false)
+const editSubjectValue = ref('')
+const subjectInputRef = ref(null)
 
 const toggleProjectCode = async (question) => {
   if (question.showCode) {
@@ -277,6 +303,25 @@ const finishEditTitle = () => {
   isEditingTitle.value = false
   if (editTitleValue.value && editTitleValue.value.trim() !== props.paper.title) {
     emit('update-title', editTitleValue.value.trim())
+  }
+}
+
+const startEditSubject = () => {
+  if (!props.allowEdit) return
+  editSubjectValue.value = props.paper.subjectName || ''
+  isEditingSubject.value = true
+  nextTick(() => {
+    subjectInputRef.value?.focus()
+  })
+}
+
+const finishEditSubject = () => {
+  if (!isEditingSubject.value) return
+  isEditingSubject.value = false
+  const nextVal = (editSubjectValue.value || '').trim()
+  const prevVal = (props.paper.subjectName || '').trim()
+  if (nextVal !== prevVal) {
+    emit('update-subject', nextVal)
   }
 }
 

@@ -176,6 +176,20 @@ public class ExamPaperController {
         }
     }
 
+    /** 修改试卷考试科目 */
+    @PutMapping("/{id}/subject")
+    public ResponseEntity<Object> updateSubject(@PathVariable("id") Long id, @RequestBody java.util.Map<String, String> request) {
+        log.info("[API] PUT /api/papers/{}/subject 开始, subjectName={}", id, request.get("subjectName"));
+        try {
+            PaperDTO result = paperService.updateSubjectName(id, request.get("subjectName"));
+            log.info("[API] PUT /api/papers/{}/subject 完成", id);
+            return ResponseEntity.ok(result);
+        } catch (Exception e) {
+            log.error("[API] updateSubject 异常", e);
+            return ResponseEntity.status(500).body(java.util.Map.of("error", e.getMessage()));
+        }
+    }
+
     /** 重新排序试卷中的题目 */
     @PutMapping("/{id}/reorder")
     public ResponseEntity<Object> reorderQuestions(@PathVariable("id") Long id, @RequestBody ReorderRequest request) {

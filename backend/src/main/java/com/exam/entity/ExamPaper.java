@@ -24,6 +24,10 @@ public class ExamPaper {
     @Column(nullable = false, length = 200)
     private String title;
 
+    /** 考试科目名称（用于答题纸等导出展示） */
+    @Column(length = 100)
+    private String subjectName;
+
     /** 总分 */
     @Column(nullable = false)
     private Integer totalScore;

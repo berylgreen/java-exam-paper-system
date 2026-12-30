@@ -15,7 +15,7 @@
     <div v-loading="loading" class="paper-preview">
       <PaperViewer v-if="paper" :paper="paper" :show-answer="showAnswer" allow-replace allow-edit :allow-reorder="allowReorder" 
         allow-adjust-count allow-delete
-        @replace-question="handleReplace" @edit-question="handleEdit" @reorder="handleReorder" @update-title="handleUpdateTitle"
+        @replace-question="handleReplace" @edit-question="handleEdit" @reorder="handleReorder" @update-title="handleUpdateTitle" @update-subject="handleUpdateSubject"
         @add-questions="handleAddQuestions" @remove-questions="handleRemoveQuestions" @remove-specific-question="handleRemoveSpecificQuestion" />
     </div>
 
@@ -132,6 +132,16 @@ const handleUpdateTitle = async (newTitle) => {
     paper.value.title = newTitle
   } catch (e) {
     ElMessage.error('修改标题失败: ' + (e.response?.data?.message || e.message))
+  }
+}
+
+const handleUpdateSubject = async (newSubject) => {
+  try {
+    const res = await paperApi.updateSubject(route.params.id, newSubject)
+    paper.value.subjectName = res.data?.subjectName ?? newSubject
+    ElMessage.success('考试科目修改成功')
+  } catch (e) {
+    ElMessage.error('修改考试科目失败: ' + (e.response?.data?.message || e.message))
   }
 }
 

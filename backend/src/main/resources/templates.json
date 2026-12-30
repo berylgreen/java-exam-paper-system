@@ -4,6 +4,7 @@
     "description" : "",
     "isDefault" : true,
     "config" : {
+      "subjectName" : "交互媒体应用开发",
       "durationMinutes" : 120,
       "singleChoiceCount" : 15,
       "multipleChoiceCount" : 0,
@@ -51,6 +52,7 @@
     "description" : "默认期末试卷组卷规则：单选15题、填空5题、简答2题、编程3题（含项目题），覆盖第1-7章。",
     "isDefault" : false,
     "config" : {
+      "subjectName" : "Java程序设计",
       "durationMinutes" : 120,
       "singleChoiceCount" : 15,
       "multipleChoiceCount" : 0,

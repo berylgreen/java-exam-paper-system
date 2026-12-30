@@ -11,6 +11,7 @@ import java.util.List;
 public class PaperDTO {
     private Long id;
     private String title;
+    private String subjectName;
     private Integer totalScore;
     private Integer durationMinutes;
     private String description;

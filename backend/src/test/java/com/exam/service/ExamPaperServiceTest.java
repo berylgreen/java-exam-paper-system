@@ -226,4 +226,45 @@ public class ExamPaperServiceTest {
         assertEquals(25, resultWithUniform.getQuestions().get(2).getScore());
         assertEquals(52, resultWithUniform.getTotalScore());
     }
+
+    @Test
+    public void testGenerateAnswerSheet_ReplacesSubjectNameFromFieldOrTitle() throws Exception {
+        // 1. 显式设置 subjectName 时，优先使用 subjectName 替换模板中的"面向对象程序设计"
+        PaperDTO paperWithSubject = new PaperDTO();
+        paperWithSubject.setTitle("2025-2026学年第二学期2024级期末考试A卷");
+        paperWithSubject.setSubjectName("交互媒体应用开发");
+        paperWithSubject.setDurationMinutes(120);
+        paperWithSubject.setQuestions(List.of());
+
+        byte[] docxBytes = examPaperService.generateAnswerSheetBytes(paperWithSubject, false);
+        assertNotNull(docxBytes);
+        try (org.apache.poi.xwpf.usermodel.XWPFDocument doc =
+                     new org.apache.poi.xwpf.usermodel.XWPFDocument(new java.io.ByteArrayInputStream(docxBytes))) {
+            String allText = doc.getParagraphs().stream()
+                    .map(org.apache.poi.xwpf.usermodel.XWPFParagraph::getText)
+                    .reduce("", (a, b) -> a + "\n" + b);
+            assertTrue(allText.contains("交互媒体应用开发机考试卷"));
+            assertFalse(allText.contains("面向对象程序设计"));
+        }
+
+        // 2. subjectName 为空时，自动从标题书名号《...》提取
+        PaperDTO paperWithTitleBook = new PaperDTO();
+        paperWithTitleBook.setTitle("2025-2026学年第二学期2024级数媒专业《JAVA程序设计》期末试卷B卷");
+        paperWithTitleBook.setSubjectName(null);
+        paperWithTitleBook.setDurationMinutes(120);
+        paperWithTitleBook.setQuestions(List.of());
+
+        assertEquals("JAVA程序设计", examPaperService.resolveSubjectName(paperWithTitleBook));
+
+        byte[] docxBytesFallback = examPaperService.generateAnswerSheetBytes(paperWithTitleBook, false);
+        assertNotNull(docxBytesFallback);
+        try (org.apache.poi.xwpf.usermodel.XWPFDocument doc =
+                     new org.apache.poi.xwpf.usermodel.XWPFDocument(new java.io.ByteArrayInputStream(docxBytesFallback))) {
+            String allText = doc.getParagraphs().stream()
+                    .map(org.apache.poi.xwpf.usermodel.XWPFParagraph::getText)
+                    .reduce("", (a, b) -> a + "\n" + b);
+            assertTrue(allText.contains("JAVA程序设计机考试卷"));
+            assertFalse(allText.contains("面向对象程序设计"));
+        }
+    }
 }
