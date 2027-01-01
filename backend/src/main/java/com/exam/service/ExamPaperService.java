@@ -55,7 +55,10 @@ public class ExamPaperService {
     public void generateAndSaveRubric(Long id) {
         ExamPaper paper = paperRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("试卷不存在"));
-        
+
+        // 先按导出大题顺序规范化题号，确保数据库顺序与试卷展示/导出顺序完全一致
+        normalizeQuestionOrders(paper);
+
         // 构造 DTO 传递给 AI 服务
         PaperDTO dto = toFullDTO(paper);
         String rubricMd = gradingRubricAiService.generateRubric(dto);
@@ -356,6 +359,7 @@ public class ExamPaperService {
             }
         }
         
+        normalizeQuestionOrders(paper);
         recalculateTotalScore(paper);
         paperRepository.save(paper);
         return toFullDTO(paper);
@@ -372,9 +376,44 @@ public class ExamPaperService {
         paperQuestionRepository.delete(pqToRemove);
         paper.getPaperQuestions().remove(pqToRemove);
         
+        normalizeQuestionOrders(paper);
         recalculateTotalScore(paper);
         paperRepository.save(paper);
         return toFullDTO(paper);
+    }
+
+    /**
+     * 按试卷导出的大题题型顺序与同题型原顺序，重新规整 questionOrder 为连续的 1..N
+     */
+    private void normalizeQuestionOrders(ExamPaper paper) {
+        List<PaperQuestion> pqs = paper.getPaperQuestions();
+        if (pqs == null || pqs.isEmpty()) {
+            return;
+        }
+        List<QuestionType> typeOrder = List.of(
+                QuestionType.SINGLE_CHOICE,
+                QuestionType.MULTIPLE_CHOICE,
+                QuestionType.TRUE_FALSE,
+                QuestionType.FILL_BLANK,
+                QuestionType.SHORT_ANSWER,
+                QuestionType.PROGRAMMING
+        );
+        pqs.sort(Comparator
+                .comparingInt((PaperQuestion pq) -> {
+                    int idx = typeOrder.indexOf(pq.getQuestion().getType());
+                    return idx >= 0 ? idx : Integer.MAX_VALUE;
+                })
+                .thenComparingInt(pq -> pq.getQuestionOrder() != null ? pq.getQuestionOrder() : Integer.MAX_VALUE)
+                .thenComparingLong(pq -> pq.getId() != null ? pq.getId() : Long.MAX_VALUE));
+
+        int order = 1;
+        for (PaperQuestion pq : pqs) {
+            if (!Integer.valueOf(order).equals(pq.getQuestionOrder())) {
+                pq.setQuestionOrder(order);
+                paperQuestionRepository.save(pq);
+            }
+            order++;
+        }
     }
 
     /** 更新试卷名称 */
@@ -1725,27 +1764,29 @@ public class ExamPaperService {
     private void renderMarkdownBlocksToWord(XWPFDocument doc, XWPFParagraph initialParagraph, String text, String defaultColor) {
         if (text == null || text.isEmpty()) return;
 
-        String[] lines = text.split("\n");
+        String[] lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n", -1);
         boolean inCodeBlock = false;
         XWPFParagraph currentPara = initialParagraph;
 
         for (int i = 0; i < lines.length; i++) {
             String line = lines[i];
+            String trimmed = line.trim();
 
-            if (line.trim().startsWith("```")) {
+            // 1. 代码块围栏
+            if (trimmed.startsWith("```")) {
                 inCodeBlock = !inCodeBlock;
                 if (inCodeBlock) {
-                    currentPara = doc.createParagraph();
+                    currentPara = ensureFreshParagraph(doc, currentPara);
                     org.openxmlformats.schemas.wordprocessingml.x2006.main.CTPPr ppr = currentPara.getCTP().getPPr();
                     if (ppr == null) ppr = currentPara.getCTP().addNewPPr();
                     org.openxmlformats.schemas.wordprocessingml.x2006.main.CTShd shd = ppr.isSetShd() ? ppr.getShd() : ppr.addNewShd();
                     shd.setVal(org.openxmlformats.schemas.wordprocessingml.x2006.main.STShd.CLEAR);
                     shd.setColor("auto");
                     shd.setFill("F4F4F4");
-                    currentPara.setSpacingBefore(100);
-                    currentPara.setSpacingAfter(100);
+                    currentPara.setSpacingBefore(80);
+                    currentPara.setSpacingAfter(80);
                 } else {
-                    currentPara = doc.createParagraph();
+                    currentPara = null;
                 }
                 continue;
             }
@@ -1757,69 +1798,296 @@ public class ExamPaperService {
                 XWPFRun run = currentPara.createRun();
                 run.setText(line);
                 run.setFontFamily("Consolas");
-                run.setFontSize(10);
+                run.setFontSize(9.5);
                 if (defaultColor != null) {
                     run.setColor(defaultColor);
                 }
-            } else {
-                if (i > 0 && !currentPara.getRuns().isEmpty() && !line.trim().isEmpty()) {
-                    currentPara.createRun().addBreak();
-                } else if (i > 0 && line.trim().isEmpty()) {
-                     currentPara.createRun().addBreak();
-                     continue;
-                }
-                
-                boolean isHeading = false;
-                String processedLine = line;
-                if (processedLine.trim().startsWith("#")) {
-                    processedLine = processedLine.replaceFirst("^#+\\s*", "");
-                    isHeading = true;
-                }
-                
-                java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("(\\*\\*(.*?)\\*\\*)|(`(.*?)`)|(\\*([^\\*]+)\\*)");
-                java.util.regex.Matcher matcher = pattern.matcher(processedLine);
-
-                int lastEnd = 0;
-                while (matcher.find()) {
-                    if (matcher.start() > lastEnd) {
-                        XWPFRun run = currentPara.createRun();
-                        run.setText(processedLine.substring(lastEnd, matcher.start()));
-                        run.setFontFamily("宋体");
-                        run.setFontSize(isHeading ? 12 : 10.5);
-                        if (isHeading) run.setBold(true);
-                        if (defaultColor != null) run.setColor(defaultColor);
-                    }
-
-                    XWPFRun run = currentPara.createRun();
-                    if (matcher.group(1) != null) {
-                        run.setText(matcher.group(2));
-                        run.setBold(true);
-                        run.setFontFamily("宋体");
-                    } else if (matcher.group(3) != null) {
-                        run.setText(matcher.group(4));
-                        run.setFontFamily("Consolas");
-                        if (isHeading) run.setBold(true);
-                    } else if (matcher.group(5) != null) {
-                        run.setText(matcher.group(6));
-                        run.setItalic(true);
-                        run.setFontFamily("宋体");
-                        if (isHeading) run.setBold(true);
-                    }
-                    run.setFontSize(isHeading ? 12 : 10.5);
-                    if (defaultColor != null) run.setColor(defaultColor);
-                    
-                    lastEnd = matcher.end();
-                }
-
-                if (lastEnd < processedLine.length()) {
-                    XWPFRun run = currentPara.createRun();
-                    run.setText(processedLine.substring(lastEnd));
-                    run.setFontFamily("宋体");
-                    run.setFontSize(isHeading ? 12 : 10.5);
-                    if (isHeading) run.setBold(true);
-                    if (defaultColor != null) run.setColor(defaultColor);
-                }
+                continue;
             }
+
+            // 2. 空行：结束当前段落，避免在同一段落里堆砌硬换行
+            if (trimmed.isEmpty()) {
+                if (currentPara != null && !currentPara.getRuns().isEmpty()) {
+                    currentPara = null;
+                }
+                continue;
+            }
+
+            // 3. Markdown 表格：当前行包含 | 且下一行是表格分隔行（如 |---|---|）
+            if (i + 1 < lines.length && isMarkdownTableRow(trimmed) && isMarkdownTableSeparator(lines[i + 1].trim())) {
+                List<String[]> rows = new ArrayList<>();
+                rows.add(parseMarkdownTableRow(trimmed));
+                List<ParagraphAlignment> alignments = parseMarkdownTableAlignments(lines[i + 1].trim());
+                i += 2;
+                while (i < lines.length && isMarkdownTableRow(lines[i].trim())) {
+                    rows.add(parseMarkdownTableRow(lines[i].trim()));
+                    i++;
+                }
+                i--; // 外层 for 会自增
+                renderMarkdownTableToWord(doc, rows, alignments, defaultColor);
+                currentPara = null;
+                continue;
+            }
+
+            // 4. 水平分隔线（--- / *** / ___）
+            if (trimmed.matches("^([-*_]\\s*){3,}$")) {
+                XWPFParagraph hrPara = ensureFreshParagraph(doc, currentPara);
+                hrPara.setBorderBottom(Borders.SINGLE);
+                hrPara.setSpacingBefore(80);
+                hrPara.setSpacingAfter(80);
+                currentPara = null;
+                continue;
+            }
+
+            // 5. 多级标题（# / ## / ### / ####）
+            java.util.regex.Matcher headingMatcher = java.util.regex.Pattern.compile("^(#{1,6})\\s+(.*)$").matcher(trimmed);
+            if (headingMatcher.matches()) {
+                int level = headingMatcher.group(1).length();
+                String headingText = headingMatcher.group(2).trim();
+                XWPFParagraph hPara = ensureFreshParagraph(doc, currentPara);
+                if (hPara.getCTP().getPPr() == null) {
+                    hPara.getCTP().addNewPPr();
+                }
+                hPara.setKeepNext(true);
+                double fontSize;
+                String fontFamily;
+                if (level == 1) {
+                    fontSize = 15;
+                    fontFamily = "黑体";
+                    hPara.setSpacingBefore(180);
+                    hPara.setSpacingAfter(100);
+                } else if (level == 2) {
+                    fontSize = 13;
+                    fontFamily = "黑体";
+                    hPara.setSpacingBefore(160);
+                    hPara.setSpacingAfter(80);
+                } else if (level == 3) {
+                    fontSize = 11.5;
+                    fontFamily = "黑体";
+                    hPara.setSpacingBefore(120);
+                    hPara.setSpacingAfter(60);
+                } else {
+                    fontSize = 10.5;
+                    fontFamily = "宋体";
+                    hPara.setSpacingBefore(80);
+                    hPara.setSpacingAfter(40);
+                }
+                appendInlineMarkdownRuns(hPara, headingText, defaultColor, fontSize, fontFamily, true);
+                currentPara = null;
+                continue;
+            }
+
+            // 6. 引用块（> ...）
+            if (trimmed.startsWith(">")) {
+                String quoteText = trimmed.replaceFirst("^>+\\s?", "");
+                XWPFParagraph qPara = ensureFreshParagraph(doc, currentPara);
+                qPara.setIndentationLeft(320);
+                qPara.setBorderLeft(Borders.SINGLE);
+                org.openxmlformats.schemas.wordprocessingml.x2006.main.CTPPr ppr = qPara.getCTP().getPPr();
+                if (ppr == null) ppr = qPara.getCTP().addNewPPr();
+                org.openxmlformats.schemas.wordprocessingml.x2006.main.CTShd shd = ppr.isSetShd() ? ppr.getShd() : ppr.addNewShd();
+                shd.setVal(org.openxmlformats.schemas.wordprocessingml.x2006.main.STShd.CLEAR);
+                shd.setColor("auto");
+                shd.setFill("F8F8F8");
+                qPara.setSpacingBefore(40);
+                qPara.setSpacingAfter(40);
+                appendInlineMarkdownRuns(qPara, quoteText, defaultColor != null ? defaultColor : "444444", 10.5, "宋体", false);
+                currentPara = null;
+                continue;
+            }
+
+            // 7. 无序列表（- / *）
+            java.util.regex.Matcher bulletMatcher = java.util.regex.Pattern.compile("^(\\s*)[-*+]\\s+(.*)$").matcher(line);
+            if (bulletMatcher.matches()) {
+                int indentLevel = bulletMatcher.group(1).length() / 2;
+                String itemText = bulletMatcher.group(2);
+                XWPFParagraph liPara = ensureFreshParagraph(doc, currentPara);
+                liPara.setIndentationLeft(360 + indentLevel * 240);
+                liPara.setIndentationHanging(180);
+                liPara.setSpacingBefore(20);
+                liPara.setSpacingAfter(20);
+                appendInlineMarkdownRuns(liPara, "• " + itemText, defaultColor, 10.5, "宋体", false);
+                currentPara = null;
+                continue;
+            }
+
+            // 8. 普通文本行
+            if (currentPara == null) {
+                currentPara = doc.createParagraph();
+                currentPara.setSpacingBefore(30);
+                currentPara.setSpacingAfter(30);
+            } else if (!currentPara.getRuns().isEmpty() && i > 0) {
+                currentPara.createRun().addBreak();
+            }
+            appendInlineMarkdownRuns(currentPara, line, defaultColor, 10.5, "宋体", false);
+        }
+    }
+
+    private XWPFParagraph ensureFreshParagraph(XWPFDocument doc, XWPFParagraph currentPara) {
+        if (currentPara != null && currentPara.getRuns().isEmpty()) {
+            return currentPara;
+        }
+        return doc.createParagraph();
+    }
+
+    private boolean isMarkdownTableRow(String trimmedLine) {
+        return trimmedLine.contains("|") && trimmedLine.replace("|", "").trim().length() > 0;
+    }
+
+    private boolean isMarkdownTableSeparator(String trimmedLine) {
+        if (!trimmedLine.contains("|") || !trimmedLine.contains("-")) {
+            return false;
+        }
+        String normalized = trimmedLine;
+        if (normalized.startsWith("|")) normalized = normalized.substring(1);
+        if (normalized.endsWith("|")) normalized = normalized.substring(0, normalized.length() - 1);
+        String[] cells = normalized.split("\\|");
+        if (cells.length == 0) return false;
+        for (String cell : cells) {
+            if (!cell.trim().matches("^:?-{2,}:?$")) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private String[] parseMarkdownTableRow(String trimmedLine) {
+        String normalized = trimmedLine;
+        if (normalized.startsWith("|")) normalized = normalized.substring(1);
+        if (normalized.endsWith("|")) normalized = normalized.substring(0, normalized.length() - 1);
+        String[] rawCells = normalized.split("\\|", -1);
+        String[] cells = new String[rawCells.length];
+        for (int i = 0; i < rawCells.length; i++) {
+            cells[i] = rawCells[i].trim();
+        }
+        return cells;
+    }
+
+    private List<ParagraphAlignment> parseMarkdownTableAlignments(String separatorLine) {
+        String[] cells = parseMarkdownTableRow(separatorLine);
+        List<ParagraphAlignment> alignments = new ArrayList<>();
+        for (String cell : cells) {
+            boolean left = cell.startsWith(":");
+            boolean right = cell.endsWith(":");
+            if (left && right) {
+                alignments.add(ParagraphAlignment.CENTER);
+            } else if (right) {
+                alignments.add(ParagraphAlignment.RIGHT);
+            } else {
+                alignments.add(ParagraphAlignment.LEFT);
+            }
+        }
+        return alignments;
+    }
+
+    private void renderMarkdownTableToWord(XWPFDocument doc, List<String[]> rows,
+                                           List<ParagraphAlignment> alignments, String defaultColor) {
+        if (rows.isEmpty()) return;
+        int colCount = rows.stream().mapToInt(r -> r.length).max().orElse(0);
+        if (colCount == 0) return;
+
+        XWPFTable table = doc.createTable(rows.size(), colCount);
+        table.setWidth("100%");
+        table.setCellMargins(60, 100, 60, 100);
+
+        // 设置统一细边框
+        org.openxmlformats.schemas.wordprocessingml.x2006.main.CTTblPr tblPr = table.getCTTbl().getTblPr();
+        if (tblPr == null) tblPr = table.getCTTbl().addNewTblPr();
+        org.openxmlformats.schemas.wordprocessingml.x2006.main.CTTblBorders borders =
+                tblPr.isSetTblBorders() ? tblPr.getTblBorders() : tblPr.addNewTblBorders();
+        setTableBorder(borders.isSetTop() ? borders.getTop() : borders.addNewTop());
+        setTableBorder(borders.isSetBottom() ? borders.getBottom() : borders.addNewBottom());
+        setTableBorder(borders.isSetLeft() ? borders.getLeft() : borders.addNewLeft());
+        setTableBorder(borders.isSetRight() ? borders.getRight() : borders.addNewRight());
+        setTableBorder(borders.isSetInsideH() ? borders.getInsideH() : borders.addNewInsideH());
+        setTableBorder(borders.isSetInsideV() ? borders.getInsideV() : borders.addNewInsideV());
+
+        for (int r = 0; r < rows.size(); r++) {
+            XWPFTableRow row = table.getRow(r);
+            row.setCantSplitRow(true);
+            boolean isHeader = (r == 0);
+            if (isHeader) {
+                row.setRepeatHeader(true);
+            }
+            String[] cells = rows.get(r);
+            for (int c = 0; c < colCount; c++) {
+                XWPFTableCell cell = row.getCell(c);
+                cell.setVerticalAlignment(XWPFTableCell.XWPFVertAlign.CENTER);
+                if (isHeader) {
+                    org.openxmlformats.schemas.wordprocessingml.x2006.main.CTTcPr tcPr = cell.getCTTc().getTcPr();
+                    if (tcPr == null) tcPr = cell.getCTTc().addNewTcPr();
+                    org.openxmlformats.schemas.wordprocessingml.x2006.main.CTShd shd =
+                            tcPr.isSetShd() ? tcPr.getShd() : tcPr.addNewShd();
+                    shd.setVal(org.openxmlformats.schemas.wordprocessingml.x2006.main.STShd.CLEAR);
+                    shd.setColor("auto");
+                    shd.setFill("F2F2F2");
+                }
+                XWPFParagraph cellPara = cell.getParagraphs().isEmpty()
+                        ? cell.addParagraph()
+                        : cell.getParagraphs().get(0);
+                cellPara.setSpacingBefore(20);
+                cellPara.setSpacingAfter(20);
+                if (c < alignments.size()) {
+                    cellPara.setAlignment(alignments.get(c));
+                }
+                String cellText = c < cells.length ? cells[c] : "";
+                appendInlineMarkdownRuns(cellPara, cellText, defaultColor, 10, "宋体", isHeader);
+            }
+        }
+    }
+
+    private void setTableBorder(org.openxmlformats.schemas.wordprocessingml.x2006.main.CTBorder border) {
+        border.setVal(org.openxmlformats.schemas.wordprocessingml.x2006.main.STBorder.SINGLE);
+        border.setSz(java.math.BigInteger.valueOf(4));
+        border.setSpace(java.math.BigInteger.ZERO);
+        border.setColor("BFBFBF");
+    }
+
+    private void appendInlineMarkdownRuns(XWPFParagraph para, String text, String defaultColor,
+                                          double fontSize, String defaultFont, boolean forceBold) {
+        if (text == null || text.isEmpty()) return;
+        java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("(\\*\\*(.*?)\\*\\*)|(`(.*?)`)|(\\*([^\\*]+)\\*)");
+        java.util.regex.Matcher matcher = pattern.matcher(text);
+
+        int lastEnd = 0;
+        while (matcher.find()) {
+            if (matcher.start() > lastEnd) {
+                XWPFRun run = para.createRun();
+                run.setText(text.substring(lastEnd, matcher.start()));
+                run.setFontFamily(defaultFont);
+                run.setFontSize(fontSize);
+                if (forceBold) run.setBold(true);
+                if (defaultColor != null) run.setColor(defaultColor);
+            }
+
+            XWPFRun run = para.createRun();
+            if (matcher.group(1) != null) {
+                run.setText(matcher.group(2));
+                run.setBold(true);
+                run.setFontFamily(defaultFont);
+            } else if (matcher.group(3) != null) {
+                run.setText(matcher.group(4));
+                run.setFontFamily("Consolas");
+                if (forceBold) run.setBold(true);
+            } else if (matcher.group(5) != null) {
+                run.setText(matcher.group(6));
+                run.setItalic(true);
+                run.setFontFamily(defaultFont);
+                if (forceBold) run.setBold(true);
+            }
+            run.setFontSize(fontSize);
+            if (defaultColor != null) run.setColor(defaultColor);
+
+            lastEnd = matcher.end();
+        }
+
+        if (lastEnd < text.length()) {
+            XWPFRun run = para.createRun();
+            run.setText(text.substring(lastEnd));
+            run.setFontFamily(defaultFont);
+            run.setFontSize(fontSize);
+            if (forceBold) run.setBold(true);
+            if (defaultColor != null) run.setColor(defaultColor);
         }
     }
 
