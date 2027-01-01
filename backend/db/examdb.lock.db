@@ -1,6 +1,6 @@
 #FileLock
-#Tue Dec 29 00:50:40 CST 2026
+#Fri Jan 01 15:26:19 CST 2027
 hostName=DESKTOP-JL2P7TQ
-id=1a2bd8fa7b56e41756e13daff3485ac47a9e14df5b1
+id=1a2d0246a862741c6d3a4f7b4c5463df17119a7e43b
 method=file
-server=172.18.0.1\:1379
+server=172.18.0.1\:10984
